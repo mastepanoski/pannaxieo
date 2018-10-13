@@ -1,0 +1,12 @@
+{
+  "name": "@naxieo/pantaskprocessor",
+  "version": "1.0.0",
+  "description": "Procesador de tareas de PAN",
+  "main": "server.js",
+  "author": "mastepanoski@gmail.com",
+  "license": "EULA",
+  "private": true,
+  "dependencies": {
+    "grpc": "^1.15.1"
+  }
+}

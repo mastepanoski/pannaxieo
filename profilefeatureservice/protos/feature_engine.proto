@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package featuregenerator;
+
+service FeatureEngine {
+  rpc PublishFeature(FeatureRequest) returns (FeatureResponse) {};
+  rpc CalculateFeatureGroupScore(FeatureGroup) returns (FeatureGroupScore)  {};
+}
+
+message FeatureRequest {
+  string image_url = 1;
+  string profile_id = 2;
+  string profile_type = 3;
+}
+
+message FeatureResponse {
+  string profile_id = 1;
+  string op_status = 2;
+}
+
+message FeatureGroup {
+  string main_profile_id = 1;
+  repeated string links = 2;
+}
+
+message FeatureGroupScore {
+  string main_profile_id = 1;
+  repeated FeatureLinkScore linkScores = 2;
+}
+
+message FeatureLinkScore {
+  string profile_id = 1;
+  double score = 2;
+}

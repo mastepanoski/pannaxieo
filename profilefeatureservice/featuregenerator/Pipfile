@@ -6,6 +6,9 @@ name = "pypi"
 [packages]
 tensorflow = "*"
 celery = {extras = ["redis"]}
+grpcio = "*"
+grpcio-tools = "*"
+googleapis-common-protos = "*"
 
 [dev-packages]
 
