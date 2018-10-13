@@ -11,8 +11,8 @@ class Classification(Resource):
       if not data:
           return { 'message': 'No input data provided' }, 400
 
-      label, score = classifyImage(data(IMAGE_URL_FIELD))
-      
+      label, score = classifyImage(data[IMAGE_URL_FIELD])
+      print ('label ', label, ' score  ', score)
       return {
         'label': label,
         'score': score

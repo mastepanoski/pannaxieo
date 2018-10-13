@@ -31,6 +31,14 @@ def test_mark_to_retrain(client):
     assert 'Image enqueued' == data['message']
     assert os.path.isfile(os.path.join(SAMPLE_PATH, '350x150'))
 
+def test_classify_image(client):
+    rv = client.post('/classifications', json={
+        'profile_image_url': 'https://images.dog.ceo/breeds/bluetick/n02088632_1541.jpg'
+    })
+
+    data = json.loads(rv.data)
+    assert 'dog' == data['label']
+    assert data['score'] > 0
 
 def teardown_module(module):
     """ teardown any state that was previously setup with a setup_module

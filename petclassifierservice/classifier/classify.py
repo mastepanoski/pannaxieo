@@ -1,6 +1,7 @@
 import tensorflow as tf
 import os
 from urllib import request
+import numpy as np
 
 # Disable tensorflow compilation warnings
 os.environ['TF_CPP_MIN_LOG_LEVEL']='2'
@@ -27,4 +28,4 @@ def classifyImage(image_url):
         label = label_lines[top_k[0]]
         score = predictions[0][top_k[0]]
 
-        return label, score
+        return label, np.float64(score)
