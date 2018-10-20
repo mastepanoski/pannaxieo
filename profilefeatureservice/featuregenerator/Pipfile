@@ -5,12 +5,16 @@ name = "pypi"
 
 [packages]
 tensorflow = "*"
-celery = {extras = ["redis"]}
 grpcio = "*"
 grpcio-tools = "*"
 googleapis-common-protos = "*"
+augmentor = "*"
+numpy = "*"
+pillow = "*"
+scipy = "*"
 
 [dev-packages]
+pytest = "*"
 
 [requires]
 python_version = "3.6"
