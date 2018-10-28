@@ -44,7 +44,10 @@ def serve():
     feature_engine_pb2_grpc.add_FeatureEngineServicer_to_server(
         FeatureEngineServicer(), server)
     server.add_insecure_port('[::]:50051')
+    
+    print("@naxieo/panfeaturegenerator started.")
     server.start()
+    
     try:
         while True:
             time.sleep(_ONE_DAY_IN_SECONDS)

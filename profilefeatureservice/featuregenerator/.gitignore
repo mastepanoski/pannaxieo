@@ -1,1 +1,3 @@
 published_features
+.env
+.env.test

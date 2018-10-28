@@ -1,0 +1,59 @@
+'use strict'
+
+/* Libraries */
+const grpc = require('grpc')
+const protoLoader = require('@grpc/proto-loader')
+
+/* Protos */
+const protoPath = require('path').join(__dirname, '..', '..', 'protos', 'feature_engine.proto')
+const packageDefinition = protoLoader.loadSync(protoPath, {
+  keepCase: true,
+  longs: String,
+  enums: String,
+  defaults: true,
+  oneofs: true
+})
+const FeatureEngine = grpc.loadPackageDefinition(packageDefinition).featuregenerator.FeatureEngine
+
+module.exports = function (config) {
+  const client = new FeatureEngine(config.featureEngineURL, grpc.credentials.createInsecure())
+
+  return {
+    publishFeature: ({
+      imageUrl,
+      profileId,
+      profileType
+    }) => {
+      return new Promise((resolve, reject) => {
+        client.publishFeature({
+          image_url: imageUrl,
+          profile_id: profileId,
+          profile_type: profileType
+        }, (err, featureResponse) => {
+          if (err) {
+            return reject(err)
+          } else {
+            return resolve(featureResponse)
+          }
+        })
+      })
+    },
+    calculateFeatureGroupScore: ({
+      mainProfileId,
+      links
+    }) => {
+      return new Promise((resolve, reject) => {
+        client.calculateFeatureGroupScore({
+          main_profile_id: mainProfileId,
+          links
+        }, (err, featureGroupScore) => {
+          if (err) {
+            return reject(err)
+          } else {
+            return resolve(featureGroupScore)
+          }
+        })
+      })
+    }
+  }
+}
