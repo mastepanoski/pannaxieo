@@ -4,7 +4,6 @@
   "description": "Servicios Core de PAN",
   "main": "src/server.js",
   "scripts": {
-    "precommit": "npm run lint",
     "test": "echo 'Tensorflow is required to test' && NODE_ENV=test npm run restartdb && NODE_ENV=test jest --clearCache && NODE_ENV=test jest -i --detectOpenHandles --forceExit",
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
@@ -79,5 +78,10 @@
       "logs",
       "node_modules"
     ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run lint"
+    }
   }
 }
