@@ -1,0 +1,63 @@
+'use strict'
+const Hapi = require('hapi')
+const Boom = require('boom')
+const Inert = require('inert')
+const Vision = require('vision')
+const HapiSwagger = require('hapi-swagger')
+const Pack = require('../../package')
+const config = require('./config')
+const routes = require('./router')(config)
+
+class ServerBuilder {
+  constructor () {
+    this._server = new Hapi.Server({
+      port: config.port,
+      host: config.host,
+      routes: {
+        validate: {
+          failAction: async (request, h, err) => {
+            if (process.env.NODE_ENV === 'production') {
+              // In prod, log a limited error message and throw the default Bad Request error.
+              console.error('ValidationError:', err.message) // Better to use an actual logger here.
+              throw Boom.badRequest(`Invalid request payload input`)
+            } else {
+              // During development, log and respond with the full error.
+              console.error(err)
+              throw err
+            }
+          }
+        }
+      }
+    })
+  }
+
+  async build () {
+    const swaggerOptions = {
+      info: {
+        title: 'Pet Services API Documentation',
+        version: Pack.version
+      },
+      sortEndpoints: 'ordered',
+      grouping: 'tags'
+    }
+
+    await this._server.register([
+      Inert,
+      Vision,
+      {
+        plugin: HapiSwagger,
+        options: swaggerOptions
+      },
+      routes
+    ])
+
+    return this._server
+  }
+
+  stop () {
+    /* This function is usefull for testing to close gracefully all open handles */
+    return config.db.connection.sequelize.close()
+  }
+}
+
+module.exports = ServerBuilder
