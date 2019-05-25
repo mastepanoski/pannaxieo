@@ -4,7 +4,7 @@ const Boom = require('boom')
 const Inert = require('inert')
 const Vision = require('vision')
 const HapiSwagger = require('hapi-swagger')
-const Pack = require('../../package')
+const Pack = require('../../../package')
 const config = require('./config')
 const routes = require('./router')(config)
 

@@ -8,7 +8,7 @@
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
     "fixcode": "standard --fix",
-    "start": "NODE_ENV=production node ./src/server.js",
+    "start": "NODE_ENV=production node ./index.js",
     "restartdb": "sequelize db:migrate:undo:all && sequelize db:migrate",
     "updatedb": "sequelize db:migrate",
     "restarttestdb": "NODE_ENV=test sequelize db:migrate:undo:all && NODE_ENV=test sequelize db:migrate && NODE_ENV=test sequelize db:seed:all --seeders-path=seeders/test",
