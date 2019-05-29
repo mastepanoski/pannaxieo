@@ -4,20 +4,19 @@ const path = require('path')
 const glob = require('glob')
 
 module.exports = function (config) {
-  const routes = glob.sync('**/routes.js', {
-    cwd: path.resolve('src', 'features'),
+  const mods = glob.sync('**/infrastructure/config.js', {
+    cwd: path.resolve('src', 'modules'),
     absolute: true
   })
 
   return {
     plugin: {
       register: (server, options) => {
-        const transformedRoutes = routes.reduce((prev, current) => {
-          return prev.concat(require(current)(config))
-        }, [])
-        server.route(transformedRoutes)
+        mods.map(current => {
+          server.register(require(current)(config))
+        })
       },
-      name: 'naxieo.petservices.Router',
+      name: '@naxieo.pan.ModsLoader',
       version: '1.0.0'
     }
   }
