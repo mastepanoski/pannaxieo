@@ -30,6 +30,7 @@
     "moment": "2.24.0",
     "mysql2": "1.6.5",
     "query-string": "6.5.0",
+    "ramda": "^0.26.1",
     "sequelize": "5.8.6",
     "sequelize-cli": "5.4.0",
     "sharp": "0.22.1",
