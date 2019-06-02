@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Servicios Core de PAN",
   "main": "src/server.js",
+  "private": true,
   "scripts": {
     "test": "echo 'Tensorflow is required to test' && NODE_ENV=test npm run restartdb && NODE_ENV=test jest --clearCache && NODE_ENV=test jest -i --detectOpenHandles --forceExit",
     "lint": "standard --verbose | snazzy",
@@ -41,6 +42,7 @@
     "babel-eslint": "10.0.1",
     "babel-preset-stage-3": "^6.24.1",
     "faker": "^4.1.0",
+    "flow-bin": "^0.100.0",
     "form-data": "2.3.3",
     "husky": "2.3.0",
     "jest": "24.8.0",
