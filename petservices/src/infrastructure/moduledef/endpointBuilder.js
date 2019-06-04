@@ -35,25 +35,58 @@ const mapConsumeType = (type /*: string */) => {
   }
 }
 
+const mapFromSchema = (
+  paramsMap /*: [[string, string]] */,
+  inputDTO /*: { schema: {} } */
+) /*: {} */ => {
+  return paramsMap.reduce((prev, current) => {
+    prev[current[0]] = inputDTO.schema[current[1]]
+    return prev
+  }, {})
+}
+
 const consumes = (
   types /*: [string] */
-) /*: (endpoint: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string] } } } } }) => {} */ => (
-  endpoint /*: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string] } } } } } */
+) /*: (endpoint: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string], payloadType?: ?string } } } } }) => {} */ => (
+  endpoint /*: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string], payloadType?: ?string } } } } } */
 ) /*: {} */ => {
   const modEndpoint = {
     ...endpoint
   }
 
   modEndpoint.definition.config.plugins['hapi-swagger'].consumes = R.flatten(types.map(mapConsumeType))
+  modEndpoint.definition.config.plugins['hapi-swagger'].payloadType = types.findIndex(item => item.toLowerCase() === 'form') >= 0 ? 'form' : 'json'
 
   return modEndpoint
 }
 
 const acceptBody = (
   paramsMap /*: [[string, string]] */
-) /*: {} */ => ({
-  // todo
-})
+) /*: {} */ => (
+  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ payload?: ?{} } } } } */
+) => {
+  let out = {
+    ...endpoint
+  }
+
+  out.schema = {
+    ...out.schema,
+    map: {
+      ...(out.schema.map || {}),
+      body: paramsMap
+    }
+  }
+
+  out.definition.config.validate = {
+    ...(out.definition.config.validate || {}),
+    payload: {
+      ...((out.definition.config.validate && out.definition.config.validate.payload) || {}),
+      ...mapFromSchema(paramsMap, out.schema.inputDTO)
+    }
+  }
+
+  return out
+}
 
 // $FlowIgnore: suppressing this error
 const defineShape = (...fncs /*: [({}) => {}] */) => ({
