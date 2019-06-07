@@ -2,6 +2,7 @@
 
 'use strict'
 
+const Joi = require('joi')
 const Boom = require('boom')
 const R = require('ramda')
 
@@ -88,6 +89,62 @@ const acceptBody = (
   return out
 }
 
+const acceptParams = (
+  paramsMap /*: [[string, string]] */
+) /*: {} */ => (
+  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ params?: ?{} } } } } */
+) => {
+  let out = {
+    ...endpoint
+  }
+
+  out.schema = {
+    ...out.schema,
+    map: {
+      ...(out.schema.map || {}),
+      params: paramsMap
+    }
+  }
+
+  out.definition.config.validate = {
+    ...(out.definition.config.validate || {}),
+    params: {
+      ...((out.definition.config.validate && out.definition.config.validate.params) || {}),
+      ...mapFromSchema(paramsMap, out.schema.inputDTO)
+    }
+  }
+
+  return out
+}
+
+const acceptQuery = (
+  paramsMap /*: [[string, string]] */
+) /*: {} */ => (
+  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ query?: ?{} } } } } */
+) => {
+  let out = {
+    ...endpoint
+  }
+
+  out.schema = {
+    ...out.schema,
+    map: {
+      ...(out.schema.map || {}),
+      query: paramsMap
+    }
+  }
+
+  out.definition.config.validate = {
+    ...(out.definition.config.validate || {}),
+    query: {
+      ...((out.definition.config.validate && out.definition.config.validate.query) || {}),
+      ...mapFromSchema(paramsMap, out.schema.inputDTO)
+    }
+  }
+
+  return out
+}
+
 // $FlowIgnore: suppressing this error
 const defineShape = (...fncs /*: [({}) => {}] */) => ({
   inputDTO = null,
@@ -115,7 +172,7 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
             responses: {
               '200': {
                 'description': 'Success',
-                'schema': outputDTO.schema.label('Result')
+                'schema': Joi.object(outputDTO.schema).label('Result')
               },
               '400': {
                 'description': 'BadRequest'
@@ -147,10 +204,10 @@ module.exports = {
   doDELETE: buildMethod(HTTP_DELETE),
   defineShape,
   consumes,
-  acceptBody
-  /* acceptParams,
-   acceptQuery,
-   acceptFiles */
+  acceptBody,
+  acceptParams,
+  acceptQuery
+  /* acceptFiles */
 }
 
 /*

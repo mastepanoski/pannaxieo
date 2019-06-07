@@ -13,7 +13,10 @@ const {
   doPUT,
   doDELETE,
   defineShape,
-  consumes
+  consumes,
+  acceptBody,
+  acceptParams,
+  acceptQuery
 } = require('../endpointBuilder')
 
 /* global describe */
@@ -29,7 +32,9 @@ describe('Testing endpointBuilder', () => {
       consumes([JSON_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     })
 
@@ -48,7 +53,9 @@ describe('Testing endpointBuilder', () => {
       consumes([FORM_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     })
 
@@ -68,7 +75,9 @@ describe('Testing endpointBuilder', () => {
       consumes([JSON_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     }))
 
@@ -88,7 +97,9 @@ describe('Testing endpointBuilder', () => {
       consumes([JSON_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     }))
 
@@ -108,7 +119,9 @@ describe('Testing endpointBuilder', () => {
       consumes([JSON_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     }))
 
@@ -128,7 +141,9 @@ describe('Testing endpointBuilder', () => {
       consumes([JSON_TYPE])
     )({
       outputDTO: {
-        schema: Joi.object()
+        schema: {
+          field1: Joi.object()
+        }
       }
     }))
 
@@ -140,5 +155,109 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.notes')
     expect(aShape).toHaveProperty('definition.config.tags')
     expect(aShape).toHaveProperty('definition.config.handler')
+  })
+
+  it('It should return a POST route with a body', async () => {
+    const samplePath = '/sampleendpoint'
+    const inputDTOSchema = {
+      field1: Joi.object(),
+      field2: Joi.string()
+    }
+    const inputDTO = {
+      schema: inputDTOSchema
+    }
+    const destParams = ['field_1', 'field_2']
+
+    const aShape = doPOST(samplePath, defineShape(
+      consumes([JSON_TYPE]),
+      acceptBody([
+        ['field_1', 'field1'],
+        ['field_2', 'field2']
+      ])
+    )({
+      inputDTO,
+      outputDTO: {
+        schema: {
+          field1: Joi.object()
+        }
+      }
+    }))
+
+    expect(aShape).toHaveProperty('schema')
+    expect(aShape).toHaveProperty('definition.method', HTTP_POST)
+    expect(aShape).toHaveProperty('definition.path', samplePath)
+    expect(aShape).toHaveProperty('definition.config.plugins.hapi-swagger.consumes', ['application/json'])
+    expect(aShape).toHaveProperty('definition.config.description')
+    expect(aShape).toHaveProperty('definition.config.notes')
+    expect(aShape).toHaveProperty('definition.config.tags')
+    expect(Object.keys(aShape.definition.config.validate.payload).sort()).toEqual(destParams.sort())
+  })
+
+  it('It should return a GET route with params', async () => {
+    const samplePath = '/sampleendpoint/{p1}'
+    const inputDTOSchema = {
+      field1: Joi.string()
+    }
+    const inputDTO = {
+      schema: inputDTOSchema
+    }
+    const destParams = ['p1']
+
+    const aShape = doGET(samplePath, defineShape(
+      consumes([JSON_TYPE]),
+      acceptParams([
+        ['p1', 'field1']
+      ])
+    )({
+      inputDTO,
+      outputDTO: {
+        schema: {
+          field1: Joi.object()
+        }
+      }
+    }))
+
+    expect(aShape).toHaveProperty('schema')
+    expect(aShape).toHaveProperty('definition.method', HTTP_GET)
+    expect(aShape).toHaveProperty('definition.path', samplePath)
+    expect(aShape).toHaveProperty('definition.config.plugins.hapi-swagger.consumes', ['application/json'])
+    expect(aShape).toHaveProperty('definition.config.description')
+    expect(aShape).toHaveProperty('definition.config.notes')
+    expect(aShape).toHaveProperty('definition.config.tags')
+    expect(Object.keys(aShape.definition.config.validate.params).sort()).toEqual(destParams.sort())
+  })
+
+  it('It should return a GET route with query', async () => {
+    const samplePath = '/sampleendpoint'
+    const inputDTOSchema = {
+      field1: Joi.string()
+    }
+    const inputDTO = {
+      schema: inputDTOSchema
+    }
+    const destParams = ['q1']
+
+    const aShape = doGET(samplePath, defineShape(
+      consumes([JSON_TYPE]),
+      acceptQuery([
+        ['q1', 'field1']
+      ])
+    )({
+      inputDTO,
+      outputDTO: {
+        schema: {
+          field1: Joi.object()
+        }
+      }
+    }))
+
+    expect(aShape).toHaveProperty('schema')
+    expect(aShape).toHaveProperty('definition.method', HTTP_GET)
+    expect(aShape).toHaveProperty('definition.path', samplePath)
+    expect(aShape).toHaveProperty('definition.config.plugins.hapi-swagger.consumes', ['application/json'])
+    expect(aShape).toHaveProperty('definition.config.description')
+    expect(aShape).toHaveProperty('definition.config.notes')
+    expect(aShape).toHaveProperty('definition.config.tags')
+    expect(Object.keys(aShape.definition.config.validate.query).sort()).toEqual(destParams.sort())
   })
 })
