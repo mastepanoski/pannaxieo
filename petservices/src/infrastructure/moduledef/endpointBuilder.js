@@ -1,10 +1,9 @@
-// @flow
-
 'use strict'
 
 const Joi = require('joi')
 const Boom = require('boom')
 const R = require('ramda')
+const util = require('util')
 
 const JSON_TYPE = 'json'
 const FORM_TYPE = 'form'
@@ -13,19 +12,83 @@ const HTTP_POST = 'POST'
 const HTTP_PUT = 'PUT'
 const HTTP_DELETE = 'DELETE'
 
+const getUploadFileData = fileStream => fileStream.hapi
+
+const responseBuilder = (response, outputDTO) => ({
+  makeValidationError: errorMsg => {
+    return Boom.notAcceptable(errorMsg)
+  },
+  makeInternalError: errorMsg => {
+    return Boom.badGateway(errorMsg)
+  },
+  makeMisusedError: errorMsg => {
+    return Boom.badRequest(errorMsg)
+  },
+  makeSuccess: data => {
+    if (Joi.validate(data, Joi.object(outputDTO.schema))) {
+      const res = response(data)
+      res.code(200)
+      res.type('application/json')
+
+      return res
+    } else {
+      return Boom.badImplementation('El DTO de salida de no se corresponde con el especificado, se esperaba: ' + Joi.describe(outputDTO.schema) + ' y se recibió: ' + util.inspect(data))
+    }
+  }
+})
+
 const buildMethod = (
   method /*: string */
 ) /*: (url: string, endpoint: { definition: {} }) => {} */ => (
   url /*: string */,
-  endpoint /*: { definition: {} } */
-) /*: {} */ => ({
-  ...endpoint,
-  definition: {
-    ...endpoint.definition,
-    path: url,
-    method
+  endpoint /*: { definition: {} } */,
+  action = null
+) /*: {} */ => {
+  if (action && typeof action !== 'function') {
+    return Boom.notAcceptable('Se debe proveer una acción para el endpoint')
   }
-})
+
+  return ({
+    ...endpoint,
+    definition: {
+      ...endpoint.definition,
+      path: url,
+      method,
+      config: {
+        ...endpoint.definition.config,
+        handler: !action ? endpoint.definition.config.handler : (req, h) => {
+          let inputDTO = {}
+
+          if (endpoint.schema.map) {
+            if (endpoint.schema.params) {
+              inputDTO = endpoint.schema.params.reduce((prev, cur) => {
+                inputDTO[cur[1]] = req.params[cur[0]]
+                return inputDTO
+              }, inputDTO)
+            }
+            if (endpoint.schema.query) {
+              inputDTO = endpoint.schema.query.reduce((prev, cur) => {
+                inputDTO[cur[1]] = req.query[cur[0]]
+                return inputDTO
+              }, inputDTO)
+            }
+            if (endpoint.schema.payload) {
+              inputDTO = endpoint.schema.payload.reduce((prev, cur) => {
+                inputDTO[cur[1]] = req.payload[cur[0]]
+                return inputDTO
+              }, inputDTO)
+            }
+          }
+
+          return action({
+            inputDTO,
+            responseBuilder: responseBuilder(h.response, endpoint.schema.outputDTO)
+          })
+        }
+      }
+    }
+  })
+}
 
 const mapConsumeType = (type /*: string */) => {
   switch ((type || '').toLowerCase()) {
@@ -48,9 +111,7 @@ const mapFromSchema = (
 
 const consumes = (
   types /*: [string] */
-) /*: (endpoint: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string], payloadType?: ?string } } } } }) => {} */ => (
-  endpoint /*: { definition: { config: { plugins: { 'hapi-swagger': { consumes: [string], payloadType?: ?string } } } } } */
-) /*: {} */ => {
+) => endpoint => {
   const modEndpoint = {
     ...endpoint
   }
@@ -61,11 +122,10 @@ const consumes = (
   return modEndpoint
 }
 
-const acceptBody = (
-  paramsMap /*: [[string, string]] */
-) /*: {} */ => (
-  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ payload?: ?{} } } } } */
-) => {
+const acceptMapper = (
+  paramsMap /*: [[string, string]] */,
+  toMap /*: string */
+) => endpoint => {
   let out = {
     ...endpoint
   }
@@ -74,84 +134,76 @@ const acceptBody = (
     ...out.schema,
     map: {
       ...(out.schema.map || {}),
-      body: paramsMap
+      [toMap]: paramsMap
     }
   }
 
   out.definition.config.validate = {
     ...(out.definition.config.validate || {}),
-    payload: {
-      ...((out.definition.config.validate && out.definition.config.validate.payload) || {}),
+    [toMap]: {
+      ...((out.definition.config.validate && out.definition.config.validate[toMap]) || {}),
       ...mapFromSchema(paramsMap, out.schema.inputDTO)
     }
   }
 
   return out
+}
+
+const acceptBody = (
+  paramsMap /*: [[string, string]] */
+) => endpoint => {
+  return acceptMapper(paramsMap, 'payload')(endpoint)
 }
 
 const acceptParams = (
   paramsMap /*: [[string, string]] */
-) /*: {} */ => (
-  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ params?: ?{} } } } } */
-) => {
-  let out = {
-    ...endpoint
-  }
-
-  out.schema = {
-    ...out.schema,
-    map: {
-      ...(out.schema.map || {}),
-      params: paramsMap
-    }
-  }
-
-  out.definition.config.validate = {
-    ...(out.definition.config.validate || {}),
-    params: {
-      ...((out.definition.config.validate && out.definition.config.validate.params) || {}),
-      ...mapFromSchema(paramsMap, out.schema.inputDTO)
-    }
-  }
-
-  return out
+) => endpoint => {
+  return acceptMapper(paramsMap, 'params')(endpoint)
 }
 
 const acceptQuery = (
   paramsMap /*: [[string, string]] */
-) /*: {} */ => (
-  endpoint /*: { schema: { inputDTO: { schema: {} }, outputDTO: {} }, definition: { config: { validate?: ?{ query?: ?{} } } } } */
-) => {
-  let out = {
-    ...endpoint
-  }
+) => endpoint => {
+  return acceptMapper(paramsMap, 'query')(endpoint)
+}
 
-  out.schema = {
-    ...out.schema,
-    map: {
-      ...(out.schema.map || {}),
-      query: paramsMap
-    }
-  }
+const acceptFiles = (
+  paramsMap /*: [[string, string]] */,
+  maxBytes /*: number */
+) => endpoint => {
+  let out = acceptMapper(paramsMap, 'payload')(endpoint)
 
-  out.definition.config.validate = {
-    ...(out.definition.config.validate || {}),
-    query: {
-      ...((out.definition.config.validate && out.definition.config.validate.query) || {}),
-      ...mapFromSchema(paramsMap, out.schema.inputDTO)
-    }
+  paramsMap.forEach(mapped => {
+    out.definition.config.validate.payload[mapped[0]] = out.definition.config.validate.payload[mapped[0]].meta({
+      swaggerType: 'file'
+    })
+  })
+  out.definition.config.payload = {
+    ...out.definition.config.payload,
+    output: 'stream',
+    parse: true,
+    maxBytes: ((out.definition.config.payload && out.definition.config.payload.maxBytes) || 0) + maxBytes
   }
 
   return out
 }
 
-// $FlowIgnore: suppressing this error
 const defineShape = (...fncs /*: [({}) => {}] */) => ({
   inputDTO = null,
-  outputDTO
+  outputDTO,
+  info = {
+    description: '',
+    notes: '',
+    tags: ['api']
+  }
 } = {
   inputDTO: null,
-  outputDTO: {}
+  outputDTO: {},
+  info: {
+    description: '',
+    notes: '',
+    tags: ['api']
+  }
 }) => {
   if (!outputDTO || !outputDTO.schema) {
     throw new Error('Error de implementación. Se tiene que definir un DTO de salida')
@@ -180,9 +232,7 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
             }
           }
         },
-        description: '',
-        notes: '',
-        tags: ['api'],
+        ...info,
         handler: (req, h) => {
           return Boom.notImplemented('No se implementó una acción asociada al endpoint.')
         }
@@ -192,6 +242,7 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
 }
 
 module.exports = {
+  getUploadFileData,
   JSON_TYPE,
   FORM_TYPE,
   HTTP_GET,
@@ -206,25 +257,6 @@ module.exports = {
   consumes,
   acceptBody,
   acceptParams,
-  acceptQuery
-  /* acceptFiles */
+  acceptQuery,
+  acceptFiles
 }
-
-/*
-doGET('/someendpoint/{id}', defineShape(
-  consumes(['json']),
-  acceptParams({
-    'attrOrg1': 'attrDest1'
-  }),
-  acceptQuery({
-    'attrOrg1': 'attrDest1'
-  }),
-  acceptBody({
-    'attrOrg1': 'attrDest1'
-  }),
-  acceptFiles({
-    'attrOrg1': 'attrDest1'
-  }, {
-    maxSize: 10000
-  })
-)) */

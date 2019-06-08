@@ -1,0 +1,48 @@
+'use strict'
+
+const Joi = require('joi')
+const Readable = require('stream').Readable
+
+const fileValidator = validMimeTypes => Joi
+  .object()
+  .type(Readable)
+  .keys({
+    _readableState: Joi.any(),
+    readable: Joi.any(),
+    domain: Joi.any(),
+    _events: Joi.any(),
+    _eventsCount: Joi.any(),
+    _maxListeners: Joi.any(),
+    _data: Joi.any(),
+    _position: Joi.any(),
+    _encoding: Joi.any(),
+    hapi: Joi.object({
+      filename: Joi.string(),
+      headers: Joi.object({
+        'content-disposition': Joi
+          .string()
+          .required(),
+        'name': Joi.string(),
+        'filename': Joi.string(),
+        'content-type': Joi
+          .string()
+          .valid(validMimeTypes)
+          .required()
+      }).required()
+    }).required()
+  })
+
+module.exports = {
+  file: fileValidator,
+  imageFile: () => fileValidator([
+    'image/jpeg',
+    'image/jpg',
+    'image/png'
+  ]),
+  coordinates: () => Joi.array().ordered([
+    Joi.number().min(-90).max(90).required(),
+    Joi.number().min(-180).max(180).required()
+  ]),
+  latitude: () => Joi.number().min(-90).max(90),
+  longitude: () => Joi.number().min(-180).max(180)
+}
