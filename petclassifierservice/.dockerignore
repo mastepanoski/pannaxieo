@@ -1,0 +1,8 @@
+.pytest_cache
+__tests__
+_env.default
+.env
+README.md
+imagestoretraing/*
+.gitignore
+.git

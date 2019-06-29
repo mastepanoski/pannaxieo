@@ -8,6 +8,8 @@ tensorflow = "*"
 python-dotenv = "*"
 flask = "*"
 flask-restful = "*"
+gevent = "*"
+termcolor = "*"
 
 [dev-packages]
 pytest = "*"
