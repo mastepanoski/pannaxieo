@@ -45,6 +45,13 @@ class ServerBuilder {
       Inert,
       Vision,
       {
+        plugin: require('hapi-api-version'),
+        options: {
+          validVersions: config.api.validVersions,
+          defaultVersion: config.api.defaultVersion,
+          vendorName: Pack.name
+        }
+      }, {
         plugin: HapiSwagger,
         options: swaggerOptions
       },

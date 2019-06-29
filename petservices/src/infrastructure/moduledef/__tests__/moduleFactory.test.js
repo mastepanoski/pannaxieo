@@ -15,14 +15,16 @@ describe('Testing moduleFactory', () => {
       something: '123'
     }
     const sampleEndoint = {
-      path: '/1234'
+      definition: {
+        path: '/1234'
+      }
     }
     const sampleServer = {
       dependency: function (dependencies, afterResolve) {
         afterResolve(this)
       },
       route: endpoint => {
-        expect(endpoint).toEqual(sampleEndoint)
+        expect(endpoint).toEqual(sampleEndoint.definition)
       }
     }
 
@@ -37,7 +39,7 @@ describe('Testing moduleFactory', () => {
         defineEndpoint(sampleEndoint)
       }
     }
-    const mod = moduleFactory(config)(modDef)
+    const mod = moduleFactory(modDef)(config)
 
     expect(mod).toHaveProperty('name', modDef.name)
     expect(mod).toHaveProperty('version', modDef.version)

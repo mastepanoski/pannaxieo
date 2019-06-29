@@ -324,6 +324,9 @@ describe('Testing endpointBuilder', () => {
     }
     const destParams = ['field_1', 'field_2']
     const sampleRequest = {
+      pre: {
+        version: 1
+      },
       payload: {
         'field_1': {
           a: 1
@@ -350,8 +353,8 @@ describe('Testing endpointBuilder', () => {
       inputDTO,
       responseBuilder
     }) => {
-      expect(inputDTO).toHaveProperty('field1', sampleRequest.field_1)
-      expect(inputDTO).toHaveProperty('field2', sampleRequest.field_2)
+      expect(inputDTO).toHaveProperty('field1', sampleRequest.payload.field_1)
+      expect(inputDTO).toHaveProperty('field2', sampleRequest.payload.field_2)
 
       const data = {
         field1: {

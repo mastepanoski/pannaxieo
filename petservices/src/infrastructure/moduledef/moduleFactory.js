@@ -2,9 +2,9 @@
 
 const defineContext = (globalConfig, server) => ({
   globalConfig,
-  get: (key) => server.app[key],
-  add: (key, cnt) => {
-    server.app[key] = {
+  getDependency: key => server.app[key],
+  addDependency: (key, cnt) => {
+    server.app = {
       ...server.app[key],
       [key]: cnt
     }
@@ -12,10 +12,10 @@ const defineContext = (globalConfig, server) => ({
 })
 
 const defineRoute = server => endpointDef => {
-  server.route(endpointDef)
+  server.route(endpointDef.definition)
 }
 
-module.exports = config => ({
+module.exports = ({
   name,
   version = '0.0.1',
   dependencies = null,
@@ -25,21 +25,24 @@ module.exports = config => ({
   version: '0.0.1',
   dependencies: null,
   setup: () => {}
-}) => ({
-  register: (server, options) => {
-    const afterResolve = server => {
-      setup({
-        context: defineContext(config, server),
-        defineEndpoint: defineRoute(server)
-      })
-    }
+}) => config => {
+  if (!name) {
+    throw new Error('Se debe definir un nombre para el plugin')
+  }
 
-    if (dependencies) {
-      server.dependency(dependencies, afterResolve)
-    } else {
+  return {
+    register: (server, options) => {
+      const afterResolve = server => {
+        setup({
+          context: defineContext(config, server),
+          defineEndpoint: defineRoute(server)
+        })
+      }
+
       afterResolve(server)
-    }
-  },
-  name,
-  version
-})
+    },
+    name,
+    dependencies: dependencies || [],
+    version
+  }
+}

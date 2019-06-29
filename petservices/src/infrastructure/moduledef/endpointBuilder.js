@@ -14,7 +14,7 @@ const HTTP_DELETE = 'DELETE'
 
 const getUploadFileData = fileStream => fileStream.hapi
 
-const responseBuilder = (response, outputDTO) => ({
+const responseBuilder = (h, outputDTO) => ({
   makeValidationError: errorMsg => {
     return Boom.notAcceptable(errorMsg)
   },
@@ -24,9 +24,12 @@ const responseBuilder = (response, outputDTO) => ({
   makeMisusedError: errorMsg => {
     return Boom.badRequest(errorMsg)
   },
+  makeImplementationError: errorMsg => {
+    return Boom.badImplementation(errorMsg)
+  },
   makeSuccess: data => {
     if (Joi.validate(data, Joi.object(outputDTO.schema))) {
-      const res = response(data)
+      const res = h.response(data)
       res.code(200)
       res.type('application/json')
 
@@ -60,20 +63,21 @@ const buildMethod = (
           let inputDTO = {}
 
           if (endpoint.schema.map) {
-            if (endpoint.schema.params) {
-              inputDTO = endpoint.schema.params.reduce((prev, cur) => {
+            if (endpoint.schema.map.params) {
+              inputDTO = endpoint.schema.map.params.reduce((prev, cur) => {
                 inputDTO[cur[1]] = req.params[cur[0]]
                 return inputDTO
               }, inputDTO)
             }
-            if (endpoint.schema.query) {
-              inputDTO = endpoint.schema.query.reduce((prev, cur) => {
+            if (endpoint.schema.map.query) {
+              inputDTO = endpoint.schema.map.query.reduce((prev, cur) => {
                 inputDTO[cur[1]] = req.query[cur[0]]
                 return inputDTO
               }, inputDTO)
             }
-            if (endpoint.schema.payload) {
-              inputDTO = endpoint.schema.payload.reduce((prev, cur) => {
+
+            if (endpoint.schema.map.payload) {
+              inputDTO = endpoint.schema.map.payload.reduce((prev, cur) => {
                 inputDTO[cur[1]] = req.payload[cur[0]]
                 return inputDTO
               }, inputDTO)
@@ -82,7 +86,9 @@ const buildMethod = (
 
           return action({
             inputDTO,
-            responseBuilder: responseBuilder(h.response, endpoint.schema.outputDTO)
+            responseBuilder: responseBuilder(h, endpoint.schema.outputDTO)
+          }, {
+            version: req.pre.apiVersion
           })
         }
       }
@@ -134,7 +140,10 @@ const acceptMapper = (
     ...out.schema,
     map: {
       ...(out.schema.map || {}),
-      [toMap]: paramsMap
+      [toMap]: [
+        ...((out.schema.map && out.schema.map[toMap]) || []),
+        ...paramsMap
+      ]
     }
   }
 
@@ -192,15 +201,15 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
   inputDTO = null,
   outputDTO,
   info = {
-    description: '',
-    notes: '',
+    description: 'api endpoint',
+    notes: 'api endpoint',
     tags: ['api']
   }
 } = {
   inputDTO: null,
   outputDTO: {},
   info: {
-    description: '',
+    description: 'api',
     notes: '',
     tags: ['api']
   }
@@ -241,8 +250,13 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
   })
 }
 
+const fromUrlToDTOParam = (from, to) => ([ from, to ])
+const identityParamMap = from => ([ from, from ])
+
 module.exports = {
   getUploadFileData,
+  fromUrlToDTOParam,
+  identityParamMap,
   JSON_TYPE,
   FORM_TYPE,
   HTTP_GET,

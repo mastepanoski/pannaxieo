@@ -6,7 +6,6 @@ module.exports = (debug) => ({
   connection: new Sequelize(Config.database, Config.username, Config.password, {
     host: Config.host,
     dialect: Config.dialect,
-    operatorsAliases: false,
     pool: {
       max: 5,
       min: 0,

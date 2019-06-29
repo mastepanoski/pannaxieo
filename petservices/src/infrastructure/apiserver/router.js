@@ -16,7 +16,7 @@ module.exports = function (config) {
           server.register(require(current)(config))
         })
       },
-      name: '@naxieo.pan.ModsLoader',
+      name: '@quickwire.ModsLoader',
       version: '1.0.0'
     }
   }
