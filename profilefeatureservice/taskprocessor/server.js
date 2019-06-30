@@ -14,26 +14,24 @@ const ServerBuilder = (function () {
   const publishingQueue = new Queue(config.queues.publishingQueueName)
 
   return {
-    build: function () {
+    build: async function () {
       /* Wait for processing */
       comparingQueue.process(path.resolve('src', 'tasks', 'calculateFeatureGroupScore.js'))
       publishingQueue.process(path.resolve('src', 'tasks', 'publishFeature.js'))
 
       return this
     },
-    stop: function () {
-      return Promise.all([
-        comparingQueue.close(),
-        publishingQueue.close()
-      ])
+    stop: async function () {
+      await comparingQueue.close()
+      await publishingQueue.close()
     }
   }
 })()
 
 if (!module.parent) {
-  ServerBuilder.build()
-
-  console.log(`${Package.name} is on and waiting for tasks.`)
+  ServerBuilder.build().then(() => {
+    console.log(`${Package.name} is on and waiting for tasks.`)
+  })
 } else {
   module.exports = ServerBuilder
 }

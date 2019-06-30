@@ -16,7 +16,8 @@ const packageDefinition = protoLoader.loadSync(protoPath, {
 const FeatureEngine = grpc.loadPackageDefinition(packageDefinition).featuregenerator.FeatureEngine
 
 module.exports = function (config) {
-  const client = new FeatureEngine(config.featureEngineURL, grpc.credentials.createInsecure())
+  const featureEngineURL = `${config.featureEngine.host}:${config.featureEngine.port}`
+  const client = new FeatureEngine(featureEngineURL, grpc.credentials.createInsecure())
 
   return {
     publishFeature: ({

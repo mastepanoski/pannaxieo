@@ -9,7 +9,7 @@ import tensorflow as tf
 
 def load_graph(model_file):
   graph = tf.Graph()
-  graph_def = tf.GraphDef()
+  graph_def = tf.compat.v1.GraphDef()
     
   with open(model_file, 'rb') as f:
     graph_def.ParseFromString(f.read())
@@ -29,7 +29,7 @@ def generate(img_vector):
     base_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tf_files')
     graph = load_graph(os.path.join(base_path, 'retrained_graph.pb'))
 
-    with tf.Session(graph=graph) as sess:
+    with tf.compat.v1.Session(graph=graph) as sess:
         output_operation = graph.get_operation_by_name(
             'import/input/BottleneckInputPlaceholder'
         )

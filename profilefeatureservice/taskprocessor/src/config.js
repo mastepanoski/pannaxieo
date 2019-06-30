@@ -12,8 +12,8 @@ let config = {
     host: process.env.PANNAXIO_FEATUREENGINE_HOST
   },
   queues: {
-    comparingQueueName: process.env.PANNAXIO_COMPARING_QUEUE,
-    publishingQueueName: process.env.PANNAXIO_PUBLISHING_QUEUE
+    comparingQueueName: process.env.PANNAXIO_COMPARING_QUEUE || 'pannaxieo-feature-publishing',
+    publishingQueueName: process.env.PANNAXIO_PUBLISHING_QUEUE || 'pannaxieo-feature-comparing'
   },
   logging: process.env.APP_DEBUG === 'true' ? console.log : () => { }
 }
