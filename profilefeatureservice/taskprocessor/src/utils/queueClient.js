@@ -1,30 +1,46 @@
 'use strict'
 
-const Queue = require('bull')
 const config = require('../config')
+const queueFactory = require('./queueFactory')(config)
 
 /* Queues */
-const comparingQueue = new Queue(config.queues.comparingQueueName)
-const publishingQueue = new Queue(config.queues.publishingQueueName)
+const comparingQueue = queueFactory(config.queues.comparingQueueName)
+const publishingQueue = queueFactory(config.queues.publishingQueueName)
+const resultComparingQueue = queueFactory(config.queues.resultComparingQueueName)
+const resultPublishingQueue = queueFactory(config.queues.resultPublishingQueueName)
 
 module.exports = {
-  subscribeComparingQueue: (eventName, callback) => comparingQueue.on(eventName, callback),
-  subscribePublishingQueue: (eventName, callback) => publishingQueue.on(eventName, callback),
-  subscribeAllQueues: (eventName, callback) => {
-    comparingQueue.on(eventName, callback)
-    publishingQueue.on(eventName, callback)
-  },
   getPublishingQueueStatus: () => publishingQueue.client.status,
+  getComparingQueue: () => comparingQueue,
+  getPublishingQueue: () => publishingQueue,
+  getComparingResultQueue: () => resultComparingQueue,
+  getFeaturingResultQueue: () => resultPublishingQueue,
   publishFeature: data => {
     return publishingQueue.add(data, {
       removeOnComplete: true,
-      removeOnFail: true
+      removeOnFail: true,
+      attempts: 5
     })
   },
   calculateFeatureGroupScore: data => {
     return comparingQueue.add(data, {
       removeOnComplete: true,
-      removeOnFail: true
+      removeOnFail: true,
+      attempts: 5
+    })
+  },
+  publishFeaturingResult: data => {
+    return resultPublishingQueue.add(data, {
+      removeOnComplete: true,
+      removeOnFail: true,
+      attempts: 5
+    })
+  },
+  publishComparingResult: data => {
+    return resultComparingQueue.add(data, {
+      removeOnComplete: true,
+      removeOnFail: true,
+      attempts: 5
     })
   },
   cleanAll: timeAgoMs => {

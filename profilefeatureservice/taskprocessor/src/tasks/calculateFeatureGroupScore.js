@@ -1,10 +1,15 @@
 'use strict'
 
-module.exports = function (job) {
+module.exports = async function (job) {
   const config = require('../config')
   const featureEngineClient = require('../featureEngineClient')(config)
+  const queueClient = require('./../utils/queueClient')
 
-  return featureEngineClient.calculateFeatureGroupScore({
+  const response = await featureEngineClient.calculateFeatureGroupScore({
     ...job.data
   })
+
+  await queueClient.publishComparingResult(response)
+
+  return response
 }
