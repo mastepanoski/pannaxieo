@@ -16,6 +16,7 @@
   "dependencies": {
     "@grpc/proto-loader": "^0.5.1",
     "bull": "3.10.0",
+    "chalk": "^2.4.2",
     "dotenv": "8.0.0",
     "grpc": "1.21.1",
     "ioredis": "^4.11.1"

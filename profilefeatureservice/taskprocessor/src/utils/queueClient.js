@@ -43,8 +43,16 @@ module.exports = {
       attempts: 5
     })
   },
-  cleanAll: timeAgoMs => {
-    publishingQueue.clean(timeAgoMs)
-    comparingQueue.clean(timeAgoMs)
+  stopApp: async () => {
+    await publishingQueue.stop()
+    await comparingQueue.stop()
+    await resultComparingQueue.stop()
+    await resultPublishingQueue.stop()
+  },
+  cleanAll: async timeAgoMs => {
+    await publishingQueue.clean(timeAgoMs)
+    await comparingQueue.clean(timeAgoMs)
+    await resultComparingQueue.clean(timeAgoMs)
+    await resultPublishingQueue.clean(timeAgoMs)
   }
 }

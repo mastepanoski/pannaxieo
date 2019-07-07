@@ -2,6 +2,7 @@
 
 /* Libraries */
 const path = require('path')
+const chalk = require('chalk')
 
 /* Global configuration */
 const config = require('./src/config')
@@ -32,7 +33,7 @@ if (!module.parent) {
   (async () => {
     const server = await ServerBuilder.build()
 
-    console.log(`${Package.name} is on and waiting for tasks.`)
+    console.log(chalk.green(`🚀 ${Package.name} is on and waiting for tasks 😀.`))
 
     if (process.platform === 'win32') {
       const rl = require('readline').createInterface({
@@ -48,13 +49,13 @@ if (!module.parent) {
     process.on('SIGINT', async () => {
       // graceful shutdown
       try {
-        process.stdout.write(`${Package.name} is going to shutdown...`)
+        process.stdout.write(chalk.yellow(`🛑 ${Package.name} is going to shutdown...`))
         await server.stop()
-        process.stdout.write(`${Package.name} was stopped successfuly.\n`, () => {
+        process.stdout.write(chalk.green(`✔️ ${Package.name} was stopped successfully.\n`), () => {
           process.exit(0)
         })
       } catch (err) {
-        process.stderr.write(`Caught Exception. Err: ${err}\n`, () => {
+        process.stderr.write(chalk.red(`❌ Caught Exception. Err: ${err}\n`), () => {
           process.exit(1)
         })
       }
