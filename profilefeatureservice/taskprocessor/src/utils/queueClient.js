@@ -43,7 +43,7 @@ module.exports = {
       attempts: 5
     })
   },
-  stopApp: async () => {
+  stopAll: async () => {
     await publishingQueue.stop()
     await comparingQueue.stop()
     await resultComparingQueue.stop()

@@ -50,7 +50,7 @@ describe('TaskProcessor Queues', () => {
   afterAll(async () => {
     console.log('Closing test...')
     await server.stop()
-    await queueClient.stop()
+    await queueClient.stopAll()
     server = null
     console.log('Closed.')
   })

@@ -1,7 +1,5 @@
 'use strict'
 
-// const util = require('util')
-
 module.exports = async function (job) {
   const config = require('../config')
   const featureEngineClient = require('../featureEngineClient')(config)
@@ -9,7 +7,7 @@ module.exports = async function (job) {
 
   try {
     const response = await featureEngineClient.publishFeature({ ...job.data })
-    // console.log('RESPONSE ' + util.inspect(response))
+
     await queueClient.publishFeaturingResult(response)
 
     return response
