@@ -1,5 +1,6 @@
 'use strict'
 
+const EventEmitter = require('events')
 const ServerBuilder = require('../server')
 const queueClient = require('../src/utils/queueClient')
 const faker = require('faker')
@@ -13,19 +14,38 @@ const faker = require('faker')
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 320000
 
+const FEATURE_PROCESSED = 'feature_processed'
+const COMPARING_PROCESSED = 'comparing_processed'
+
 describe('TaskProcessor Queues', () => {
   let server
+  let featuringQueue = new EventEmitter()
+  let comparingQueue = new EventEmitter()
+  let FOUNDDOG_PROF_ID = ''
+  let LOSTDOG_PROF_ID = ''
 
   beforeAll(async () => {
     console.log('Initializing e2e test...')
     server = await ServerBuilder.build()
-    queueClient.cleanAll(1000)
+    await queueClient.cleanAll(1000)
+
+    queueClient.getFeaturingResultQueue().process(function (job, done) {
+      featuringQueue.emit(FEATURE_PROCESSED, job.data)
+      done()
+    })
+    queueClient.getComparingResultQueue().process(function (job, done) {
+      featuringQueue.emit(COMPARING_PROCESSED, job.data)
+      done()
+    })
+
+    FOUNDDOG_PROF_ID = 'test-' + faker.random.uuid()
+    LOSTDOG_PROF_ID = 'test-' + faker.random.uuid()
   })
 
-  it('Debería publicar los features de un perro', async () => {
+  it('Debería publicar los features de un perro perdido', async () => {
     const toSend = {
       imageUrl: 'https://images.dog.ceo/breeds/leonberg/n02111129_3595.jpg',
-      profileId: 'test-' + faker.random.uuid(),
+      profileId: LOSTDOG_PROF_ID,
       profileType: 'lostpet'
     }
 
@@ -36,14 +56,69 @@ describe('TaskProcessor Queues', () => {
         resolve(null)
       }, jasmine.DEFAULT_TIMEOUT_INTERVAL - 2000)
 
-      queueClient.getFeaturingResultQueue().process(function (job, done) {
+      const test = data => {
         clearTimeout(timer)
-        resolve(job.data)
-        done()
-      })
+        featuringQueue.off(FEATURE_PROCESSED, test)
+        resolve(data)
+      }
+
+      featuringQueue.on(FEATURE_PROCESSED, test)
     })
 
-    console.log('RESULT ---> ' + JSON.stringify(result || {}))
+    // console.log('RESULT ---> ' + JSON.stringify(result || {}))
+    expect(result).not.toBeNull()
+  })
+
+  it('Debería publicar los features de un perro encontrado', async () => {
+    const toSend = {
+      profileId: FOUNDDOG_PROF_ID,
+      profileType: 'foundpet'
+    }
+
+    await queueClient.publishFeature(toSend)
+
+    const result = await new Promise(resolve => {
+      const timer = setTimeout(() => {
+        resolve(null)
+      }, jasmine.DEFAULT_TIMEOUT_INTERVAL - 2000)
+
+      const test = data => {
+        clearTimeout(timer)
+        featuringQueue.off(FEATURE_PROCESSED, test)
+        resolve(data)
+      }
+
+      featuringQueue.on(FEATURE_PROCESSED, test)
+    })
+
+    // console.log('RESULT ' + JSON.stringify(result))
+
+    expect(result).not.toBeNull()
+  })
+
+  it('Debería publicar los features de un perro encontrado', async () => {
+    const toCmp = {
+      mainProfileId: LOSTDOG_PROF_ID,
+      links: [ FOUNDDOG_PROF_ID ]
+    }
+
+    await queueClient.calculateFeatureGroupScore(toCmp)
+
+    const result = await new Promise(resolve => {
+      const timer = setTimeout(() => {
+        resolve(null)
+      }, jasmine.DEFAULT_TIMEOUT_INTERVAL - 2000)
+
+      const test = data => {
+        clearTimeout(timer)
+        comparingQueue.off(COMPARING_PROCESSED, test)
+        resolve(data)
+      }
+
+      comparingQueue.on(COMPARING_PROCESSED, test)
+    })
+
+    // console.log('RESULT ' + JSON.stringify(result))
     expect(result).not.toBeNull()
   })
 
@@ -52,6 +127,10 @@ describe('TaskProcessor Queues', () => {
     await server.stop()
     await queueClient.stopAll()
     server = null
+    featuringQueue.removeAllListeners(FEATURE_PROCESSED)
+    featuringQueue = null
+    comparingQueue.removeAllListeners(COMPARING_PROCESSED)
+    comparingQueue = null
     console.log('Closed.')
   })
 })
