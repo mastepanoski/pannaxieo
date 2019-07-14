@@ -131,11 +131,12 @@ describe('TaskProcessor Queues', () => {
 
   afterAll(async () => {
     console.log('Closing test...')
+
     featuringQueue.removeAllListeners(FEATURE_PROCESSED)
     featuringQueue = null
     comparingQueue.removeAllListeners(COMPARING_PROCESSED)
     comparingQueue = null
-    console.log(path.resolve(`../featuregenerator/published_features/foundpet/${FOUNDDOG_PROF_ID}.npf.npz`))
+
     fs.unlinkSync(path.resolve(`../featuregenerator/published_features/foundpet/${FOUNDDOG_PROF_ID}.npf.npz`))
     fs.unlinkSync(path.resolve(`../featuregenerator/published_features/lostpet/${LOSTDOG_PROF_ID}.npf.npz`))
 
