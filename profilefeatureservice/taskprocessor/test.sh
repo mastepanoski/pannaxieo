@@ -1,9 +1,16 @@
 #!/bin/bash
-../.docker/start.sh
-../featuregenerator/run.sh &
-# PID_FG=`ps -elf | grep featuregenerator | grep -v grep | awk '{print $4}'`
-PID_FG=$!
+cd ..
+cd .docker
+./start.sh
+cd ..
+cd featuregenerator
+./run.sh &
 sleep 3s
+cd ..
+cd taskprocessor
 yarn test
-kill $PID_FG
-../.docker/stop.sh
+sleep 60s
+kill `ps -elf | grep featuregenerator | grep -v grep | awk '{print $4}'`
+cd ..
+cd .docker
+./destroy.sh
