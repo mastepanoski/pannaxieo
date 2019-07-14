@@ -1,6 +1,8 @@
 'use strict'
 
 const EventEmitter = require('events')
+const fs = require('fs')
+const path = require('path')
 const ServerBuilder = require('../server')
 const queueClient = require('../src/utils/queueClient')
 const faker = require('faker')
@@ -129,13 +131,19 @@ describe('TaskProcessor Queues', () => {
 
   afterAll(async () => {
     console.log('Closing test...')
-    await server.stop()
-    await queueClient.stopAll()
-    server = null
     featuringQueue.removeAllListeners(FEATURE_PROCESSED)
     featuringQueue = null
     comparingQueue.removeAllListeners(COMPARING_PROCESSED)
     comparingQueue = null
+    console.log(path.resolve(`../featuregenerator/published_features/foundpet/${FOUNDDOG_PROF_ID}.npf.npz`))
+    fs.unlinkSync(path.resolve(`../featuregenerator/published_features/foundpet/${FOUNDDOG_PROF_ID}.npf.npz`))
+    fs.unlinkSync(path.resolve(`../featuregenerator/published_features/lostpet/${LOSTDOG_PROF_ID}.npf.npz`))
+
+    await server.stop()
+    await queueClient.stopAll()
+
+    server = null
+
     console.log('Closed.')
   })
 })
