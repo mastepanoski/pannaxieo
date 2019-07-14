@@ -10,6 +10,8 @@ module.exports = async function (job) {
       ...job.data
     })
 
+    console.log('CALCULATED ' + JSON.stringify(response))
+
     await queueClient.publishComparingResult(response)
 
     return response

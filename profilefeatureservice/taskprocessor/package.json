@@ -7,7 +7,7 @@
   "license": "EULA",
   "private": true,
   "scripts": {
-    "test": "NODE_DEBUG=bull NODE_ENV=test jest --clearCache && NODE_DEBUG=bull NODE_ENV=test jest -i --detectOpenHandles --forceExit",
+    "test": "NODE_DEBUG=bull NODE_ENV=test jest --clearCache && NODE_DEBUG=bull NODE_ENV=test jest -i --detectOpenHandles --forceExit --runInBand",
     "lint": "standard --verbose | snazzy",
     "fixcode": "standard --fix | snazzy",
     "dev": "NODE_ENV=development node server.js",
@@ -18,15 +18,15 @@
     "bull": "3.10.0",
     "chalk": "^2.4.2",
     "dotenv": "8.0.0",
-    "grpc": "1.21.1",
-    "ioredis": "^4.11.1"
+    "grpc": "1.22.2",
+    "ioredis": "4.11.2"
   },
   "devDependencies": {
     "faker": "^4.1.0",
     "husky": "3.0.0",
     "jest": "24.8.0",
     "snazzy": "^8.0.0",
-    "standard": "^12.0.1"
+    "standard": "13.0.2"
   },
   "husky": {
     "hooks": {

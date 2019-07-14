@@ -77,22 +77,25 @@ class FeaturePublisher(object):
             else:
                 return FAILED_AT_PUBLISHING_STATUS
         elif profile_type == FOUNDPET_FEATURETYPE:
-            im = Image.open(request.urlopen(image_url))
-            
-            resized = im.resize((IMG_WIDTH, IMG_HEIGHT), Image.BICUBIC)
-            
-            normalized = np.asarray(resized)
-            normalized = normalized.astype('float32')
-            normalized /= 255
-            
-            generated = vgen.generate(normalized)
-            generated = np.asarray(generated.squeeze())
+            if not image_url:
+                return INVALIDTYPE_PUBLISHING_STATUS
+            else:
+                im = Image.open(request.urlopen(image_url))
+                
+                resized = im.resize((IMG_WIDTH, IMG_HEIGHT), Image.BICUBIC)
+                
+                normalized = np.asarray(resized)
+                normalized = normalized.astype('float32')
+                normalized /= 255
+                
+                generated = vgen.generate(normalized)
+                generated = np.asarray(generated.squeeze())
 
-            os.makedirs(os.path.join(PUBLISHED_FEATURES_PATH, profile_type), exist_ok=True)
+                os.makedirs(os.path.join(PUBLISHED_FEATURES_PATH, profile_type), exist_ok=True)
 
-            np.savez(self.buildFeatureVectorPath(profile_type, profile_id), generated)
+                np.savez(self.buildFeatureVectorPath(profile_type, profile_id), generated)
 
-            return PUBLISHED_STATUS
+                return PUBLISHED_STATUS
         else:
             return INVALIDTYPE_PUBLISHING_STATUS    
 

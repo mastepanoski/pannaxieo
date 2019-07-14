@@ -16,6 +16,7 @@ jasmine.DEFAULT_TIMEOUT_INTERVAL = 320000
 
 const FEATURE_PROCESSED = 'feature_processed'
 const COMPARING_PROCESSED = 'comparing_processed'
+const FEATURED_STATUS = 'FEATURED'
 
 describe('TaskProcessor Queues', () => {
   let server
@@ -34,12 +35,12 @@ describe('TaskProcessor Queues', () => {
       done()
     })
     queueClient.getComparingResultQueue().process(function (job, done) {
-      featuringQueue.emit(COMPARING_PROCESSED, job.data)
+      comparingQueue.emit(COMPARING_PROCESSED, job.data)
       done()
     })
 
-    FOUNDDOG_PROF_ID = 'test-' + faker.random.uuid()
-    LOSTDOG_PROF_ID = 'test-' + faker.random.uuid()
+    FOUNDDOG_PROF_ID = 'test-f-' + faker.random.uuid()
+    LOSTDOG_PROF_ID = 'test-l-' + faker.random.uuid()
   })
 
   it('Debería publicar los features de un perro perdido', async () => {
@@ -65,12 +66,13 @@ describe('TaskProcessor Queues', () => {
       featuringQueue.on(FEATURE_PROCESSED, test)
     })
 
-    // console.log('RESULT ---> ' + JSON.stringify(result || {}))
-    expect(result).not.toBeNull()
+    expect(result).toHaveProperty('profile_id', LOSTDOG_PROF_ID)
+    expect(result).toHaveProperty('op_status', FEATURED_STATUS)
   })
 
   it('Debería publicar los features de un perro encontrado', async () => {
     const toSend = {
+      imageUrl: 'https://images.dog.ceo/breeds/puggle/IMG_075427.jpg',
       profileId: FOUNDDOG_PROF_ID,
       profileType: 'foundpet'
     }
@@ -91,15 +93,14 @@ describe('TaskProcessor Queues', () => {
       featuringQueue.on(FEATURE_PROCESSED, test)
     })
 
-    // console.log('RESULT ' + JSON.stringify(result))
-
-    expect(result).not.toBeNull()
+    expect(result).toHaveProperty('profile_id', FOUNDDOG_PROF_ID)
+    expect(result).toHaveProperty('op_status', FEATURED_STATUS)
   })
 
-  it('Debería publicar los features de un perro encontrado', async () => {
+  it('Debería comparar los features de dos perros', async () => {
     const toCmp = {
       mainProfileId: LOSTDOG_PROF_ID,
-      links: [ FOUNDDOG_PROF_ID ]
+      links: [FOUNDDOG_PROF_ID]
     }
 
     await queueClient.calculateFeatureGroupScore(toCmp)
@@ -118,8 +119,12 @@ describe('TaskProcessor Queues', () => {
       comparingQueue.on(COMPARING_PROCESSED, test)
     })
 
-    // console.log('RESULT ' + JSON.stringify(result))
     expect(result).not.toBeNull()
+
+    expect(result).toHaveProperty('linkScores')
+    expect(result).toHaveProperty('main_profile_id', toCmp.mainProfileId)
+    expect(result.linkScores.findIndex(item => item.profile_id === toCmp.links[0])).toEqual(0)
+    expect(result.linkScores[0]).toHaveProperty('score')
   })
 
   afterAll(async () => {
