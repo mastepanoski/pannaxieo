@@ -22,8 +22,8 @@ const fileValidator = validMimeTypes => Joi
         'content-disposition': Joi
           .string()
           .required(),
-        'name': Joi.string(),
-        'filename': Joi.string(),
+        name: Joi.string(),
+        filename: Joi.string(),
         'content-type': Joi
           .string()
           .valid(validMimeTypes)

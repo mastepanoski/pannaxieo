@@ -6,7 +6,7 @@ const streamToPromise = require('stream-to-promise')
 const fs = require('fs-extra')
 
 const DEFAULT_ACCEPT_HEADER = {
-  'accept': 'application/json'
+  accept: 'application/json'
 }
 const DEFAULT_CONTENT_HEADER = {
   'content-type': 'application/json'
@@ -41,12 +41,12 @@ module.exports = async function () {
       const form = new FormData()
 
       if (body && Object.keys(body).length) {
-        for (let prop in body) {
+        for (const prop in body) {
           form.append(prop, body[prop])
         }
       }
 
-      for (let file in files) {
+      for (const file in files) {
         form.append(file, fs.createReadStream(files[file]))
       }
 

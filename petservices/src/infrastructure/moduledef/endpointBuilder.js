@@ -132,7 +132,7 @@ const acceptMapper = (
   paramsMap /*: [[string, string]] */,
   toMap /*: string */
 ) => endpoint => {
-  let out = {
+  const out = {
     ...endpoint
   }
 
@@ -180,7 +180,7 @@ const acceptFiles = (
   paramsMap /*: [[string, string]] */,
   maxBytes /*: number */
 ) => endpoint => {
-  let out = acceptMapper(paramsMap, 'payload')(endpoint)
+  const out = acceptMapper(paramsMap, 'payload')(endpoint)
 
   paramsMap.forEach(mapped => {
     out.definition.config.validate.payload[mapped[0]] = out.definition.config.validate.payload[mapped[0]].meta({
@@ -231,12 +231,12 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
           'hapi-swagger': {
             consumes: ['application/json'],
             responses: {
-              '200': {
-                'description': 'Success',
-                'schema': Joi.object(outputDTO.schema).label('Result')
+              200: {
+                description: 'Success',
+                schema: Joi.object(outputDTO.schema).label('Result')
               },
-              '400': {
-                'description': 'BadRequest'
+              400: {
+                description: 'BadRequest'
               }
             }
           }
@@ -250,8 +250,8 @@ const defineShape = (...fncs /*: [({}) => {}] */) => ({
   })
 }
 
-const fromUrlToDTOParam = (from, to) => ([ from, to ])
-const identityParamMap = from => ([ from, from ])
+const fromUrlToDTOParam = (from, to) => ([from, to])
+const identityParamMap = from => ([from, from])
 
 module.exports = {
   getUploadFileData,

@@ -328,10 +328,10 @@ describe('Testing endpointBuilder', () => {
         version: 1
       },
       payload: {
-        'field_1': {
+        field_1: {
           a: 1
         },
-        'field_2': 'sample'
+        field_2: 'sample'
       }
     }
 
@@ -378,7 +378,7 @@ describe('Testing endpointBuilder', () => {
 
     aShape.definition.config.handler(sampleRequest, {
       response: function (data) {
-        let res = {
+        const res = {
           result: data,
           statusCode: 100
         }
