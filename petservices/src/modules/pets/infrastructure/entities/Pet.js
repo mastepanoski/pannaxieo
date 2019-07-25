@@ -62,7 +62,7 @@ const TABLE_ATTRIBUTES = {
     type: Sequelize.UUID,
     allowNull: false,
     references: {
-      model: 'userProfiles',
+      model: 'user_profiles',
       key: 'id'
     },
     onUpdate: 'cascade',
@@ -72,7 +72,7 @@ const TABLE_ATTRIBUTES = {
     type: Sequelize.UUID,
     allowNull: false,
     references: {
-      model: 'imageFile',
+      model: 'image_files',
       key: 'id'
     },
     onUpdate: 'cascade',
