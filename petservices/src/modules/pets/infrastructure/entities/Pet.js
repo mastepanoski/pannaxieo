@@ -2,6 +2,8 @@
 
 const Sequelize = require('sequelize')
 const ModelBuilder = require('../../../../infrastructure/datasources/modelBuilder')
+const ImageFile = require('../../../imagefiles/infrastructure/entities/ImageFile')
+const UserProfile = require('../../../userprofiles/infrastructure/entities/UserProfile')
 
 const TABLE_NAME = 'pets'
 const TABLE_ATTRIBUTES = {
@@ -58,11 +60,23 @@ const TABLE_ATTRIBUTES = {
   },
   user_profile_id: {
     type: Sequelize.UUID,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'userProfiles',
+      key: 'id'
+    },
+    onUpdate: 'cascade',
+    onDelete: 'restrict'
   },
   image_file_id: {
     type: Sequelize.UUID,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'imageFile',
+      key: 'id'
+    },
+    onUpdate: 'cascade',
+    onDelete: 'restrict'
   },
   notification_date: {
     type: Sequelize.DATEONLY,
@@ -72,7 +86,29 @@ const TABLE_ATTRIBUTES = {
   created_at: Sequelize.DATE
 }
 
-module.exports = new ModelBuilder(TABLE_NAME, TABLE_ATTRIBUTES, {
+class Pet extends ModelBuilder {
+  build (connection) {
+    const model = super.build(connection)
+    const imageFile = ImageFile.build(connection)
+    const userProfile = UserProfile.build(connection)
+
+    model.belongsTo(imageFile, {
+      foreignKey: 'image_file_id',
+      targetKey: 'id',
+      as: 'imageFile'
+    })
+
+    model.belongsTo(userProfile, {
+      foreignKey: 'user_profile_id',
+      targetKey: 'id',
+      as: 'userProfile'
+    })
+
+    return model
+  }
+}
+
+module.exports = new Pet(TABLE_NAME, TABLE_ATTRIBUTES, {
   charset: 'utf8',
   timestamps: true,
   underscored: true,
