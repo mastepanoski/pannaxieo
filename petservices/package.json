@@ -5,15 +5,18 @@
   "main": "src/server.js",
   "private": true,
   "scripts": {
-    "test": "echo 'Tensorflow is required to test' && NODE_ENV=test npm run restartdb && NODE_ENV=test jest --clearCache && NODE_ENV=test jest -i --detectOpenHandles --forceExit",
+    "test": "echo 'Tensorflow is required to test' && (export NODE_ENV=test || set NODE_ENV=test) && npm --scripts-prepend-node-path=true run restartdb && jest --clearCache && jest -i --detectOpenHandles --forceExit --runInBand",
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
     "fixcode": "standard --fix",
-    "start": "NODE_ENV=production node ./index.js",
+    "start": "(export NODE_ENV=production || set NODE_ENV=production) node ./index.js",
+    "dev": "nodemon ./index.js",
     "restartdb": "sequelize db:migrate:undo:all && sequelize db:migrate",
     "updatedb": "sequelize db:migrate",
-    "restarttestdb": "NODE_ENV=test sequelize db:migrate:undo:all && NODE_ENV=test sequelize db:migrate && NODE_ENV=test sequelize db:seed:all --seeders-path=seeders/test",
-    "updatetestdb": "NODE_ENV=test sequelize db:migrate"
+    "restarttestdb": "(export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate:undo:all && (export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate && (export NODE_ENV=test || set NODE_ENV=test) && sequelize db:seed:all --seeders-path=src/infrastructure/datasources/seeders/test",
+    "updatetestdb": "(export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate",
+    "migration:generate": "sequelize migration:generate --name",
+    "seed:generate": "sequelize seed:generate --name"
   },
   "author": "Mauro Stepanoski <mastepanoski@gmail.com>",
   "license": "EULA",
@@ -31,9 +34,9 @@
     "hapi-swagger": "10.0.2",
     "moment": "2.24.0",
     "mysql2": "1.6.5",
-    "query-string": "6.8.1",
+    "query-string": "6.8.2",
     "ramda": "^0.26.1",
-    "sequelize": "5.10.2",
+    "sequelize": "5.11.0",
     "sequelize-cli": "5.5.0",
     "sharp": "0.22.1",
     "uuid": "3.3.2"
@@ -45,6 +48,7 @@
     "form-data": "2.5.0",
     "husky": "3.0.1",
     "jest": "24.8.0",
+    "nodemon": "^1.19.1",
     "snazzy": "8.0.0",
     "standard": "13.1.0",
     "stream-to-promise": "^2.2.0"

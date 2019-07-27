@@ -9,6 +9,6 @@ const path = require('path')
 
 module.exports = {
   'config':          path.resolve('src', 'infrastructure', 'datasources', 'config.js'),
-  'migrations-path': path.resolve('src', 'infrastructure', 'migrations'),
-  'seeders-path': path.resolve('src', 'infrastructure', 'seeders')
+  'migrations-path': path.resolve('src', 'infrastructure', 'datasources', 'migrations'),
+  'seeders-path': path.resolve('src', 'infrastructure', 'datasources', 'seeders')
 }
