@@ -1,0 +1,138 @@
+'use strict'
+
+const {
+  Op
+} = require('sequelize')
+const {
+  triggerValidationError
+} = require('../../../../infrastructure/moduledef/normalizeError')
+const paginator = require('../../../../infrastructure/datasources/paginatorUtility')
+const prepareConds = require('../../../../infrastructure/datasources/prepareCondsUtility')
+
+module.exports = {
+  build: function (context) {
+    const userProfile = require('../entities/UserProfile').build(context.config.db.connection)
+
+    async function create (data) {
+      try {
+        const savedProfile = await userProfile.create(
+          data,
+          {
+            logging: context.config.logging
+          }
+        )
+
+        return savedProfile.toJSON()
+      } catch (err) {
+        if (err.message.indexOf('ValidationError') >= 0) {
+          triggerValidationError(err.message)
+        } else {
+          throw err
+        }
+      }
+    }
+
+    async function remove ({
+      id = null,
+      user_uid: userUid = null
+    }) {
+      if (!id && !userUid) {
+        triggerValidationError('You should pass the ID or user UID from the user profile')
+      }
+
+      const where = {
+        [id ? 'id' : 'user_uid']: {
+          [Op.eq]: id || userUid
+        }
+      }
+
+      const toRemove = await userProfile.findOne({
+        logging: context.config.logging,
+        where
+      })
+
+      if (!toRemove) {
+        triggerValidationError('The user profile was not found')
+      }
+
+      await userProfile.destroy({
+        logging: context.config.logging,
+        where
+      })
+
+      return toRemove.toJSON()
+    }
+
+    async function update ({ id, ...restData }) {
+      const toUpdate = await userProfile.findOne({
+        logging: context.config.logging,
+        where: {
+          id
+        }
+      })
+
+      if (!toUpdate) {
+        triggerValidationError('The user profile does not exist')
+      }
+
+      await userProfile.update(restData, {
+        logging: context.config.logging,
+        where: {
+          id: {
+            [Op.eq]: id
+          }
+        }
+      })
+
+      const updated = await userProfile.findOne({
+        logging: context.config.logging,
+        where: {
+          id
+        }
+      })
+
+      return updated.toJSON()
+    }
+
+    async function find ({
+      id = null,
+      user_uid: userUid = null,
+      page = 1,
+      limit = paginator.DEFAULT_LIMIT_PER_PAGE
+    } = {}) {
+      limit = limit || paginator.DEFAULT_LIMIT_PER_PAGE
+
+      const offset = paginator.calculateOffset(page, limit)
+      let opts = {
+        limit,
+        offset,
+        logging: context.config.logging
+      }
+
+      if (id) {
+        opts = prepareConds(opts, 'id', Op.eq, id)
+      }
+
+      if (userUid) {
+        opts = prepareConds(opts, 'name', Op.eq, userUid)
+      }
+
+      const result = await userProfile.findAndCountAll(opts)
+      const collection = result.rows.map(item => item.toJSON())
+
+      return {
+        total: result.count,
+        page,
+        limit,
+        collection
+      }
+    }
+
+    return Object.freeze({
+      create,
+      remove,
+      update,
+      find
+    })
+  }
+}
