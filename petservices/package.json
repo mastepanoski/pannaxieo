@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "private": true,
   "scripts": {
-    "test": "echo 'Tensorflow is required to test' && (export NODE_ENV=test || set NODE_ENV=test) && npm --scripts-prepend-node-path=true run restartdb && jest --clearCache && jest -i --detectOpenHandles --forceExit --runInBand",
+    "test": "echo 'Tensorflow is required to test' && npm --scripts-prepend-node-path=true run restarttestdb && jest --clearCache && export NODE_ENV=test || set NODE_ENV=test&& jest -i --detectOpenHandles --forceExit --runInBand",
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
     "fixcode": "standard --fix",
@@ -13,8 +13,8 @@
     "dev": "nodemon ./index.js",
     "restartdb": "sequelize db:migrate:undo:all && sequelize db:migrate",
     "updatedb": "sequelize db:migrate",
-    "restarttestdb": "(export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate:undo:all && (export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate && (export NODE_ENV=test || set NODE_ENV=test) && sequelize db:seed:all --seeders-path=src/infrastructure/datasources/seeders/test",
-    "updatetestdb": "(export NODE_ENV=test || set NODE_ENV=test) && sequelize db:migrate",
+    "restarttestdb": "export NODE_ENV=test || set NODE_ENV=test&& sequelize db:migrate:undo:all && export NODE_ENV=test || set NODE_ENV=test&& sequelize db:migrate && export NODE_ENV=test || set NODE_ENV=test&& sequelize db:seed:all --seeders-path=src/infrastructure/datasources/seeders/test",
+    "updatetestdb": "export NODE_ENV=test || set NODE_ENV=test&& sequelize db:migrate",
     "migration:generate": "sequelize migration:generate --name",
     "seed:generate": "sequelize seed:generate --name"
   },

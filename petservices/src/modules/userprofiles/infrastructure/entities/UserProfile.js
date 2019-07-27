@@ -27,13 +27,11 @@ const TABLE_ATTRIBUTES = {
   },
   user_uid: {
     type: Sequelize.STRING(64),
-    allowNull: false,
-    defaultValue: null
+    allowNull: false
   },
   suspended: {
     type: Sequelize.BOOLEAN,
-    allowNull: false,
-    defaultValue: false
+    allowNull: false
   },
   updated_at: Sequelize.DATE,
   created_at: Sequelize.DATE
