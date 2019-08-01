@@ -1,0 +1,41 @@
+'use strict'
+const path = require('path')
+const uuidv4 = require('uuid/v4')
+const sharp = require('sharp')
+
+module.exports = function (uploadDir, autoRename = true) {
+  async function uploadAndResize (stream, filename, {
+    width = 448
+  } = {}) {
+    const filenameExt = filename
+      .split('.')
+      .pop()
+    const newFilename = autoRename ? uuidv4() + '.' + filenameExt : filename
+    const destPath = path.join(uploadDir, newFilename)
+
+    return new Promise((resolve, reject) => {
+      const chunks = []
+
+      stream.on('data', chunk => {
+        chunks.push(chunk)
+      })
+
+      stream.on('end', async (err) => {
+        if (err) {
+          reject(err)
+        } else {
+          try {
+            await sharp(Buffer.concat(chunks)).resize(width, null).toFile(destPath)
+            resolve(newFilename)
+          } catch (err) {
+            reject(err)
+          }
+        }
+      })
+    })
+  }
+
+  return Object.freeze({
+    uploadAndResize
+  })
+}
