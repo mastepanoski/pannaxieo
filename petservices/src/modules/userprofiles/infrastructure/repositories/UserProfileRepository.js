@@ -114,7 +114,7 @@ module.exports = {
       }
 
       if (userUid) {
-        opts = prepareConds(opts, 'name', Op.eq, userUid)
+        opts = prepareConds(opts, 'user_uid', Op.eq, userUid)
       }
 
       const result = await userProfile.findAndCountAll(opts)
