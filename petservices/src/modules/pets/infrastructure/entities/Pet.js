@@ -2,8 +2,12 @@
 
 const Sequelize = require('sequelize')
 const ModelBuilder = require('../../../../infrastructure/datasources/modelBuilder')
-const ImageFile = require('../../../imagefiles/infrastructure/entities/ImageFile')
 const UserProfile = require('../../../userprofiles/infrastructure/entities/UserProfile')
+const {
+  VALID_PET_TYPES,
+  VALID_PET_STATES,
+  VALID_PET_PROFILE_TYPES
+} = require('../constants')
 
 const TABLE_NAME = 'pets'
 const TABLE_ATTRIBUTES = {
@@ -39,11 +43,17 @@ const TABLE_ATTRIBUTES = {
   },
   pet_type: {
     type: Sequelize.STRING(10),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      isIn: [VALID_PET_TYPES]
+    }
   },
   profile_type: {
     type: Sequelize.STRING(10),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      isIn: [VALID_PET_PROFILE_TYPES]
+    }
   },
   name: {
     type: Sequelize.STRING(150),
@@ -55,8 +65,10 @@ const TABLE_ATTRIBUTES = {
   },
   pet_state: {
     type: Sequelize.STRING(15),
-    allowNull: false,
-    defaultValue: 'drafted'
+    defaultValue: 'drafted',
+    validate: {
+      isIn: [VALID_PET_STATES]
+    }
   },
   user_profile_id: {
     type: Sequelize.UUID,
@@ -89,14 +101,7 @@ const TABLE_ATTRIBUTES = {
 class Pet extends ModelBuilder {
   build (connection) {
     const model = super.build(connection)
-    const imageFile = ImageFile.build(connection)
     const userProfile = UserProfile.build(connection)
-
-    model.belongsTo(imageFile, {
-      foreignKey: 'image_file_id',
-      targetKey: 'id',
-      as: 'imageFile'
-    })
 
     model.belongsTo(userProfile, {
       foreignKey: 'user_profile_id',
