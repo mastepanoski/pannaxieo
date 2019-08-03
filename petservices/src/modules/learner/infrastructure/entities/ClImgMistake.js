@@ -2,7 +2,6 @@
 
 const Sequelize = require('sequelize')
 const ModelBuilder = require('../../../../infrastructure/datasources/modelBuilder')
-const ImageFile = require('../../../imagefiles/infrastructure/entities/ImageFile')
 
 const TABLE_NAME = 'cl_img_mistakes'
 const TABLE_ATTRIBUTES = {
@@ -23,7 +22,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'restrict'
+    onDelete: 'cascade'
   },
   created_at: Sequelize.DATE
 }
@@ -31,13 +30,6 @@ const TABLE_ATTRIBUTES = {
 class ClImgMistake extends ModelBuilder {
   build (connection) {
     const model = super.build(connection)
-    const imageFile = ImageFile.build(connection)
-
-    model.belongsTo(imageFile, {
-      foreignKey: 'image_file_id',
-      targetKey: 'id',
-      as: 'imageFile'
-    })
 
     return model
   }
@@ -48,5 +40,5 @@ module.exports = new ClImgMistake(TABLE_NAME, TABLE_ATTRIBUTES, {
   timestamps: true,
   underscored: true,
   createdAt: 'created_at',
-  updatedAt: 'updated_at'
+  updatedAt: false
 })

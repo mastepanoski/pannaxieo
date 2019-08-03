@@ -37,7 +37,7 @@ describe('Testing ImageFileRepository', () => {
     imageFileRepository = ImageFileRepository.build({ config })
   })
 
-  it('It should create 5 image files and it should find them', async () => {
+  it('It should create image files and it should find them', async () => {
     for (const sampleFile of SAMPLE_IMAGE_FILES) {
       const dataStream = fs.createReadStream(path.resolve(sampleFile.filename))
 
@@ -76,7 +76,7 @@ describe('Testing ImageFileRepository', () => {
     }
   })
 
-  it('It should remove and image file', async () => {
+  it('It should remove an image file', async () => {
     const fileToRemove = createdImageFiles.pop()
 
     expect(fs.existsSync(path.join(config.uploadDir, path.basename(fileToRemove.filename)))).toBeTruthy()

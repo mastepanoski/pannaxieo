@@ -13,10 +13,20 @@ module.exports = {
   build: function (context) {
     const clImgMistake = require('../entities/ClImgMistake').build(context.config.db.connection)
 
-    async function create (data) {
+    async function create ({
+      image_file_id: imageFileId,
+      pet_type: petType
+    }) {
+      if (!imageFileId || !petType) {
+        triggerValidationError('You must provide an image file id and the correct pet type')
+      }
+
       try {
         const savedImgMistake = await clImgMistake.create(
-          data,
+          {
+            image_file_id: imageFileId,
+            pet_type: petType
+          },
           {
             logging: context.config.logging
           }
@@ -37,7 +47,7 @@ module.exports = {
       image_file_id: imageFileId = null
     }) {
       if (!id && !imageFileId) {
-        triggerValidationError('You should pass the ID or image file ID')
+        triggerValidationError('You must provide the ID or image file ID')
       }
 
       const where = {
