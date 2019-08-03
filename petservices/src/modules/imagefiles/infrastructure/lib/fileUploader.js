@@ -2,6 +2,7 @@
 const path = require('path')
 const uuidv4 = require('uuid/v4')
 const sharp = require('sharp')
+const fs = require('fs-extra')
 
 module.exports = function (uploadDir, autoRename = true) {
   async function uploadAndResize (stream, filename, {
@@ -11,6 +12,9 @@ module.exports = function (uploadDir, autoRename = true) {
       .split('.')
       .pop()
     const newFilename = autoRename ? uuidv4() + '.' + filenameExt : filename
+
+    fs.ensureDirSync(path.resolve(uploadDir))
+
     const destPath = path.join(uploadDir, newFilename)
 
     return new Promise((resolve, reject) => {

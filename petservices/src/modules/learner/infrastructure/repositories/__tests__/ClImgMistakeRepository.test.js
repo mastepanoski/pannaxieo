@@ -15,6 +15,8 @@ const ClImgMistakeRepository = require('../ClImgMistakeRepository')
 /* global describe */
 /* global beforeAll */
 /* global afterAll */
+/* global expect */
+/* global it */
 /* global jasmine */
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
@@ -25,6 +27,10 @@ describe('Testing ClImgMistakeRepository', () => {
 
   beforeAll(() => {
     clImgMistakeRepository = ClImgMistakeRepository.build({ config })
+  })
+
+  it('It should test something', async () => {
+    expect(1).toEqual(1)
   })
 
   afterAll(async () => {

@@ -1,5 +1,6 @@
 'use strict'
 
+const path = require('path')
 const fs = require('fs-extra')
 const {
   Op
@@ -14,6 +15,15 @@ module.exports = {
   build: function (context) {
     const imageFile = require('../entities/ImageFile').build(context.config.db.connection)
     const fileUploader = require('../lib/fileUploader')(context.config.uploadDir)
+    const cdn = require('../lib/cdn')(context.config)
+
+    const mapImgFile = ({
+      id,
+      filename
+    }) => ({
+      id,
+      filename: cdn.urlResolve(filename)
+    })
 
     async function create ({
       dataStream,
@@ -37,7 +47,7 @@ module.exports = {
           }
         )
 
-        return savedProfile.toJSON()
+        return savedProfile ? mapImgFile(savedProfile.toJSON()) : null
       } catch (err) {
         if (err.message.indexOf('ValidationError') >= 0) {
           triggerValidationError(err.message)
@@ -67,18 +77,18 @@ module.exports = {
         triggerValidationError('The image was not found')
       }
 
-      fs.remove(toRemove.filename, err => {
-        if (err) {
-          return console.error(err)
-        }
-      })
+      try {
+        fs.removeSync(path.resolve(context.config.uploadDir, path.basename(toRemove.filename)))
+      } catch (err) {
+        console.error(`Error trying to remove image file ${toRemove.filename} from ${context.config.uploadDir}`)
+      }
 
       await imageFile.destroy({
         logging: context.config.logging,
         where
       })
 
-      return toRemove.toJSON()
+      return toRemove ? mapImgFile(toRemove.toJSON()) : null
     }
 
     async function find ({
@@ -105,7 +115,7 @@ module.exports = {
       }
 
       const result = await imageFile.findAndCountAll(opts)
-      const collection = result.rows.map(item => item.toJSON())
+      const collection = result.rows.map(item => mapImgFile(item.toJSON()))
 
       return {
         total: result.count,

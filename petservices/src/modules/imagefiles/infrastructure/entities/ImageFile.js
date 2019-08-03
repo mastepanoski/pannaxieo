@@ -29,5 +29,7 @@ module.exports = new ImageFile(TABLE_NAME, TABLE_ATTRIBUTES, {
   charset: 'utf8',
   timestamps: true,
   underscored: true,
-  createdAt: 'created_at'
+  createdAt: 'created_at',
+  // Disable updateAt timestamp
+  updatedAt: false
 })
