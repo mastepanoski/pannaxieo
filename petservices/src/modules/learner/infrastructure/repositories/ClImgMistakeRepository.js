@@ -5,13 +5,13 @@ const {
 } = require('sequelize')
 const {
   triggerValidationError
-} = require('../../../../infrastructure/moduledef/normalizeError')
-const paginator = require('../../../../infrastructure/datasources/paginatorUtility')
-const prepareConds = require('../../../../infrastructure/datasources/prepareCondsUtility')
+} = require('@quickwire/moduledef/normalizeError')
+const paginator = require('@quickwire/datasources/paginatorUtility')
+const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
 module.exports = {
   build: function (context) {
-    const clImgMistake = require('../entities/ClImgMistake').build(context.config.db.connection)
+    const clImgMistake = require('../entities/ClImgMistake').build(context.globalConfig.db.connection)
 
     async function create ({
       image_file_id: imageFileId,
@@ -28,7 +28,7 @@ module.exports = {
             pet_type: petType
           },
           {
-            logging: context.config.logging
+            logging: context.globalConfig.logging
           }
         )
 
@@ -57,7 +57,7 @@ module.exports = {
       }
 
       const toRemove = await clImgMistake.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -66,7 +66,7 @@ module.exports = {
       }
 
       await clImgMistake.destroy({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -86,7 +86,7 @@ module.exports = {
       let opts = {
         limit,
         offset,
-        logging: context.config.logging
+        logging: context.globalConfig.logging
       }
 
       if (id) {

@@ -43,7 +43,7 @@ function generatePets ({
       pet_type: imageFiles[idx].filename.toLowerCase().indexOf('dog') >= 0 ? 'dog' : 'cat',
       profile_type: VALID_PET_PROFILE_TYPES[faker.random.number({
         min: 0,
-        max: VALID_PET_PROFILE_TYPES - 1
+        max: VALID_PET_PROFILE_TYPES.length - 1
       })],
       pet_state: DRAFTED_PET_STATE,
       image_file_id: imageFiles[idx].id,

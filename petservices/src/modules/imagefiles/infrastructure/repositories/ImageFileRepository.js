@@ -7,15 +7,15 @@ const {
 } = require('sequelize')
 const {
   triggerValidationError
-} = require('../../../../infrastructure/moduledef/normalizeError')
-const paginator = require('../../../../infrastructure/datasources/paginatorUtility')
-const prepareConds = require('../../../../infrastructure/datasources/prepareCondsUtility')
+} = require('@quickwire/moduledef/normalizeError')
+const paginator = require('@quickwire/datasources/paginatorUtility')
+const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
 module.exports = {
   build: function (context) {
-    const imageFile = require('../entities/ImageFile').build(context.config.db.connection)
-    const fileUploader = require('../lib/fileUploader')(context.config.uploadDir)
-    const cdn = require('../lib/cdn')(context.config)
+    const imageFile = require('../entities/ImageFile').build(context.globalConfig.db.connection)
+    const fileUploader = require('../lib/fileUploader')(context.globalConfig.uploadDir)
+    const cdn = require('../lib/cdn')(context.globalConfig)
 
     const mapImgFile = ({
       id,
@@ -43,7 +43,7 @@ module.exports = {
             filename: savedFilename
           },
           {
-            logging: context.config.logging
+            logging: context.globalConfig.logging
           }
         )
 
@@ -69,7 +69,7 @@ module.exports = {
       }
 
       const toRemove = await imageFile.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -78,13 +78,13 @@ module.exports = {
       }
 
       try {
-        fs.removeSync(path.resolve(context.config.uploadDir, path.basename(toRemove.filename)))
+        fs.removeSync(path.resolve(context.globalConfig.uploadDir, path.basename(toRemove.filename)))
       } catch (err) {
         console.error(`Error trying to remove image file ${toRemove.filename} from ${context.config.uploadDir}`)
       }
 
       await imageFile.destroy({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -103,7 +103,7 @@ module.exports = {
       let opts = {
         limit,
         offset,
-        logging: context.config.logging
+        logging: context.globalConfig.logging
       }
 
       if (id) {

@@ -1,7 +1,7 @@
 'use strict'
 
 const Sequelize = require('sequelize')
-const ModelBuilder = require('../../../../infrastructure/datasources/modelBuilder')
+const ModelBuilder = require('@quickwire/datasources/modelBuilder')
 
 const TABLE_NAME = 'cl_img_mistakes'
 const TABLE_ATTRIBUTES = {

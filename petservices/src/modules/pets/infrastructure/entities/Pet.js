@@ -1,7 +1,7 @@
 'use strict'
 
 const Sequelize = require('sequelize')
-const ModelBuilder = require('../../../../infrastructure/datasources/modelBuilder')
+const ModelBuilder = require('@quickwire/datasources/modelBuilder')
 const UserProfile = require('../../../userprofiles/infrastructure/entities/UserProfile')
 const {
   VALID_PET_TYPES,
@@ -82,13 +82,13 @@ const TABLE_ATTRIBUTES = {
   },
   image_file_id: {
     type: Sequelize.UUID,
-    allowNull: false,
+    allowNull: true,
     references: {
       model: 'image_files',
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'restrict'
+    onDelete: 'set null'
   },
   notification_date: {
     type: Sequelize.DATEONLY,

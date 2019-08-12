@@ -5,24 +5,24 @@ const {
 } = require('sequelize')
 const {
   triggerValidationError
-} = require('../../../../infrastructure/moduledef/normalizeError')
-const paginator = require('../../../../infrastructure/datasources/paginatorUtility')
-const prepareConds = require('../../../../infrastructure/datasources/prepareCondsUtility')
+} = require('@quickwire/moduledef/normalizeError')
+const paginator = require('@quickwire/datasources/paginatorUtility')
+const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
 module.exports = {
   build: function (context) {
-    const pet = require('../entities/Pet').build(context.config.db.connection)
+    const pet = require('../entities/Pet').build(context.globalConfig.db.connection)
 
     async function create (data) {
       try {
         const savedPet = await pet.create(
           data, {
-            logging: context.config.logging
+            logging: context.globalConfig.logging
           }
         )
 
         const created = await pet.findOne({
-          logging: context.config.logging,
+          logging: context.globalConfig.logging,
           where: {
             id: savedPet.id
           }
@@ -57,7 +57,7 @@ module.exports = {
             exclude: ['updated_at', 'created_at']
           }
         }],
-        logging: context.config.logging
+        logging: context.globalConfig.logging
       }
 
       if (id) {
@@ -95,7 +95,7 @@ module.exports = {
       }
 
       const toRemove = await pet.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         include: [{
           association: 'userProfile',
           attributes: {
@@ -110,7 +110,7 @@ module.exports = {
       }
 
       await pet.destroy({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -122,7 +122,7 @@ module.exports = {
       ...restData
     }) {
       const toUpdate = await pet.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where: {
           id
         }
@@ -133,7 +133,7 @@ module.exports = {
       }
 
       await pet.update(restData, {
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where: {
           id: {
             [Op.eq]: id
@@ -142,7 +142,7 @@ module.exports = {
       })
 
       const updated = await pet.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         include: [{
           association: 'userProfile',
           attributes: {

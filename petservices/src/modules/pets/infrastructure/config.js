@@ -8,7 +8,7 @@ module.exports = moduleFactory({
   name: '@naxieo.pan.srv.pets',
   version: '1.0.0',
   setup: setupCtx => {
-    setupCtx.context.set('PetsRepository', PetsRepository.build(setupCtx.context))
+    setupCtx.context.addDependency('PetsRepository', PetsRepository.build(setupCtx.context))
     PetsRestController.setup(setupCtx)
   }
 })

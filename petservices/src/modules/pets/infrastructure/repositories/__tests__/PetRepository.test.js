@@ -9,21 +9,21 @@
  * SO AVOID TO MOCKUP ENTITIES HERE!
  */
 
-const faker = require('faker')
+// const faker = require('faker')
 const path = require('path')
 const fs = require('fs-extra')
-const config = require('../../../../../infrastructure/apiserver/config')
-const UserProfileRepository = require('../../../../userprofiles/infrastructure/repositories/UserProfileRepository')
-const ImageFileRepository = require('../../../../imagefiles/infrastructure/repositories/ImageFileRepository')
+const config = require('@quickwire/apiserver/config')
+const UserProfileRepository = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/UserProfileRepository')
+const ImageFileRepository = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/ImageFileRepository')
 const PetRepository = require('../PetRepository')
-const paginator = require('../../../../../infrastructure/datasources/paginatorUtility')
+// const paginator = require('@quickwire/datasources/paginatorUtility')
 const {
   SAMPLE_USER_PROFILES,
   generatePets
 } = require('../__fixtures__/pets.fixtures')
 const {
   SAMPLE_IMAGE_FILES
-} = require('../../../../imagefiles/infrastructure/repositories/__fixtures__/imageFiles.fixtures')
+} = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/__fixtures__/imageFiles.fixtures')
 
 /* global describe */
 /* global beforeAll */
@@ -43,14 +43,14 @@ describe('Testing PetsRepository', () => {
   let createdImgFiles = []
 
   beforeAll(async () => {
-    userProfileRepository = userProfileRepository.build({
-      config
+    userProfileRepository = UserProfileRepository.build({
+      globalConfig: config
     })
     imageFileRepository = ImageFileRepository.build({
-      config
+      globalConfig: config
     })
-    petRepository = petRepository.build({
-      config
+    petRepository = PetRepository.build({
+      globalConfig: config
     })
 
     await Promise.all(SAMPLE_USER_PROFILES.map(async userProfile => {
@@ -82,7 +82,6 @@ describe('Testing PetsRepository', () => {
         updated_at,
         ...currentPet
       } = pets[idx]
-
       const {
         /* eslint no-unused-vars: off */
         /* eslint camelcase: off */
@@ -91,8 +90,8 @@ describe('Testing PetsRepository', () => {
         ...cPet
       } = await petRepository.create(currentPet)
 
-      expect(cPet).toHavePropery('id', pets[idx])
-      expect(cPet).toHavePropery('userProfile.id', pets[idx].user_profile_id)
+      expect(cPet).toHaveProperty('id', pets[idx])
+      expect(cPet).toHaveProperty('userProfile.id', pets[idx].user_profile_id)
       expect(cPet).toHaveProperty('image_file_id', pets[idx].image_file_id)
       expect(cPet).toHaveProperty('profile_type', pets[idx].profile_type)
       expect(savedDate).not.toBeNull()
@@ -135,11 +134,21 @@ describe('Testing PetsRepository', () => {
 
   afterAll(async () => {
     try {
-      await Promise.all(createdProfiles.map(({
+      await Promise.all(createdPets.map(({
+        id
+      }) => petRepository.remove({
+        id
+      })))
+      await Promise.all(createdImgFiles.map(({
+        id
+      }) => imageFileRepository.remove({
+        id
+      })))
+      /* await Promise.all(createdProfiles.map(({
         id
       }) => userProfileRepository.remove({
         id
-      })))
+      }))) */
       createdPets = null
       createdImgFiles = null
       createdProfiles = null

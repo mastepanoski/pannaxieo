@@ -3,7 +3,7 @@
 module.exports = Object.freeze({
   DRAFTED_PET_STATE: 'drafted',
   VALID_PET_STATES: [
-    this.DRAFTED_PET_STATE,
+    'drafted',
     'commited',
     'profiled',
     'resolved',

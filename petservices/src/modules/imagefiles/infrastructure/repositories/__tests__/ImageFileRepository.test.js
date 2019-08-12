@@ -13,9 +13,9 @@ const fs = require('fs-extra')
 const path = require('path')
 const faker = require('faker')
 
-const config = require('../../../../../infrastructure/apiserver/config')
+const config = require('@quickwire/apiserver/config')
 const ImageFileRepository = require('../ImageFileRepository')
-const paginator = require('../../../../../infrastructure/datasources/paginatorUtility')
+const paginator = require('@quickwire/datasources/paginatorUtility')
 const {
   SAMPLE_IMAGE_FILES
 } = require('../__fixtures__/imageFiles.fixtures')
@@ -34,7 +34,7 @@ describe('Testing ImageFileRepository', () => {
   let createdImageFiles = []
 
   beforeAll(() => {
-    imageFileRepository = ImageFileRepository.build({ config })
+    imageFileRepository = ImageFileRepository.build({ globalConfig: config })
   })
 
   it('It should create image files and it should find them', async () => {

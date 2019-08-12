@@ -10,10 +10,9 @@
  */
 
 const faker = require('faker')
-const util = require('util')
-const config = require('../../../../../infrastructure/apiserver/config')
+const config = require('@quickwire/apiserver/config')
 const UserProfileRepository = require('../UserProfileRepository')
-const paginator = require('../../../../../infrastructure/datasources/paginatorUtility')
+const paginator = require('@quickwire/datasources/paginatorUtility')
 const {
   SAMPLE_USER_PROFILES,
   generateUserProfiles
@@ -33,7 +32,7 @@ describe('Testing UserProfileRepository', () => {
   let createdProfiles = []
 
   beforeAll(() => {
-    userProfileRepository = UserProfileRepository.build({ config })
+    userProfileRepository = UserProfileRepository.build({ globalConfig: config })
   })
 
   it('It should create 20 users and it should find them', async () => {

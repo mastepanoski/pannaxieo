@@ -1,12 +1,17 @@
 'use strict'
+
+require('module-alias/register')
+
 const Hapi = require('@hapi/hapi')
 const Boom = require('@hapi/boom')
 const Inert = require('inert')
 const Vision = require('vision')
 const HapiSwagger = require('hapi-swagger')
-const Pack = require('../../../package')
+
 const config = require('./config')
 const routes = require('./router')(config)
+
+const Pack = require('@naxieo_petservices/package')
 
 class ServerBuilder {
   constructor () {

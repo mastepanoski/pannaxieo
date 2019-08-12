@@ -5,20 +5,20 @@ const {
 } = require('sequelize')
 const {
   triggerValidationError
-} = require('../../../../infrastructure/moduledef/normalizeError')
-const paginator = require('../../../../infrastructure/datasources/paginatorUtility')
-const prepareConds = require('../../../../infrastructure/datasources/prepareCondsUtility')
+} = require('@quickwire/moduledef/normalizeError')
+const paginator = require('@quickwire/datasources/paginatorUtility')
+const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
 module.exports = {
   build: function (context) {
-    const userProfile = require('../entities/UserProfile').build(context.config.db.connection)
+    const userProfile = require('../entities/UserProfile').build(context.globalConfig.db.connection)
 
     async function create (data) {
       try {
         const savedProfile = await userProfile.create(
           data,
           {
-            logging: context.config.logging
+            logging: context.globalConfig.logging
           }
         )
 
@@ -47,7 +47,7 @@ module.exports = {
       }
 
       const toRemove = await userProfile.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -56,7 +56,7 @@ module.exports = {
       }
 
       await userProfile.destroy({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where
       })
 
@@ -65,7 +65,7 @@ module.exports = {
 
     async function update ({ id, ...restData }) {
       const toUpdate = await userProfile.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where: {
           id
         }
@@ -76,7 +76,7 @@ module.exports = {
       }
 
       await userProfile.update(restData, {
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where: {
           id: {
             [Op.eq]: id
@@ -85,7 +85,7 @@ module.exports = {
       })
 
       const updated = await userProfile.findOne({
-        logging: context.config.logging,
+        logging: context.globalConfig.logging,
         where: {
           id
         }
@@ -106,7 +106,7 @@ module.exports = {
       let opts = {
         limit,
         offset,
-        logging: context.config.logging
+        logging: context.globalConfig.logging
       }
 
       if (id) {
