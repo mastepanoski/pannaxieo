@@ -23,6 +23,12 @@ module.exports = {
 
         const created = await pet.findOne({
           logging: context.globalConfig.logging,
+          include: [{
+            association: 'userProfile',
+            attributes: {
+              exclude: ['updated_at', 'created_at', 'coords']
+            }
+          }],
           where: {
             id: savedPet.id
           }

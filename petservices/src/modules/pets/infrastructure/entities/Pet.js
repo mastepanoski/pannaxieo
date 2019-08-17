@@ -20,14 +20,14 @@ const TABLE_ATTRIBUTES = {
     type: Sequelize.GEOMETRY('POINT'),
     allowNull: true,
     get: function () {
-      const geoPoint = this.getDataValue('position')
+      const geoPoint = this.getDataValue('coords')
       return (!geoPoint) ? null : geoPoint.coordinates
     },
     set: function (coords) {
       if (!coords) {
-        this.setDataValue('position', null)
+        this.setDataValue('coords', null)
       } else {
-        this.setDataValue('position', {
+        this.setDataValue('coords', {
           type: 'Point',
           coordinates: coords
         })

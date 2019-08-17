@@ -39,18 +39,22 @@ function generatePets ({
 
   for (let idx = 0; idx < imageFiles.length; idx++) {
     pets.push({
-      idx: faker.random.uuid(),
+      id: faker.random.uuid(),
       pet_type: imageFiles[idx].filename.toLowerCase().indexOf('dog') >= 0 ? 'dog' : 'cat',
       profile_type: VALID_PET_PROFILE_TYPES[faker.random.number({
         min: 0,
         max: VALID_PET_PROFILE_TYPES.length - 1
       })],
+      name: faker.name.firstName(),
+      desc: faker.lorem.paragraph(),
+      coords: [parseFloat(faker.address.latitude()), parseFloat(faker.address.longitude())],
       pet_state: DRAFTED_PET_STATE,
       image_file_id: imageFiles[idx].id,
       user_profile_id: userProfiles[faker.random.number({
         min: 0,
         max: userProfiles.length - 1
-      })].id
+      })].id,
+      notification_date: faker.date.recent()
     })
   }
 
