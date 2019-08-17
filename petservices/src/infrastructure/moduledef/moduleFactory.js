@@ -5,7 +5,7 @@ const defineContext = (globalConfig, server) => ({
   getDependency: key => server.app[key],
   addDependency: (key, cnt) => {
     server.app = {
-      ...server.app[key],
+      ...server.app,
       [key]: cnt
     }
   }
