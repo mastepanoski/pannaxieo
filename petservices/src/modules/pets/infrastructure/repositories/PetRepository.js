@@ -48,6 +48,8 @@ module.exports = {
       id = null,
       user_profile_id: userProfileId = null,
       pet_type: petType = null,
+      profile_type: profileType = null,
+      pet_state: petState = null,
       page = 1,
       limit = paginator.DEFAULT_LIMIT_PER_PAGE
     }) {
@@ -76,6 +78,14 @@ module.exports = {
 
       if (petType) {
         opts = prepareConds(opts, 'pet_type', Op.eq, petType)
+      }
+
+      if (profileType) {
+        opts = prepareConds(opts, 'profile_type', Op.eq, profileType)
+      }
+
+      if (petState) {
+        opts = prepareConds(opts, 'pet_state', Op.eq, petState)
       }
 
       const result = await pet.findAndCountAll(opts)

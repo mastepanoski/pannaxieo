@@ -27,20 +27,21 @@
     "@hapi/inert": "5.2.1",
     "@hapi/joi": "15.1.1",
     "@hapi/vision": "5.5.3",
+    "axios": "^0.19.0",
     "bull": "3.10.0",
-    "dotenv": "8.0.0",
+    "dotenv": "8.1.0",
     "fs-extra": "8.1.0",
     "glob": "7.1.4",
-    "hapi-swagger": "10.0.2",
+    "hapi-swagger": "10.1.0",
     "module-alias": "^2.2.1",
     "moment": "2.24.0",
     "mysql2": "1.6.5",
     "query-string": "6.8.2",
     "ramda": "^0.26.1",
-    "sequelize": "5.15.0",
+    "sequelize": "5.16.0",
     "sequelize-cli": "5.5.0",
     "sharp": "0.23.0",
-    "uuid": "3.3.2"
+    "uuid": "3.3.3"
   },
   "devDependencies": {
     "babel-eslint": "10.0.2",
@@ -51,7 +52,7 @@
     "jest": "24.9.0",
     "nodemon": "^1.19.1",
     "snazzy": "8.0.0",
-    "standard": "14.0.0-0",
+    "standard": "14.0.2",
     "stream-to-promise": "^2.2.0"
   },
   "standard": {

@@ -1,20 +1,38 @@
 'use strict'
 
+const DRAFTED_PET_STATE = 'drafted'
+const COMMITED_PET_STATE = 'commited'
+const PROFILED_PET_STATE = 'profiled'
+const RESOLVED_PET_STATE = 'resolved'
+const REMOVED_PET_STATE = 'removed'
+const LOSTPET_PROF_TYPE = 'lostpet'
+const FOUNDPET_PROF_TYPE = 'foundpet'
+const DOG_PET_TYPE = 'dog'
+const CAT_PET_TYPE = 'cat'
+
 module.exports = Object.freeze({
-  DRAFTED_PET_STATE: 'drafted',
+  DRAFTED_PET_STATE,
+  COMMITED_PET_STATE,
+  PROFILED_PET_STATE,
+  RESOLVED_PET_STATE,
+  REMOVED_PET_STATE,
+  LOSTPET_PROF_TYPE,
+  FOUNDPET_PROF_TYPE,
+  DOG_PET_TYPE,
+  CAT_PET_TYPE,
   VALID_PET_STATES: [
-    'drafted',
-    'commited',
-    'profiled',
-    'resolved',
-    'removed'
+    DRAFTED_PET_STATE,
+    COMMITED_PET_STATE,
+    PROFILED_PET_STATE,
+    RESOLVED_PET_STATE,
+    REMOVED_PET_STATE
   ],
   VALID_PET_PROFILE_TYPES: [
-    'lostpet',
-    'foundpet'
+    LOSTPET_PROF_TYPE,
+    FOUNDPET_PROF_TYPE
   ],
   VALID_PET_TYPES: [
-    'dog',
-    'cat'
+    DOG_PET_TYPE,
+    CAT_PET_TYPE
   ]
 })
