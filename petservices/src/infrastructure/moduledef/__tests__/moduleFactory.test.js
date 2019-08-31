@@ -1,6 +1,7 @@
 'use strict'
 
 const moduleFactory = require('../moduleFactory')
+const defineContext = require('../defineContext')
 
 /* global describe */
 /* global expect */
@@ -39,7 +40,7 @@ describe('Testing moduleFactory', () => {
         defineEndpoint(sampleEndoint)
       }
     }
-    const mod = moduleFactory(modDef)(config)
+    const mod = moduleFactory(modDef)(defineContext(config))
 
     expect(mod).toHaveProperty('name', modDef.name)
     expect(mod).toHaveProperty('version', modDef.version)

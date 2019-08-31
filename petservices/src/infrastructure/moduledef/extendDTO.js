@@ -1,12 +1,10 @@
 'use strict'
 
-const {
-  validate
-} = require('./commonDTOValidation')
+const { validate } = require('./commonDTOValidation')
 
 module.exports = (base, extend) => {
   const schema = {
-    ...base,
+    ...base.schema,
     ...extend
   }
 

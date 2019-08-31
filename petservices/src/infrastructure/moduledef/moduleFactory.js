@@ -1,16 +1,5 @@
 'use strict'
 
-const defineContext = (globalConfig, server) => ({
-  globalConfig,
-  getDependency: key => server.app[key],
-  addDependency: (key, cnt) => {
-    server.app = {
-      ...server.app,
-      [key]: cnt
-    }
-  }
-})
-
 const defineRoute = server => endpointDef => {
   server.route(endpointDef.definition)
 }
@@ -25,7 +14,7 @@ module.exports = ({
   version: '0.0.1',
   dependencies: null,
   setup: () => {}
-}) => config => {
+}) => context => {
   if (!name) {
     throw new Error('Se debe definir un nombre para el plugin')
   }
@@ -34,7 +23,7 @@ module.exports = ({
     register: (server, options) => {
       const afterResolve = server => {
         setup({
-          context: defineContext(config, server),
+          context,
           defineEndpoint: defineRoute(server)
         })
       }

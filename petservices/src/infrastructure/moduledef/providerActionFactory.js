@@ -1,5 +1,4 @@
 'use strict'
-
 const events = require('events')
 const {
   SERVICE_SUCCESS,
