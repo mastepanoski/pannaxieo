@@ -1,3 +1,36 @@
 'use strict'
 
-module.exports = {}
+const Joi = require('@hapi/joi')
+const {
+  validate,
+  coordinates
+} = require('@quickwire/moduledef/commonDTOValidation')
+const {
+  VALID_PET_TYPES,
+  VALID_PET_PROFILE_TYPES,
+  VALID_PET_STATES
+} = require('../constants')
+
+const schema = {
+  id: Joi.string().max(36).description('Pet system ID'),
+  coords: coordinates().description('Last location'),
+  pet_type: Joi.string().valid(VALID_PET_TYPES).required().description('Pet type (dog, cat)'),
+  profile_type: Joi.string().valid(VALID_PET_PROFILE_TYPES).required().description('Profile type (lost, found)'),
+  name: Joi.string().description('Pet name'),
+  desc: Joi.string().description('Pet description'),
+  pet_state: Joi.string().valid(VALID_PET_STATES).required().description('Current profile processing state'),
+  user_profile: Joi.object({
+    id: Joi.string(),
+    name: Joi.string(),
+    phone: Joi.string()
+  }).required().description('User profile who create the pet profile'),
+  imageFile: Joi.string().required().description('Pet image URL'),
+  notification_date: Joi.string().required(),
+  created_at: Joi.date().required(),
+  updated_at: Joi.date().required()
+}
+
+module.exports = {
+  schema,
+  validate: data => validate(data, schema)
+}
