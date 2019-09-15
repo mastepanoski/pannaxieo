@@ -41,6 +41,7 @@
     "sequelize": "5.18.4",
     "sequelize-cli": "5.5.1",
     "sharp": "0.23.0",
+    "topo": "^3.0.3",
     "uuid": "3.3.3"
   },
   "devDependencies": {

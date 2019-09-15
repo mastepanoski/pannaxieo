@@ -21,14 +21,10 @@ module.exports = ({
 
   return {
     register: (server, options) => {
-      const afterResolve = server => {
-        setup({
-          context,
-          defineEndpoint: defineRoute(server)
-        })
-      }
-
-      afterResolve(server)
+      setup({
+        context,
+        defineEndpoint: defineRoute(server)
+      })
     },
     name,
     dependencies: dependencies || [],
