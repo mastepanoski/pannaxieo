@@ -34,7 +34,6 @@ const precommit = ({
   imageFileRepository
 }) => ({
   /* eslint camelcase: off */
-  pet_type,
   profile_type,
   user_uid,
   stream,
@@ -54,7 +53,7 @@ const precommit = ({
     const petType = await petClassifierProvider.classify(savedImage.filename)
 
     const result = {
-      pet_type,
+      pet_type: petType.label,
       profile_type,
       image_file_id: savedImage.id,
       user_profile_id: userPage.collection[0].id
