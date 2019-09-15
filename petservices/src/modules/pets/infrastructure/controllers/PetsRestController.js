@@ -1,13 +1,23 @@
 'use strict'
 
-const defineListOrgProfile = require('./endpoints/listOrgProfile')
+const defineListPets = require('./endpoints/listPets')
+const defineCreatePet = require('./endpoints/createPet')
+const defineCommitPet = require('./endpoints/commitPet')
 
 module.exports = {
   setup: ({
     context,
     defineEndpoint
   }) => {
-    defineListOrgProfile({
+    defineListPets({
+      context,
+      defineEndpoint
+    })
+    defineCreatePet({
+      context,
+      defineEndpoint
+    })
+    defineCommitPet({
       context,
       defineEndpoint
     })
