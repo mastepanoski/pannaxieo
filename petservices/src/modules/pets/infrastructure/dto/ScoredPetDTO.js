@@ -1,9 +1,7 @@
 'use strict'
 
 const Joi = require('@hapi/joi')
-const {
-  extendDTO
-} = require('@quickwire/moduledef/commonDTOValidation')
+const extendDTO = require('@quickwire/moduledef/extendDTO')
 const pet = require('./PetDTO')
 
 const schema = {

@@ -97,6 +97,8 @@ module.exports = {
     async function find ({
       id = null,
       user_uid: userUid = null,
+      ids = null,
+      user_uids: userUids = null,
       page = 1,
       limit = paginator.DEFAULT_LIMIT_PER_PAGE
     } = {}) {
@@ -115,6 +117,14 @@ module.exports = {
 
       if (userUid) {
         opts = prepareConds(opts, 'user_uid', Op.eq, userUid)
+      }
+
+      if (ids && ids.length) {
+        opts = prepareConds(opts, 'id', Op.in, ids)
+      }
+
+      if (userUids && userUids.length) {
+        opts = prepareConds(opts, 'user_uid', Op.in, userUids)
       }
 
       const result = await userProfile.findAndCountAll(opts)

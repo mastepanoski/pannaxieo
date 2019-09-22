@@ -4,8 +4,8 @@ require('module-alias/register')
 
 const Hapi = require('@hapi/hapi')
 const Boom = require('@hapi/boom')
-const Inert = require('inert')
-const Vision = require('vision')
+const Inert = require('@hapi/inert')
+const Vision = require('@hapi/vision')
 const HapiSwagger = require('hapi-swagger')
 
 const config = require('./config')

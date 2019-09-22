@@ -15,8 +15,8 @@ const {
   identityParamMap
 } = require('@quickwire/moduledef/endpointBuilder')
 
-const petListDTOSpec = require('../../dto/org/PetListDTO')
-const petSearchDTOSpec = require('../../dto/org/PetSearchDTO')
+const petListDTOSpec = require('../../dto/PetListDTO')
+const petSearchDTOSpec = require('../../dto/PetSearchDTO')
 
 module.exports = ({
   context,
