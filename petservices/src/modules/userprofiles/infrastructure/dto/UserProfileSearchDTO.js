@@ -1,0 +1,20 @@
+'use strict'
+
+const Joi = require('@hapi/joi')
+const {
+  validate
+} = require('@quickwire/moduledef/commonDTOValidation')
+
+const schema = {
+  id: Joi.string().max(36).optional().description('User Profile ID'),
+  user_uid: Joi.string().optional().description('Firebase UID'),
+  ids: Joi.array().items(Joi.string().max(36)).optional().description('User Profile IDs'),
+  user_uids: Joi.array().items(Joi.string()).optional().description('Firebase UIDs'),
+  page: Joi.number().integer().min(1).optional().description('Page number. Default 1.'),
+  limit: Joi.number().integer().min(1).optional().description('Total items by page. Default 10.')
+}
+
+module.exports = {
+  schema,
+  validate: data => validate(data, schema)
+}
