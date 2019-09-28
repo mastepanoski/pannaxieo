@@ -16,7 +16,7 @@ const schema = {
   profile_type: Joi.string().valid(VALID_PET_PROFILE_TYPES).optional().description('Profile type (lost, found)'),
   pet_state: Joi.string().valid(VALID_PET_STATES).optional().description('Current profile processing state'),
   user_uid: Joi.string().optional().description('Firebase UID'),
-  usr_profile_id: Joi.string().optional().description('User Profile ID'),
+  user_profile_id: Joi.string().optional().description('User Profile ID'),
   page: Joi.number().integer().min(1).optional().description('Page number. Default 1.'),
   limit: Joi.number().integer().min(1).optional().description('Total items by page. Default 10.')
 }

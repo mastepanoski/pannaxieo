@@ -1,8 +1,8 @@
 'use strict'
 
 const defineListUserProfiles = require('./endpoints/listUserProfiles')
-const defineCreateUserProfile = require('./endpoints/updateUserProfile')
-const defineUpdateUserProfile = require('./endpoints/createUserProfile')
+const defineCreateUserProfile = require('./endpoints/createUserProfile')
+const defineUpdateUserProfile = require('./endpoints/updateUserProfile')
 const defineDeleteUserProfile = require('./endpoints/deleteUserProfile')
 
 module.exports = {

@@ -20,7 +20,17 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'restrict'
+    onDelete: 'cascade'
+  },
+  found_pet_id: {
+    type: Sequelize.UUID,
+    allowNull: false,
+    references: {
+      model: 'pets',
+      key: 'id'
+    },
+    onUpdate: 'cascade',
+    onDelete: 'cascade'
   },
   body: {
     type: Sequelize.TEXT,
@@ -34,7 +44,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'restrict'
+    onDelete: 'cascade'
   },
   to_user_id: {
     type: Sequelize.UUID,
@@ -44,7 +54,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'restrict'
+    onDelete: 'cascade'
   },
   created_at: Sequelize.DATE
 }
