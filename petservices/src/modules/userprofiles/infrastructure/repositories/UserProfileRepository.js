@@ -112,11 +112,11 @@ module.exports = {
       }
 
       if (id) {
-        opts = prepareConds(opts, 'id', Op.eq, id)
+        opts = prepareConds(opts, 'id', Op.like, id)
       }
 
       if (userUid) {
-        opts = prepareConds(opts, 'user_uid', Op.eq, userUid)
+        opts = prepareConds(opts, 'user_uid', Op.like, userUid)
       }
 
       if (ids && ids.length) {

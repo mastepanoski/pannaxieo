@@ -65,6 +65,7 @@ describe('Testing UserProfilesRestController End-to-End', () => {
       min: 0,
       max: users.length - 1
     })]
+
     const response1 = await requestServer.doGET({
       endpoint: `/userprofiles?limit=1&id=${toFind.id}`
     })
@@ -83,8 +84,9 @@ describe('Testing UserProfilesRestController End-to-End', () => {
       min: 0,
       max: users.length - 1
     })]
+
     const response2 = await requestServer.doGET({
-      endpoint: `/userprofiles/all?limit=1&user_uid=${toFind2.user_uid}`
+      endpoint: `/userprofiles?limit=1&user_uid=${toFind2.user_uid}`
     })
 
     expect(response2.result).toHaveProperty('total', 1)

@@ -10,16 +10,18 @@ const add = ({ userProfileRepository }) => {
   return userData => actionFactory(async () => {
     if (userData.user_uid) {
       const userPage = await userProfileRepository.find({
-        id: userData.user_uid
+        user_uid: userData.user_uid
       })
       if (userPage && userPage.total > 0) {
         triggerValidationError('The user profile already exists.')
       }
-    } else {
+
       return userProfileRepository.create({
         ...userData,
         suspended: false
       })
+    } else {
+      triggerValidationError('An user UID must be provided')
     }
   })
 }
@@ -27,7 +29,14 @@ const add = ({ userProfileRepository }) => {
 const update = ({
   userProfileRepository
 }) => {
-  return userData => actionFactory(() => {
+  return userData => actionFactory(async () => {
+    const userPage = await userProfileRepository.find({
+      id: userData.id
+    })
+    if (!userPage || !userPage.total) {
+      triggerValidationError('The user profile does not exist.')
+    }
+
     return userProfileRepository.update({
       ...userData
     })
