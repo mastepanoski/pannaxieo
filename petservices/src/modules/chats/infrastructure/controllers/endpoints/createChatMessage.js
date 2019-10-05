@@ -14,7 +14,7 @@ const {
   identityParamMap
 } = require('@quickwire/moduledef/endpointBuilder')
 
-const chatMessageCreateDTOSpec = require('../../dto/ChatMessageCreateDTO')
+const chatMessageCreateDTOSpec = require('../../dto/ChatMessageBaseDTO')
 const chatMessageDTOSpec = require('../../dto/ChatMessageDTO')
 
 module.exports = ({
@@ -48,7 +48,7 @@ module.exports = ({
     let chatMessageProvider = null
 
     try {
-      chatMessageProvider = context.getDependency('ChatMessageProvider')
+      chatMessageProvider = context.getDependency('ChatMessagesProvider')
     } catch (err) {
       console.error('Error al definir el endpoint /chats/{lost_pet_id}/{found_pet_id}/messages [POST]: ', err)
       return Promise.reject(responseBuilder.makeInternalError(err))

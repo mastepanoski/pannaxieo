@@ -30,7 +30,7 @@ module.exports = ({
     info: {
       description: 'Endpoint to delete an user profile',
       notes: ['This endpoint allows to delete an existing user profile'],
-      tags: ['api', 'users', 'profiles']
+      tags: ['api', 'users']
     }
   }), async ({
     inputDTO,

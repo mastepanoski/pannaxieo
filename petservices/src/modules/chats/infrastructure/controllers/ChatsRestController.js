@@ -1,30 +1,30 @@
 'use strict'
 
-/* const defineListChatMessages = require('./endpoints/listChatMessages')
-const defineListChatMessagesByUser = require('./endpoints/listChatMessagesByUser') */
+const defineListChatMessages = require('./endpoints/listChatMessages')
+const defineListChatMessagesByUser = require('./endpoints/listChatMessagesByUser')
 const defineCreateChatMessage = require('./endpoints/createChatMessage')
-// const defineDeleteChatMessage = require('./endpoints/deleteChatMessage')
+const defineDeleteChatMessage = require('./endpoints/deleteChatMessage')
 
 module.exports = {
   setup: ({
     context,
     defineEndpoint
   }) => {
-    /* defineListChatMessages({
+    defineListChatMessages({
       context,
       defineEndpoint
-    }) */
+    })
     defineCreateChatMessage({
       context,
       defineEndpoint
     })
-    /* defineListChatMessagesByUser({
+    defineListChatMessagesByUser({
       context,
       defineEndpoint
     })
     defineDeleteChatMessage({
       context,
       defineEndpoint
-    }) */
+    })
   }
 }

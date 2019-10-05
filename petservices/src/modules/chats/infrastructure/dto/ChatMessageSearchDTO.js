@@ -7,7 +7,7 @@ const {
 
 const schema = {
   found_pet_id: Joi.string().required().description('Found Pet ID'),
-  from_user_id: Joi.string().required().description('The user profile from which the message originated'),
+  lost_pet_id: Joi.string().required().description('Lost Pet ID'),
   page: Joi.number().integer().min(1).optional().description('Page number. Default 1'),
   limit: Joi.number().integer().min(1).optional().description('Total items by page. Default 10'),
   sort: Joi.string().valid('desc', 'asc', null).description('This filter indicates how to order the messages based on the creation date (desc by default)')

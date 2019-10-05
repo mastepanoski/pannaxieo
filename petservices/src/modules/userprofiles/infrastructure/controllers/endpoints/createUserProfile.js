@@ -28,7 +28,7 @@ module.exports = ({
     info: {
       description: 'Endpoint to create an user profile',
       notes: ['This endpoint allows to create an user profile allowing to bind and existing Firebase user'],
-      tags: ['api', 'users', 'profiles']
+      tags: ['api', 'users']
     }
   }), async ({
     inputDTO,

@@ -28,7 +28,7 @@ module.exports = ({
     info: {
       description: 'Endpoint to get an user profile list',
       notes: ['Get a page of user profiles'],
-      tags: ['api', 'users', 'profiles']
+      tags: ['api', 'users']
     }
   }), (
     {
