@@ -100,7 +100,7 @@ describe('Testing UserProfileRepository', () => {
     }
   })
 
-  it('It should remove the 20 users created and it should not find them', async () => {
+  it('It should remove the 2 users created and it should not find them', async () => {
     for (const cProfile of createdProfiles) {
       const params = (faker.random.number() % 2) ? {
         id: cProfile.id
@@ -209,8 +209,8 @@ describe('Testing UserProfileRepository', () => {
       limit: currentLimit
     })
 
-    expect(page1).toHaveProperty('total', createdProfiles.length)
-    expect(page2).toHaveProperty('total', createdProfiles.length)
+    expect(page1).toHaveProperty('total')
+    expect(page2).toHaveProperty('total', page1.total)
     expect(page1).toHaveProperty('limit', currentLimit)
     expect(page2).toHaveProperty('limit', currentLimit)
     expect(page1).toHaveProperty('page', 1)
@@ -223,14 +223,14 @@ describe('Testing UserProfileRepository', () => {
     expect(page1.collection.length).toEqual(currentLimit)
     expect(page2.collection.length).toEqual(currentLimit)
 
-    const lastPagePlusOne = paginator.calculateTotalPages(createdProfiles.length, currentLimit) + 1
+    const lastPagePlusOne = paginator.calculateTotalPages(page1.total, currentLimit) + 1
 
     const pageMoreThanLast = await userProfileRepository.find({
       page: lastPagePlusOne,
       limit: currentLimit
     })
 
-    expect(pageMoreThanLast).toHaveProperty('total', createdProfiles.length)
+    expect(pageMoreThanLast).toHaveProperty('total', page1.total)
     expect(pageMoreThanLast).toHaveProperty('limit', currentLimit)
     expect(pageMoreThanLast).toHaveProperty('page', lastPagePlusOne)
     expect(pageMoreThanLast).toHaveProperty('collection', [])

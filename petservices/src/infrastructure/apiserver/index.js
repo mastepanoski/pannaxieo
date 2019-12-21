@@ -3,13 +3,13 @@
 require('module-alias/register')
 
 const Hapi = require('@hapi/hapi')
-const Boom = require('@hapi/boom')
 const Inert = require('@hapi/inert')
 const Vision = require('@hapi/vision')
 const HapiSwagger = require('hapi-swagger')
 
 const config = require('./config')
-const routes = require('./router')(config)
+const context = require('../moduledef/defineContext')(config)
+const routes = require('./router')(config, context)
 
 const Pack = require('@naxieo_petservices/package')
 
@@ -24,7 +24,7 @@ class ServerBuilder {
             if (process.env.NODE_ENV === 'production') {
               // In prod, log a limited error message and throw the default Bad Request error.
               console.error('ValidationError:', err.message) // Better to use an actual logger here.
-              throw Boom.badRequest('Invalid request payload input')
+              throw err
             } else {
               // During development, log and respond with the full error.
               console.error(err)
@@ -36,10 +36,14 @@ class ServerBuilder {
     })
   }
 
+  getContext () {
+    return context
+  }
+
   async build () {
     const swaggerOptions = {
       info: {
-        title: 'Pet Services API Documentation',
+        title: `${Pack.name} API Documentation`,
         version: Pack.version
       },
       sortEndpoints: 'ordered',
@@ -68,7 +72,9 @@ class ServerBuilder {
 
   stop () {
     /* This function is usefull for testing to close gracefully all open handles */
-    return config.db.connection.sequelize.close()
+    if (config && config.db && config.db.connection && config.db.connection.sequelize) {
+      return config.db.connection.sequelize.close()
+    }
   }
 }
 

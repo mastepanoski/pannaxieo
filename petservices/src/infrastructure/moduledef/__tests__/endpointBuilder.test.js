@@ -193,7 +193,7 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.description')
     expect(aShape).toHaveProperty('definition.config.notes')
     expect(aShape).toHaveProperty('definition.config.tags')
-    expect(Object.keys(aShape.definition.config.validate.payload).sort()).toEqual(destParams.sort())
+    expect(Array.from(aShape.definition.config.validate.payload._ids._byKey.keys()).sort()).toEqual(destParams.sort())
   })
 
   it('It should return a GET route with params', () => {
@@ -227,7 +227,7 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.description')
     expect(aShape).toHaveProperty('definition.config.notes')
     expect(aShape).toHaveProperty('definition.config.tags')
-    expect(Object.keys(aShape.definition.config.validate.params).sort()).toEqual(destParams.sort())
+    expect(Array.from(aShape.definition.config.validate.params._ids._byKey.keys()).sort()).toEqual(destParams.sort())
   })
 
   it('It should return a GET route with query', () => {
@@ -261,7 +261,7 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.description')
     expect(aShape).toHaveProperty('definition.config.notes')
     expect(aShape).toHaveProperty('definition.config.tags')
-    expect(Object.keys(aShape.definition.config.validate.query).sort()).toEqual(destParams.sort())
+    expect(Array.from(aShape.definition.config.validate.query._ids._byKey.keys()).sort()).toEqual(destParams.sort())
   })
 
   it('It should return a POST route with a file', () => {
@@ -304,7 +304,7 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.description')
     expect(aShape).toHaveProperty('definition.config.notes')
     expect(aShape).toHaveProperty('definition.config.tags')
-    expect(Object.keys(aShape.definition.config.validate.payload).sort()).toEqual(destParams.sort())
+    expect(Array.from(aShape.definition.config.validate.payload._ids._byKey.keys()).sort()).toEqual(destParams.sort())
     expect(aShape).toHaveProperty('definition.config.payload.maxBytes', maxBytes)
   })
 
@@ -374,7 +374,7 @@ describe('Testing endpointBuilder', () => {
     expect(aShape).toHaveProperty('definition.config.description', info.description)
     expect(aShape).toHaveProperty('definition.config.notes', info.notes)
     expect(aShape).toHaveProperty('definition.config.tags', info.tags)
-    expect(Object.keys(aShape.definition.config.validate.payload).sort()).toEqual(destParams.sort())
+    expect(Array.from(aShape.definition.config.validate.payload._ids._byKey.keys()).sort()).toEqual(destParams.sort())
 
     aShape.definition.config.handler(sampleRequest, {
       response: function (data) {

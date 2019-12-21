@@ -6,12 +6,15 @@ const UserProfileProvider = require('../services/UserProfileProvider')
 const UserProfilesRestController = require('./controllers/UserProfilesRestController')
 
 module.exports = moduleFactory({
-  name: '@naxieo.pan.srv.users',
+  name: 'naxieo-pan-users',
   version: '1.0.0',
-  setup: setupCtx => {
-    setupCtx.context.addDependency('UserProfileProvider', UserProfileProvider({
-      userProfileRepository: UserProfileRepository.build(setupCtx.context)
+  setup: ({ context, defineEndpoint }) => {
+    context.addDependency('UserProfileProvider', UserProfileProvider({
+      userProfileRepository: UserProfileRepository.build(context)
     }))
-    UserProfilesRestController.setup(setupCtx)
+    UserProfilesRestController.setup({
+      context,
+      defineEndpoint
+    })
   }
 })

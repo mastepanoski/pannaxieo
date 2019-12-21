@@ -3,13 +3,17 @@
 const {
   generateUserProfiles
   // generateUserProfile
-} = require('@naxieo_pet_mods/userprofiles/repositories/__fixtures__/userProfiles.fixtures')
-const UserProfileRepository = require('@naxieo_pet_mods/userprofiles/repositories/UserProfileRepository')
+} = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/__fixtures__/userProfiles.fixtures')
+const UserProfileRepository = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/UserProfileRepository')
 
 const {
   generatePets
-} = require('@naxieo_pet_mods/pets/repositories/__fixtures__/pets.fixtures')
-const PetsRepository = require('@naxieo_pet_mods/pets/repositories/PetsRepository')
+} = require('@naxieo_pet_mods/pets/infrastructure/repositories/__fixtures__/pets.fixtures')
+const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+
+const {
+  SAMPLE_IMAGE_FILES
+} = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/__fixtures__/imageFiles.fixtures')
 
 module.exports = function (context) {
   const userProfileRepository = UserProfileRepository.build(context)
@@ -22,10 +26,16 @@ module.exports = function (context) {
   const savedPets = []
 
   async function setup () {
+    let i = 0
     for (const user of users) {
       const savedUser = await userProfileRepository.create(user)
       savedUsers.push(savedUser)
-      savedPets.push(await petRepository.create(generatePets(savedUser)))
+      const pet = generatePets({
+        imageFiles: [SAMPLE_IMAGE_FILES[i]],
+        userProfiles: [savedUser]
+      })
+      i++
+      savedPets.push(await petRepository.create(pet[0]))
     }
 
     return {

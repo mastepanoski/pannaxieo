@@ -265,8 +265,8 @@ describe('Testing PetsRepository', () => {
       limit: currentLimit
     })
 
-    expect(page1).toHaveProperty('total', createdPets.length)
-    expect(page2).toHaveProperty('total', createdPets.length)
+    expect(page1).toHaveProperty('total')
+    expect(page2).toHaveProperty('total', page1.total)
     expect(page1).toHaveProperty('limit', currentLimit)
     expect(page2).toHaveProperty('limit', currentLimit)
     expect(page1).toHaveProperty('page', 1)
@@ -279,14 +279,14 @@ describe('Testing PetsRepository', () => {
     expect(page1.collection.length).toEqual(currentLimit)
     expect(page2.collection.length).toEqual(currentLimit)
 
-    const lastPagePlusOne = paginator.calculateTotalPages(createdPets.length, currentLimit) + 1
+    const lastPagePlusOne = paginator.calculateTotalPages(page1.total, currentLimit) + 1
 
     const pageMoreThanLast = await petRepository.find({
       page: lastPagePlusOne,
       limit: currentLimit
     })
 
-    expect(pageMoreThanLast).toHaveProperty('total', createdPets.length)
+    expect(pageMoreThanLast).toHaveProperty('total', page1.total)
     expect(pageMoreThanLast).toHaveProperty('limit', currentLimit)
     expect(pageMoreThanLast).toHaveProperty('page', lastPagePlusOne)
     expect(pageMoreThanLast).toHaveProperty('collection', [])

@@ -13,7 +13,8 @@ const DEFAULT_CONTENT_HEADER = {
 }
 
 module.exports = async function () {
-  let server = await new ServerBuilder().build()
+  const serverBuilder = new ServerBuilder()
+  let server = await serverBuilder.build()
 
   const doEffect = method => async (
     {
@@ -109,6 +110,7 @@ module.exports = async function () {
         headers: reqHeaders
       })
     },
+    getContext: () => serverBuilder.getContext(),
     stop: async () => {
       await ServerBuilder.stop()
       await server.stop()

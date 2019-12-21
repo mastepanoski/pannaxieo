@@ -28,7 +28,7 @@ const responseBuilder = (h, outputDTO) => ({
     return Boom.badImplementation(errorMsg)
   },
   makeSuccess: data => {
-    if (Joi.validate(data, Joi.object(outputDTO.schema))) {
+    if (Joi.object(outputDTO.schema).validate(data)) {
       const res = h.response(data)
       res.code(200)
       res.type('application/json')
@@ -37,6 +37,13 @@ const responseBuilder = (h, outputDTO) => ({
     } else {
       return Boom.badImplementation('El DTO de salida de no se corresponde con el especificado, se esperaba: ' + Joi.describe(outputDTO.schema) + ' y se recibió: ' + util.inspect(data))
     }
+  },
+  makeSpecificType: (specificType, data) => {
+    const res = h.response(data)
+    res.code(200)
+    res.type(specificType)
+
+    return res
   }
 })
 
@@ -59,6 +66,10 @@ const buildMethod = (
       method,
       config: {
         ...endpoint.definition.config,
+        validate: Object.keys(endpoint.definition.config.validate || {}).reduce((result, cur) => {
+          result[cur] = Joi.object(endpoint.definition.config.validate[cur])
+          return result
+        }, {}),
         handler: !action ? endpoint.definition.config.handler : (req, h) => {
           let inputDTO = {}
 

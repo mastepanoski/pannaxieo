@@ -8,7 +8,7 @@ require('dotenv').config({
 
 const path = require('path')
 
-module.exports = {
+const config = {
   port: process.env.APP_PORT,
   host: process.env.APP_HOST || '127.0.0.1',
   debug: process.env.APP_DEBUG === 'true',
@@ -21,3 +21,8 @@ module.exports = {
     defaultVersion: process.env.API_DEFAULT_VERSION || 1
   }
 }
+
+config.auditor = require('./servicesAuditor')(config)
+config.auditor.init()
+
+module.exports = Object.freeze(config)

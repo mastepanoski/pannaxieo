@@ -6,7 +6,7 @@ const PetsProvider = require('../services/PetsProvider')
 const PetsRestController = require('./controllers/PetsRestController') */
 
 module.exports = moduleFactory({
-  name: '@naxieo.pan.srv.pets',
+  name: 'naxieo-pan-pets',
   version: '1.0.0',
   setup: setupCtx => {
     /* setupCtx.context.addDependency('PetsProvider', PetsProvider({

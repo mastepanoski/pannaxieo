@@ -5,7 +5,7 @@ const Readable = require('stream').Readable
 
 const fileValidator = validMimeTypes => Joi
   .object()
-  .type(Readable)
+  .instance(Readable)
   .keys({
     _readableState: Joi.any(),
     readable: Joi.any(),
@@ -26,7 +26,7 @@ const fileValidator = validMimeTypes => Joi
         filename: Joi.string(),
         'content-type': Joi
           .string()
-          .valid(validMimeTypes)
+          .valid(...validMimeTypes)
           .required()
       }).required()
     }).required()
@@ -45,5 +45,5 @@ module.exports = {
   ]),
   latitude: () => Joi.number().min(-90).max(90),
   longitude: () => Joi.number().min(-180).max(180),
-  validate: (data, schema) => Joi.validate(data, schema)
+  validate: (data, schema) => Array.isArray(schema) ? Joi.array(schema).validate(data) : Joi.object(schema).validate(data)
 }

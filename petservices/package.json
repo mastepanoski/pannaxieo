@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "private": true,
   "scripts": {
-    "test": "echo 'Tensorflow is required to test' && npm --scripts-prepend-node-path=true run restarttestdb && jest --clearCache && export NODE_ENV=test || set NODE_ENV=test&& jest -i --detectOpenHandles --forceExit --runInBand",
+    "test": "echo 'Tensorflow is required to test' && npm --scripts-prepend-node-path=true run restarttestdb && jest --clearCache && export NODE_ENV=test || set NODE_ENV=test&& jest -i --detectOpenHandles --forceExit --runInBand --maxConcurrency=1",
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
     "fixcode": "standard --fix",

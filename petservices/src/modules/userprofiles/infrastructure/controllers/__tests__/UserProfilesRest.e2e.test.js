@@ -32,7 +32,7 @@ describe('Testing UserProfilesRestController End-to-End', () => {
       endpoint: '/userprofiles'
     })
 
-    expect(response1.result).toHaveProperty('total', userDataSet.TOTAL_GENERATED)
+    expect(response1.result).toHaveProperty('total')
     expect(response1.result).toHaveProperty('page', 1)
     expect(response1.result).toHaveProperty('collection')
     expect(response1.result).toHaveProperty('limit', PAGESIZE)
@@ -48,7 +48,7 @@ describe('Testing UserProfilesRestController End-to-End', () => {
       endpoint: `/userprofiles?page=${page2}`
     })
 
-    expect(response2.result).toHaveProperty('total', userDataSet.TOTAL_GENERATED)
+    expect(response2.result).toHaveProperty('total', response1.result.total)
     expect(response2.result).toHaveProperty('page', page2)
     expect(response2.result).toHaveProperty('collection')
     expect(response2.result).toHaveProperty('limit', PAGESIZE)
