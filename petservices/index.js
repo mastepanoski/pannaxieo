@@ -7,7 +7,7 @@ const start = async function () {
   try {
     const server = await new ServerBuilder().build()
     await server.start()
-    console.log(`Petservices de Naxio se está ejecutando en: ${server.info.uri}`)
+    console.log(`Petservices de Naxieo se está ejecutando en: ${server.info.uri}`)
   } catch (err) {
     Hoek.assert(!err, err)
   }
