@@ -50,6 +50,7 @@ class ServerBuilder {
       grouping: 'tags'
     }
 
+    await this._server.validator(require('@hapi/joi'))
     await this._server.register([
       Inert,
       Vision,

@@ -3,7 +3,7 @@
 const Pack = require('../../../package.json')
 const path = require('path')
 const glob = require('glob')
-const Topo = require('topo')
+const Topo = require('@hapi/topo')
 const util = require('util')
 
 module.exports = function (config, context) {
@@ -16,7 +16,7 @@ module.exports = function (config, context) {
     plugin: {
       register: async (server, options) => {
         if (mods.length) {
-          const plugins = new Topo()
+          const plugins = new Topo.Sorter()
 
           mods.forEach(current => {
             try {
