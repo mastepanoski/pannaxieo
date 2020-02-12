@@ -45,9 +45,9 @@ module.exports = function (context) {
   }
 
   async function tearDown () {
-    for (const user of savedUsers) {
+    /* for (const user of savedUsers) {
       await userProfileRepository.remove(user)
-    }
+    } */
   }
 
   return Object.freeze({

@@ -101,41 +101,92 @@ describe('Testing UserProfileRepository', () => {
   })
 
   it('It should remove the 2 users created and it should not find them', async () => {
-    for (const cProfile of createdProfiles) {
-      const params = (faker.random.number() % 2) ? {
-        id: cProfile.id
-      } : {
-        user_uid: cProfile.user_uid
-      }
-      const {
-        /* eslint no-unused-vars: off */
-        /* eslint camelcase: off */
-        created_at: sCDate,
-        updated_at: sUDate,
-        ...removedProfile
-      } = await userProfileRepository.remove(params)
-      const {
-        /* eslint no-unused-vars: off */
-        /* eslint camelcase: off */
-        created_at,
-        updated_at,
-        ...onlyData
-      } = cProfile
+    const users = await userProfileRepository.find({
+      limit: 1
+    })
 
-      expect(removedProfile).toEqual(onlyData)
+    const cProfile1 = createdProfiles[createdProfiles.length - 1]
+    const cProfile2 = createdProfiles[createdProfiles.length - 2]
 
-      const page = await userProfileRepository.find({
-        ...params,
-        limit: 1
-      })
-
-      expect(page).toHaveProperty('total', 0)
-      expect(page).toHaveProperty('page', 1)
-      expect(page).toHaveProperty('limit', 1)
-      expect(page).toHaveProperty('collection', [])
+    const params = (faker.random.number() % 2) ? {
+      id: cProfile1.id
+    } : {
+      user_uid: cProfile1.user_uid
     }
 
-    createdProfiles = []
+    const {
+      /* eslint no-unused-vars: off */
+      /* eslint camelcase: off */
+      created_at: sCDate,
+      updated_at: sUDate,
+      ...removedProfile
+    } = await userProfileRepository.remove(params)
+
+    const {
+      /* eslint no-unused-vars: off */
+      /* eslint camelcase: off */
+      created_at,
+      updated_at,
+      ...onlyData
+    } = cProfile1
+
+    expect(removedProfile).toEqual(onlyData)
+
+    const page = await userProfileRepository.find({
+      limit: 1
+    })
+
+    expect(page).toHaveProperty('total', users.total - 1)
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 1)
+
+    const pageCP1 = await userProfileRepository.find({
+      ...params,
+      limit: 1
+    })
+
+    expect(pageCP1).toHaveProperty('total', 0)
+
+    const params2 = (faker.random.number() % 2) ? {
+      id: cProfile2.id
+    } : {
+      user_uid: cProfile2.user_uid
+    }
+
+    const {
+      /* eslint no-unused-vars: off */
+      /* eslint camelcase: off */
+      created_at: sCDate2,
+      updated_at: sUDate2,
+      ...removedProfile2
+    } = await userProfileRepository.remove(params2)
+
+    const {
+      /* eslint no-unused-vars: off */
+      /* eslint camelcase: off */
+      created_at: scDate3,
+      updated_at: sUDate3,
+      ...onlyData2
+    } = cProfile2
+
+    expect(removedProfile2).toEqual(onlyData2)
+
+    const page2 = await userProfileRepository.find({
+      limit: 1
+    })
+
+    expect(page2).toHaveProperty('total', users.total - 2)
+    expect(page2).toHaveProperty('page', 1)
+    expect(page2).toHaveProperty('limit', 1)
+
+    const pageCP2 = await userProfileRepository.find({
+      ...params2,
+      limit: 1
+    })
+
+    expect(pageCP2).toHaveProperty('total', 0)
+
+    createdProfiles = createdProfiles.slice(0, createdProfiles.length - 2)
   })
 
   it('It should update one profile', async () => {
@@ -241,15 +292,5 @@ describe('Testing UserProfileRepository', () => {
     delete aNewProfile.user_uid
 
     expect(userProfileRepository.create(aNewProfile)).rejects.toThrow()
-  })
-
-  afterAll(async () => {
-    try {
-      await Promise.all(createdProfiles.map(({ id }) => userProfileRepository.remove({ id })))
-      createdProfiles = null
-      userProfileRepository = null
-    } catch (err) {
-      console.error(err)
-    }
   })
 })

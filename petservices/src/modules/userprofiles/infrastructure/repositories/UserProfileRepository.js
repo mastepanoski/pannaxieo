@@ -41,9 +41,7 @@ module.exports = {
       }
 
       const where = {
-        [id ? 'id' : 'user_uid']: {
-          [Op.eq]: id || userUid
-        }
+        [id ? 'id' : 'user_uid']: id || userUid
       }
 
       const toRemove = await userProfile.findOne({
