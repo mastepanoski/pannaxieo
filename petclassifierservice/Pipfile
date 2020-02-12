@@ -4,12 +4,12 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-tensorflow = "*"
 python-dotenv = "*"
 flask = "*"
 flask-restful = "*"
 gevent = "*"
 termcolor = "*"
+tensorflow = "==1.14"
 
 [dev-packages]
 pytest = "*"
