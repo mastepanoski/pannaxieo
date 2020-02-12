@@ -50,7 +50,7 @@
     "babel-preset-stage-3": "^6.24.1",
     "faker": "^4.1.0",
     "form-data": "3.0.0",
-    "husky": "4.2.1",
+    "husky": "4.2.2",
     "jest": "25.1.0",
     "nodemon": "2.0.2",
     "snazzy": "8.0.0",
