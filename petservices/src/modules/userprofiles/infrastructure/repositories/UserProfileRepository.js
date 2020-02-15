@@ -9,8 +9,10 @@ const {
 const paginator = require('@quickwire/datasources/paginatorUtility')
 const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
-const normalizeId = id => id ? id.toLowerCase() : null
-const normalizeResult = res => typeof res.toJSON !== 'undefined' ? res.toJSON() : res
+const {
+  normalizeId,
+  normalizeRepoData: normalizeResult
+} = require('@naxieo_petservices/src/lib/utils/dataNormalizers')
 
 module.exports = {
   build: function (context) {

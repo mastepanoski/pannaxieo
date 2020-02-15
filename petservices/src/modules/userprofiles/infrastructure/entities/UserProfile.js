@@ -26,7 +26,7 @@ const TABLE_ATTRIBUTES = {
     defaultValue: null
   },
   user_uid: {
-    type: Sequelize.STRING(64),
+    type: Sequelize.STRING(128),
     allowNull: false
   },
   suspended: {

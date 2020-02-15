@@ -18,7 +18,7 @@ function generateUserProfiles ({ total = 10 } = {}) {
   const users = []
 
   for (let idx = 0; idx < total; idx++) {
-    users.push(generateUserProfile(`test-user-uid-${idx}`))
+    users.push(generateUserProfile(faker.random.uuid()))
   }
 
   return users

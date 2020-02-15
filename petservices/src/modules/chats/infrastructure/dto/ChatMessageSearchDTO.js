@@ -6,6 +6,7 @@ const {
 } = require('@quickwire/moduledef/commonDTOValidation')
 
 const schema = {
+  id: Joi.string().optional().description('ID del mensaje'),
   found_pet_id: Joi.string().required().description('Found Pet ID'),
   lost_pet_id: Joi.string().required().description('Lost Pet ID'),
   page: Joi.number().integer().min(1).optional().description('Page number. Default 1'),

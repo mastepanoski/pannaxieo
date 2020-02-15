@@ -20,7 +20,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'cascade'
+    onDelete: 'restrict'
   },
   found_pet_id: {
     type: Sequelize.UUID,
@@ -30,7 +30,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'cascade'
+    onDelete: 'restrict'
   },
   body: {
     type: Sequelize.TEXT,
@@ -44,7 +44,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'cascade'
+    onDelete: 'restrict'
   },
   to_user_id: {
     type: Sequelize.UUID,
@@ -54,7 +54,7 @@ const TABLE_ATTRIBUTES = {
       key: 'id'
     },
     onUpdate: 'cascade',
-    onDelete: 'cascade'
+    onDelete: 'restrict'
   },
   created_at: Sequelize.DATE
 }
@@ -91,5 +91,6 @@ module.exports = new ChatMessage(TABLE_NAME, TABLE_ATTRIBUTES, {
   charset: 'utf8',
   timestamps: true,
   underscored: true,
-  createdAt: 'created_at'
+  createdAt: 'created_at',
+  updatedAt: false
 })

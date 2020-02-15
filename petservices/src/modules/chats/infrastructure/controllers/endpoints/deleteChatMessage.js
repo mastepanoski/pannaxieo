@@ -22,6 +22,8 @@ module.exports = ({
 }) => {
   defineEndpoint(doDELETE('/chats/{lost_pet_id}/{found_pet_id}/messages/{id}', defineShape(
     acceptParams([
+      identityParamMap('lost_pet_id'),
+      identityParamMap('found_pet_id'),
       identityParamMap('id')
     ])
   )({
@@ -45,7 +47,7 @@ module.exports = ({
     let chatMessageProvider = null
 
     try {
-      chatMessageProvider = context.getDependency('ChatMessageProvider')
+      chatMessageProvider = context.getDependency('ChatMessagesProvider')
     } catch (err) {
       console.error('Error al definir el endpoint /chats/{lost_pet_id}/{found_pet_id}/messages/{id} [DELETE]: ', err)
       return Promise.reject(responseBuilder.makeInternalError(err))

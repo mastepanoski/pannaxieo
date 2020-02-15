@@ -8,6 +8,10 @@ const {
 } = require('@quickwire/moduledef/normalizeError')
 const paginator = require('@quickwire/datasources/paginatorUtility')
 const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
+const {
+  normalizeId,
+  normalizeRepoData: normalizeResult
+} = require('@naxieo_petservices/src/lib/utils/dataNormalizers')
 
 module.exports = {
   build: function (context) {
@@ -22,7 +26,7 @@ module.exports = {
           }
         )
 
-        return savedProfile.toJSON()
+        return normalizeResult(savedProfile)
       } catch (err) {
         if (err.message.indexOf('ValidationError') >= 0) {
           triggerValidationError(err.message)
@@ -45,13 +49,13 @@ module.exports = {
 
       if (id) {
         where = {
-          id
+          id: normalizeId(id)
         }
       } else {
         where = [{
-          lost_pet_id: lostPetId
+          lost_pet_id: normalizeId(lostPetId)
         }, {
-          found_pet_id: foundPetId
+          found_pet_id: normalizeId(foundPetId)
         }]
       }
 
@@ -69,14 +73,14 @@ module.exports = {
         where
       })
 
-      return toRemove.toJSON()
+      return normalizeResult(toRemove)
     }
 
     async function update ({ id, ...restData }) {
       const toUpdate = await chatMessage.findOne({
         logging: context.globalConfig.logging,
         where: {
-          id
+          id: normalizeId(id)
         }
       })
 
@@ -87,18 +91,18 @@ module.exports = {
       await chatMessage.update(restData, {
         logging: context.globalConfig.logging,
         where: {
-          id
+          id: normalizeId(id)
         }
       })
 
       const updated = await chatMessage.findOne({
         logging: context.globalConfig.logging,
         where: {
-          id
+          id: normalizeId(id)
         }
       })
 
-      return updated.toJSON()
+      return normalizeResult(updated)
     }
 
     async function findMessageGroups ({
@@ -120,10 +124,10 @@ module.exports = {
         where: {
           [Op.or]: [
             {
-              from_user_id: userProfileId
+              from_user_id: normalizeId(userProfileId)
             },
             {
-              to_user_id: userProfileId
+              to_user_id: normalizeId(userProfileId)
             }
           ]
         },
@@ -133,7 +137,7 @@ module.exports = {
       }
 
       const result = await chatMessage.findAndCountAll(opts)
-      const collection = result.rows.map(item => item.toJSON())
+      const collection = result.rows.map(normalizeResult)
 
       return {
         total: result.count,
@@ -160,33 +164,29 @@ module.exports = {
         logging: context.globalConfig.logging,
         order: [
           ['created_at', 'DESC']
-        ],
-        group: [
-          'lost_pet_id',
-          'found_pet_id'
         ]
       }
 
       if (id) {
-        opts = prepareConds(opts, 'id', Op.like, id)
+        opts = prepareConds(opts, 'id', Op.eq, normalizeId(id))
       }
 
       if (foundPetId) {
-        opts = prepareConds(opts, 'found_pet_id', Op.like, foundPetId)
+        opts = prepareConds(opts, 'found_pet_id', Op.eq, normalizeId(foundPetId))
       }
 
       if (lostPetId) {
-        opts = prepareConds(opts, 'lost_pet_id', Op.like, lostPetId)
+        opts = prepareConds(opts, 'lost_pet_id', Op.eq, normalizeId(lostPetId))
       }
 
-      if (sort && sort.toUpperCase() === 'ASC') {
+      if (sort) {
         opts.order = [
-          ['created_at', 'ASC']
+          ['created_at', sort.toUpperCase()]
         ]
       }
 
       const result = await chatMessage.findAndCountAll(opts)
-      const collection = result.rows.map(item => item.toJSON())
+      const collection = result.rows.map(normalizeResult)
 
       return {
         total: result.count,
