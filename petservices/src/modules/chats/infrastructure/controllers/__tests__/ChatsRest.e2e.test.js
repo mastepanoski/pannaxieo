@@ -107,6 +107,67 @@ describe('Testing ChatsRestController End-to-End', () => {
     expect(response2.result.collection.length).toEqual(0)
   })
 
+  it('It should list chats messages between a pair lost,found through the endpoint: /chats/{lost_pet_id}/{found_pet_id}/messages [GET]', async () => {
+    const pairs = [{
+      lostPet: chatDS.savedPets[0],
+      foundPet: chatDS.savedPets[1]
+    }, {
+      lostPet: chatDS.savedPets[2],
+      foundPet: chatDS.savedPets[3]
+    }]
+
+    expect(pairs[0].foundPet.id).not.toEqual(pairs[1].foundPet.id)
+    expect(pairs[0].lostPet.id).not.toEqual(pairs[1].lostPet.id)
+
+    for (let i = 0; i < 50; i++) {
+      const pair = pairs[i % 2]
+      const bodyChat1 = {
+        from_user_id: pair.foundPet.userProfile.id,
+        to_user_id: pair.lostPet.userProfile.id,
+        body: faker.lorem.sentence()
+      }
+
+      await requestServer.doPOST({
+        endpoint: `/chats/${pair.lostPet.id}/${pair.foundPet.id}/messages`,
+        body: bodyChat1
+      })
+    }
+
+    const response1 = await requestServer.doGET({
+      endpoint: `/chats/${pairs[1].lostPet.id}/${pairs[1].foundPet.id}/messages?limit=10`
+    })
+
+    expect(response1.result).toHaveProperty('total')
+    expect(response1.result).toHaveProperty('page', 1)
+    expect(response1.result).toHaveProperty('limit', 10)
+    expect(response1.result).toHaveProperty('collection')
+
+    for (const msg of response1.result.collection) {
+      expect(msg).toHaveProperty('lost_pet_id', pairs[1].lostPet.id)
+      expect(msg).toHaveProperty('found_pet_id', pairs[1].foundPet.id)
+    }
+
+    const response2 = await requestServer.doGET({
+      endpoint: `/chats/${pairs[1].lostPet.id}/${pairs[1].foundPet.id}/messages?page=2&limit=10`
+    })
+
+    expect(response2.result).toHaveProperty('total', response1.result.total)
+    expect(response2.result).toHaveProperty('page', 2)
+    expect(response2.result).toHaveProperty('limit', 10)
+    expect(response2.result).toHaveProperty('collection')
+
+    for (const msg of response2.result.collection) {
+      expect(msg).toHaveProperty('lost_pet_id', pairs[1].lostPet.id)
+      expect(msg).toHaveProperty('found_pet_id', pairs[1].foundPet.id)
+      expect(response1.result.collection.findIndex((item) => item.id === msg.id)).toEqual(-1)
+    }
+  })
+
+  it('It should list chats messages from a user through the endpoint: /userprofiles/{user_profile_id}/chats [GET]', async () => {
+    console.warn('Implementar tests de listado de chats de un usuario!!!!')
+    expect(true).toEqual(true)
+  })
+
   afterAll(async () => {
     await chatDS.tearDown()
   })
