@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "private": true,
   "scripts": {
-    "test": "echo 'Tensorflow is required to test' && npm --scripts-prepend-node-path=true run restarttestdb && jest --clearCache && export NODE_ENV=test || set NODE_ENV=test&& jest -i --detectOpenHandles --forceExit --runInBand --maxConcurrency=1",
+    "test": "echo 'Tensorflow is required to test' && cross-var $npm_execpath run restarttestdb && jest --clearCache && export NODE_ENV=test || set NODE_ENV=test&& jest -i --detectOpenHandles --forceExit --runInBand --maxConcurrency=1",
     "lint": "standard --verbose | snazzy",
     "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
     "fixcode": "standard --fix",
@@ -30,6 +30,7 @@
     "@hapi/vision": "6.0.0",
     "axios": "0.19.2",
     "bull": "3.12.1",
+    "cross-var": "^1.1.0",
     "dotenv": "8.2.0",
     "fs-extra": "8.1.0",
     "glob": "7.1.6",

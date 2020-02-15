@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@grpc/proto-loader": "0.5.3",
-    "bull": "3.12.1",
+    "bull": "3.13.0",
     "chalk": "3.0.0",
     "dotenv": "8.2.0",
     "grpc": "1.24.2",
@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "faker": "^4.1.0",
-    "husky": "4.2.2",
+    "husky": "4.2.3",
     "jest": "25.1.0",
     "snazzy": "^8.0.0",
     "standard": "14.3.1"

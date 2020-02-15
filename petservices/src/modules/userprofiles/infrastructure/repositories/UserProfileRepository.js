@@ -9,6 +9,9 @@ const {
 const paginator = require('@quickwire/datasources/paginatorUtility')
 const prepareConds = require('@quickwire/datasources/prepareCondsUtility')
 
+const normalizeId = id => id ? id.toLowerCase() : null
+const normalizeResult = res => typeof res.toJSON !== 'undefined' ? res.toJSON() : res
+
 module.exports = {
   build: function (context) {
     const userProfile = require('../entities/UserProfile').build(context.globalConfig.db.connection)
@@ -22,7 +25,7 @@ module.exports = {
           }
         )
 
-        return savedProfile.toJSON()
+        return normalizeResult(savedProfile)
       } catch (err) {
         if (err.message.indexOf('ValidationError') >= 0) {
           triggerValidationError(err.message)
@@ -41,7 +44,7 @@ module.exports = {
       }
 
       const where = {
-        [id ? 'id' : 'user_uid']: id || userUid
+        [id ? 'id' : 'user_uid']: normalizeId(id) || userUid
       }
 
       const toRemove = await userProfile.findOne({
@@ -58,14 +61,14 @@ module.exports = {
         where
       })
 
-      return toRemove.toJSON()
+      return normalizeResult(toRemove)
     }
 
     async function update ({ id, ...restData }) {
       const toUpdate = await userProfile.findOne({
         logging: context.globalConfig.logging,
         where: {
-          id
+          id: normalizeId(id)
         }
       })
 
@@ -76,20 +79,18 @@ module.exports = {
       await userProfile.update(restData, {
         logging: context.globalConfig.logging,
         where: {
-          id: {
-            [Op.eq]: id
-          }
+          id: normalizeId(id)
         }
       })
 
       const updated = await userProfile.findOne({
         logging: context.globalConfig.logging,
         where: {
-          id
+          id: normalizeId(id)
         }
       })
 
-      return updated.toJSON()
+      return normalizeResult(updated)
     }
 
     async function find ({
@@ -110,15 +111,15 @@ module.exports = {
       }
 
       if (id) {
-        opts = prepareConds(opts, 'id', Op.like, id)
+        opts = prepareConds(opts, 'id', Op.eq, normalizeId(id))
       }
 
       if (userUid) {
-        opts = prepareConds(opts, 'user_uid', Op.like, userUid)
+        opts = prepareConds(opts, 'user_uid', Op.eq, userUid)
       }
 
       if (ids && ids.length) {
-        opts = prepareConds(opts, 'id', Op.in, ids)
+        opts = prepareConds(opts, 'id', Op.in, ids.map(normalizeId))
       }
 
       if (userUids && userUids.length) {
@@ -126,7 +127,7 @@ module.exports = {
       }
 
       const result = await userProfile.findAndCountAll(opts)
-      const collection = result.rows.map(item => item.toJSON())
+      const collection = result.rows.map(normalizeResult)
 
       return {
         total: result.count,
