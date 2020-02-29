@@ -164,8 +164,21 @@ describe('Testing ChatsRestController End-to-End', () => {
   })
 
   it('It should list chats messages from a user through the endpoint: /userprofiles/{user_profile_id}/chats [GET]', async () => {
-    console.warn('Implementar tests de listado de chats de un usuario!!!!')
-    expect(true).toEqual(true)
+    const selectedUserProfile = chatDS.savedPets[0].userProfile
+
+    const response1 = await requestServer.doGET({
+      endpoint: `/userprofiles/${selectedUserProfile.id}/chats?limit=5`
+    })
+
+    expect(response1.result).toHaveProperty('total')
+    expect(response1.result).toHaveProperty('page', 1)
+    expect(response1.result).toHaveProperty('limit', 5)
+    expect(response1.result).toHaveProperty('collection')
+    expect(response1.result.collection.length).toBeLessThanOrEqual(5)
+
+    for (const msg of response1.result.collection) {
+      expect(msg.from_user_id === selectedUserProfile.id || msg.to_user_id === selectedUserProfile.id).toBeTruthy()
+    }
   })
 
   afterAll(async () => {
