@@ -202,6 +202,7 @@ const acceptFiles = (
     ...out.definition.config.payload,
     output: 'stream',
     parse: true,
+    multipart: true,
     maxBytes: ((out.definition.config.payload && out.definition.config.payload.maxBytes) || 0) + maxBytes
   }
 
