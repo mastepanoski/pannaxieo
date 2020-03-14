@@ -45,5 +45,21 @@ module.exports = {
   ),
   latitude: () => Joi.number().min(-90).max(90),
   longitude: () => Joi.number().min(-180).max(180),
-  validate: (data, schema) => Array.isArray(schema) ? Joi.array(schema).validate(data) : Joi.object(schema).validate(data)
+  validate: (data, schema) => {
+    let res = true
+
+    if (Array.isArray(schema)) {
+      const {
+        error
+      } = Joi.array(schema).validate(data)
+      res = !error
+    } else {
+      const {
+        error
+      } = Joi.object(schema).validate(data)
+      res = !error
+    }
+
+    return res
+  }
 }

@@ -121,6 +121,7 @@ module.exports = {
         limit,
         offset,
         logging: context.globalConfig.logging,
+        attributes: { exclude: ['id', 'created_at', 'body'] },
         where: {
           [Op.or]: [
             {
@@ -137,7 +138,7 @@ module.exports = {
       }
 
       const result = await chatMessage.findAndCountAll(opts)
-      const collection = result.rows.map(normalizeResult)
+      const collection = result.rows.map(item => item.toJSON())
 
       return {
         total: result.count,

@@ -19,6 +19,9 @@ const config = {
   api: {
     validVersions: process.env.API_VALID_VERSIONS ? JSON.parse(process.env.API_DEFAULT_VERSIONS) : [1],
     defaultVersion: process.env.API_DEFAULT_VERSION || 1
+  },
+  classifierAPI: {
+    apiBaseURL: process.env.CLASSIFIER_API_BASE_URL || 'http://localhost:5001'
   }
 }
 

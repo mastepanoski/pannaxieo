@@ -12,9 +12,9 @@ const {
 
 const schema = {
   id: Joi.string().max(36).optional().description('Pet system ID'),
-  pet_type: Joi.string().valid(VALID_PET_TYPES).optional().description('Pet type (dog, cat)'),
-  profile_type: Joi.string().valid(VALID_PET_PROFILE_TYPES).optional().description('Profile type (lost, found)'),
-  pet_state: Joi.string().valid(VALID_PET_STATES).optional().description('Current profile processing state'),
+  pet_type: Joi.string().valid(...VALID_PET_TYPES).optional().description('Pet type (dog, cat)'),
+  profile_type: Joi.string().valid(...VALID_PET_PROFILE_TYPES).optional().description('Profile type (lost, found)'),
+  pet_state: Joi.string().valid(...VALID_PET_STATES).optional().description('Current profile processing state'),
   user_uid: Joi.string().optional().description('Firebase UID'),
   user_profile_id: Joi.string().optional().description('User Profile ID'),
   page: Joi.number().integer().min(1).optional().description('Page number. Default 1.'),

@@ -5,7 +5,6 @@ const {
 } = require('@quickwire/moduledef/normalizeError')
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 const checkDependencies = require('@quickwire/moduledef/checkDependency')
-const imageScorer = require('../lib/ImageScorer')
 const {
   COMMITED_PET_STATE
 } = require('../infrastructure/constants')
@@ -23,7 +22,7 @@ const normalizePet = imageFileRepository => async ({
 
   return {
     ...pet,
-    imageFile
+    image_file: imageFile
   }
 }
 
@@ -64,7 +63,7 @@ const precommit = ({
 
     return {
       ...savedPet,
-      score: imageScorer.calculateScore(petType.score)
+      score: petType.score
     }
   })
 }
@@ -216,6 +215,7 @@ module.exports = function ({
     }),
     list: list({
       petRepository,
+      userProvider,
       imageFileRepository
     })
   }

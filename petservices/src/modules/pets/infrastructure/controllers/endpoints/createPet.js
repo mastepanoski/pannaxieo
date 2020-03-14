@@ -32,7 +32,6 @@ module.exports = ({
       fromUrlToDTOParam('profileType', 'profile_type')
     ]),
     acceptBody([
-      identityParamMap('pet_type'),
       identityParamMap('user_uid')
     ]),
     acceptFiles(
