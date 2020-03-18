@@ -32,7 +32,7 @@ module.exports = ({
       identityParamMap('pet_type'),
       identityParamMap('name'),
       identityParamMap('desc'),
-      identityParamMap('user_uid'),
+      identityParamMap('user_profile_id'),
       identityParamMap('notification_date')
     ])
   )({

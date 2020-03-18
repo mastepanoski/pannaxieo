@@ -12,7 +12,7 @@ const {
 const schema = {
   file: imageFile().required().description('Pet photo'),
   profile_type: Joi.string().valid(...VALID_PET_PROFILE_TYPES).required().description('Profile type (lost, found)'),
-  user_uid: Joi.string().required().description('Firebase UID')
+  user_profile_id: Joi.string().required().description('User Profile ID')
 }
 
 module.exports = {

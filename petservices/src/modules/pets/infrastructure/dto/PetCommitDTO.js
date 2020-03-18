@@ -17,7 +17,7 @@ const schema = {
   profile_type: Joi.string().valid(...VALID_PET_PROFILE_TYPES).required().description('Profile type (lost, found)'),
   name: Joi.string().required().description('Pet name'),
   desc: Joi.string().optional().description('Pet description'),
-  user_uid: Joi.string().required().description('Firebase UID'),
+  user_profile_id: Joi.string().required().description('User Profile ID'),
   notification_date: Joi.string().required()
 }
 

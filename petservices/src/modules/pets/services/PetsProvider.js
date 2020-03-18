@@ -32,14 +32,13 @@ const precommit = ({
   petRepository,
   imageFileRepository
 }) => ({
-  /* eslint camelcase: off */
-  profile_type,
-  user_uid,
+  profile_type: profileType,
+  user_profile_id: userProfileId,
   stream,
   filename
 }) => {
   return actionFactory(async () => {
-    const userPage = await userProvider.find({ user_uid })
+    const userPage = await userProvider.find({ id: userProfileId })
 
     if (!userPage || !userPage.total) {
       triggerValidationError('The user was not found')
@@ -53,7 +52,7 @@ const precommit = ({
 
     const result = {
       pet_type: petType.label,
-      profile_type,
+      profile_type: profileType,
       image_file_id: savedImage.id,
       user_profile_id: userPage.collection[0].id
     }
