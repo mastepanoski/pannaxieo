@@ -1,5 +1,6 @@
 'use strict'
 
+const mockAxios = require('axios')
 const faker = require('faker')
 const {
   DRAFTED_PET_STATE,
@@ -18,8 +19,11 @@ const {
 /* global it */
 /* global jasmine */
 /* global afterAll */
+/* global jest */
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
+
+jest.mock('axios')
 
 describe('Testing PetRestController End-to-End', () => {
   let requestServer = null
@@ -35,18 +39,28 @@ describe('Testing PetRestController End-to-End', () => {
 
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
-      max: VALID_PET_PROFILE_TYPES.length
+      max: VALID_PET_PROFILE_TYPES.length - 1
     })]
 
     const body = {
       user_profile_id: faker.random.uuid()
     }
+
+    const file = SAMPLE_IMAGE_FILES[faker.random.number({
+      min: 0,
+      max: SAMPLE_IMAGE_FILES.length - 1
+    })]
+
     const files = {
-      file: SAMPLE_IMAGE_FILES[faker.random.number({
-        min: 0,
-        max: SAMPLE_IMAGE_FILES.length
-      })]
+      file: file.filename
     }
+
+    mockAxios.mockImplementationOnce(() => Promise.resolve({
+      data: {
+        label: 'cat',
+        score: 0.5
+      }
+    }))
 
     const response1 = await requestServer.doPOST({
       endpoint: `/pets/${profileType}`,

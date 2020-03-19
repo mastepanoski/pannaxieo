@@ -47,17 +47,24 @@ module.exports = {
   longitude: () => Joi.number().min(-180).max(180),
   validate: (data, schema) => {
     let res = true
+    let resError = null
 
     if (Array.isArray(schema)) {
       const {
         error
       } = Joi.array(schema).validate(data)
       res = !error
+      resError = error
     } else {
       const {
         error
       } = Joi.object(schema).validate(data)
       res = !error
+      resError = error
+    }
+
+    if (resError) {
+      console.error('error ' + JSON.stringify(resError))
     }
 
     return res

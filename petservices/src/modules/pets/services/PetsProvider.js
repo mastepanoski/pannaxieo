@@ -5,6 +5,8 @@ const {
 } = require('@quickwire/moduledef/normalizeError')
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 const checkDependencies = require('@quickwire/moduledef/checkDependency')
+const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
+
 const {
   COMMITED_PET_STATE
 } = require('../infrastructure/constants')
@@ -12,16 +14,26 @@ const {
 const normalizePet = imageFileRepository => async ({
   /* eslint camelcase: off */
   image_file_id,
+  user_profile_id,
+  userProfile,
   ...pet
 }) => {
   let imageFile = null
 
   if (image_file_id) {
-    imageFile = await imageFileRepository.find({ id: image_file_id })
+    const imageFilePage = await imageFileRepository.find({ id: image_file_id })
+    imageFile = imageFilePage.total ? imageFilePage.collection[0].filename : null
   }
 
   return {
     ...pet,
+    user_profile: userProfile ? {
+      id: userProfile.id,
+      name: userProfile.name,
+      phone: userProfile.phone,
+      user_uid: userProfile.user_uid,
+      address: userProfile.address
+    } : null,
     image_file: imageFile
   }
 }
@@ -38,7 +50,7 @@ const precommit = ({
   filename
 }) => {
   return actionFactory(async () => {
-    const userPage = await userProvider.find({ id: userProfileId })
+    const userPage = await actionPromisify(userProvider.list)({ id: userProfileId })
 
     if (!userPage || !userPage.total) {
       triggerValidationError('The user was not found')
@@ -48,7 +60,7 @@ const precommit = ({
       dataStream: stream,
       filename
     })
-    const petType = await petClassifierProvider.classify(savedImage.filename)
+    const petType = await actionPromisify(petClassifierProvider.classify)(savedImage.filename)
 
     const result = {
       pet_type: petType.label,
@@ -58,8 +70,12 @@ const precommit = ({
     }
 
     let savedPet = await petRepository.create(result)
-    savedPet = normalizePet(imageFileRepository)(savedPet)
+    savedPet = await normalizePet(imageFileRepository)(savedPet)
 
+    console.log('out ' + JSON.stringify({
+      ...savedPet,
+      score: petType.score
+    }))
     return {
       ...savedPet,
       score: petType.score
@@ -84,7 +100,7 @@ const commit = ({
   user_uid
 }) => {
   return actionFactory(async () => {
-    const userPage = await userProvider.find({
+    const userPage = await actionPromisify(userProvider.list)({
       user_uid
     })
 
@@ -149,7 +165,7 @@ const list = ({
 }) => {
   return actionFactory(async () => {
     if (user_uid && !user_profile_id) {
-      const userPage = await userProvider.find({
+      const userPage = await actionPromisify(userProvider.list)({
         user_uid
       })
 

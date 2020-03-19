@@ -61,13 +61,13 @@ module.exports = ({
     let petProvider = null
 
     try {
-      petProvider = context.getDependency('PetProvider')
+      petProvider = context.getDependency('PetsProvider')
     } catch (err) {
       console.error('Error al definir el endpoint /pets/{profileType} [POST]: ', err)
       return Promise.reject(responseBuilder.makeInternalError(err))
     }
 
-    const fileData = getUploadFileData(inputDTO.logo)
+    const fileData = getUploadFileData(inputDTO.file)
 
     return new Promise((resolve, reject) => {
       petProvider.precommit({

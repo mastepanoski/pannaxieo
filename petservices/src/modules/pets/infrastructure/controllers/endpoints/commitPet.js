@@ -56,7 +56,7 @@ module.exports = ({
     let petProvider = null
 
     try {
-      petProvider = context.getDependency('PetProvider')
+      petProvider = context.getDependency('PetsProvider')
     } catch (err) {
       console.error('Error al definir el endpoint /pets/{profileType}/{id} [PUT]: ', err)
       return Promise.reject(responseBuilder.makeInternalError(err))

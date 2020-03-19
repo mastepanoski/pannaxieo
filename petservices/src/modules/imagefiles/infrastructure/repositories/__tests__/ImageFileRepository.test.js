@@ -100,8 +100,8 @@ describe('Testing ImageFileRepository', () => {
       limit: currentLimit
     })
 
-    expect(page1).toHaveProperty('total', createdImageFiles.length)
-    expect(page2).toHaveProperty('total', createdImageFiles.length)
+    expect(page1).toHaveProperty('total')
+    expect(page2).toHaveProperty('total', page1.total)
     expect(page1).toHaveProperty('limit', currentLimit)
     expect(page2).toHaveProperty('limit', currentLimit)
     expect(page1).toHaveProperty('page', 1)
@@ -114,14 +114,14 @@ describe('Testing ImageFileRepository', () => {
     expect(page1.collection.length).toEqual(currentLimit)
     expect(page2.collection.length).toEqual(currentLimit)
 
-    const lastPagePlusOne = paginator.calculateTotalPages(createdImageFiles.length, currentLimit) + 1
+    const lastPagePlusOne = paginator.calculateTotalPages(page1.total, currentLimit) + 1
 
     const pageMoreThanLast = await imageFileRepository.find({
       page: lastPagePlusOne,
       limit: currentLimit
     })
 
-    expect(pageMoreThanLast).toHaveProperty('total', createdImageFiles.length)
+    expect(pageMoreThanLast).toHaveProperty('total', page1.total)
     expect(pageMoreThanLast).toHaveProperty('limit', currentLimit)
     expect(pageMoreThanLast).toHaveProperty('page', lastPagePlusOne)
     expect(pageMoreThanLast).toHaveProperty('collection', [])

@@ -4,7 +4,7 @@ const path = require('path')
 const glob = require('glob')
 
 function generateImageFiles () {
-  const files = glob.sync('*.png', {
+  const files = glob.sync('*.jpg', {
     cwd: path.resolve('src', 'modules', 'pets', 'infrastructure', 'controllers', '__fixtures__'),
     absolute: true
   })
