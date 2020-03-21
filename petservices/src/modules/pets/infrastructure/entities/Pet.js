@@ -91,7 +91,7 @@ const TABLE_ATTRIBUTES = {
     onDelete: 'set null'
   },
   notification_date: {
-    type: Sequelize.DATEONLY,
+    type: Sequelize.DATE,
     allowNull: true
   },
   updated_at: Sequelize.DATE,

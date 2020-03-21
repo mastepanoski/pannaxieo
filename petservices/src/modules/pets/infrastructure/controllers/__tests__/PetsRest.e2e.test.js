@@ -2,13 +2,19 @@
 
 const mockAxios = require('axios')
 const faker = require('faker')
+const moment = require('moment')
+const path = require('path')
+const fs = require('fs-extra')
+
+const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
+const config = require('@quickwire/apiserver/config')
+const buildRequestServer = require('@quickwire/moduledef/testingTools/buildRequestServer')
+
 const {
   DRAFTED_PET_STATE,
   VALID_PET_PROFILE_TYPES
 } = require('../../constants')
 
-// const config = require('@quickwire/apiserver/config')
-const buildRequestServer = require('@quickwire/moduledef/testingTools/buildRequestServer')
 const {
   SAMPLE_IMAGE_FILES
 } = require('../__fixtures__/imageFiles.fixtures')
@@ -27,16 +33,13 @@ jest.mock('axios')
 
 describe('Testing PetRestController End-to-End', () => {
   let requestServer = null
-  // const pets = []
+  const pets = []
 
   beforeAll(async () => {
     requestServer = await buildRequestServer()
   })
 
   it('It should precommit a pet profile through the endpoint: /pets/{petType} [POST]', async () => {
-    console.warn('Implementar tests de PetsServices!!!!')
-    expect(true).toEqual(true)
-
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
       max: VALID_PET_PROFILE_TYPES.length - 1
@@ -55,9 +58,11 @@ describe('Testing PetRestController End-to-End', () => {
       file: file.filename
     }
 
+    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+
     mockAxios.mockImplementationOnce(() => Promise.resolve({
       data: {
-        label: 'cat',
+        label: petType,
         score: 0.5
       }
     }))
@@ -73,7 +78,7 @@ describe('Testing PetRestController End-to-End', () => {
     const expectedFields = {
       id: null,
       coords: null,
-      pet_type: files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog',
+      pet_type: petType,
       profile_type: profileType,
       name: null,
       desc: null,
@@ -82,7 +87,7 @@ describe('Testing PetRestController End-to-End', () => {
         id: body.user_profile_id
       },
       image_file: null,
-      notification_date: null,
+      notification_date: moment.utc().toDate(),
       created_at: null,
       updated_at: null
     }
@@ -91,24 +96,28 @@ describe('Testing PetRestController End-to-End', () => {
       expect(savedPetProfile).toHaveProperty(key)
     })
 
-    /* const body = {
+    expect(savedPetProfile).toHaveProperty('pet_type', expectedFields.pet_type)
+    expect(savedPetProfile).toHaveProperty('profile_type', expectedFields.profile_type)
+    expect(savedPetProfile).toHaveProperty('pet_state', expectedFields.pet_state)
+    expect(savedPetProfile).toHaveProperty('name', expectedFields.name)
+    expect(savedPetProfile).toHaveProperty('desc', expectedFields.desc)
+    expect(fs.existsSync(path.join(config.uploadDir, path.basename(savedPetProfile.image_file)))).toBeTruthy()
 
-    }
-
-    const response1 = await requestServer.doPOST({
-      endpoint: '/userprofiles/adminusers',
-      body
-    })
-
-    expect(response1.result).toHaveProperty('id')
-    expect(response1.result).toHaveProperty('global_user_id')
-
-    Object.keys(body).forEach(key => {
-      expect(response1.result).toHaveProperty(key, body[key])
-    }) */
+    pets.push(savedPetProfile)
   })
 
   afterAll(async () => {
+    // Remove only added pets, because the database is restarted before each test round.
+    try {
+      const petsProvider = requestServer.getContext().getDependency('PetsProvider')
 
+      for (const pet of pets) {
+        await actionPromisify(petsProvider.remove)({
+          id: pet.id
+        })
+      }
+    } catch (err) {
+      console.error(err)
+    }
   })
 })

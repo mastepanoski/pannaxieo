@@ -27,7 +27,7 @@ const schema = {
     address: Joi.string()
   }).required().description('User profile who create the pet profile'),
   image_file: Joi.string().required().description('Pet image URL'),
-  notification_date: Joi.string().required(),
+  notification_date: Joi.date().required(),
   created_at: Joi.date().required(),
   updated_at: Joi.date().required()
 }
