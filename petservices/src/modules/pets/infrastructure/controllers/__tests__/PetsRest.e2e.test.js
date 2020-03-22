@@ -11,6 +11,10 @@ const config = require('@quickwire/apiserver/config')
 const buildRequestServer = require('@quickwire/moduledef/testingTools/buildRequestServer')
 
 const {
+  generateUserProfile
+} = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/__fixtures__/userProfiles.fixtures')
+
+const {
   DRAFTED_PET_STATE,
   COMMITED_PET_STATE,
   VALID_PET_PROFILE_TYPES
@@ -35,9 +39,30 @@ jest.mock('axios')
 describe('Testing PetRestController End-to-End', () => {
   let requestServer = null
   const pets = []
+  const extraUsers = []
 
   beforeAll(async () => {
     requestServer = await buildRequestServer()
+
+    for (let i = 0; i <= 4; i++) {
+      const {
+        /* eslint camelcase: off */
+        id,
+        created_at,
+        updated_at,
+        suspended,
+        ...body
+      } = generateUserProfile(faker.random.uuid())
+
+      const responseCreate = await requestServer.doPOST({
+        endpoint: '/userprofiles',
+        body
+      })
+
+      const user = responseCreate.result
+
+      extraUsers.push(user)
+    }
   })
 
   it('It should precommit a pet profile through the endpoint: /pets/{profileType} [POST]', async () => {
@@ -47,7 +72,10 @@ describe('Testing PetRestController End-to-End', () => {
     })]
 
     const body = {
-      user_profile_id: faker.random.uuid()
+      user_profile_id: extraUsers[faker.random.number({
+        min: 0,
+        max: extraUsers.length - 1
+      })].id
     }
 
     const file = SAMPLE_IMAGE_FILES[faker.random.number({
@@ -114,7 +142,10 @@ describe('Testing PetRestController End-to-End', () => {
     })]
 
     const body = {
-      user_profile_id: faker.random.uuid()
+      user_profile_id: extraUsers[faker.random.number({
+        min: 0,
+        max: extraUsers.length - 1
+      })].id
     }
 
     const file = SAMPLE_IMAGE_FILES[faker.random.number({
@@ -173,6 +204,104 @@ describe('Testing PetRestController End-to-End', () => {
     expect(fs.existsSync(path.join(config.uploadDir, path.basename(committedPetProfile.image_file)))).toBeTruthy()
   })
 
+  it('It should get a list of pet profile through the endpoint: /pets [GET]', async () => {
+    for (let i = 0; i <= 30; i++) {
+      const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+        min: 0,
+        max: VALID_PET_PROFILE_TYPES.length - 1
+      })]
+
+      const body = {
+        user_profile_id: extraUsers[faker.random.number({
+          min: 0,
+          max: extraUsers.length - 1
+        })].id
+      }
+
+      const file = SAMPLE_IMAGE_FILES[faker.random.number({
+        min: 0,
+        max: SAMPLE_IMAGE_FILES.length - 1
+      })]
+
+      const files = {
+        file: file.filename
+      }
+
+      const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+
+      mockAxios.mockImplementationOnce(() => Promise.resolve({
+        data: {
+          label: petType,
+          score: 0.5
+        }
+      }))
+
+      const responsePrecommit = await requestServer.doPOST({
+        endpoint: `/pets/${profileType}`,
+        body,
+        files
+      })
+
+      const savedPetProfile = responsePrecommit.result
+
+      pets.push(savedPetProfile)
+    }
+
+    const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+      min: 0,
+      max: VALID_PET_PROFILE_TYPES.length - 1
+    })]
+
+    const responsePage1 = await requestServer.doGET({
+      endpoint: `/pets/${profileType}?page=1&limit=2`
+    })
+
+    const page1 = responsePage1.result
+
+    expect(page1).toHaveProperty('total')
+    expect(page1).toHaveProperty('collection')
+    expect(page1).toHaveProperty('page', 1)
+    expect(page1).toHaveProperty('limit', 2)
+    expect(page1.collection.length).toEqual(2)
+
+    for (const item of page1.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type')
+      expect(item).toHaveProperty('profile_type')
+      expect(item).toHaveProperty('pet_state')
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+    }
+
+    const responsePage2 = await requestServer.doGET({
+      endpoint: `/pets/${profileType}?page=2&limit=2`
+    })
+
+    const page2 = responsePage2.result
+
+    expect(page2).toHaveProperty('total', page1.total)
+    expect(page2).toHaveProperty('collection')
+    expect(page2).toHaveProperty('page', 2)
+    expect(page2).toHaveProperty('limit', 2)
+    expect(page2.collection.length).toEqual(2)
+
+    for (const item of page2.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type')
+      expect(item).toHaveProperty('profile_type')
+      expect(item).toHaveProperty('pet_state')
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+      expect(page1.collection.findIndex(({ id }) => id === item.id)).toBeLessThan(0)
+    }
+  })
+
   afterAll(async () => {
     // Remove only added pets, because the database is restarted before each test round.
     try {
@@ -181,6 +310,12 @@ describe('Testing PetRestController End-to-End', () => {
       for (const pet of pets) {
         await actionPromisify(petsProvider.remove)({
           id: pet.id
+        })
+      }
+
+      for (const user of extraUsers) {
+        await requestServer.doDELETE({
+          endpoint: `/userprofiles/${user.id}`
         })
       }
     } catch (err) {

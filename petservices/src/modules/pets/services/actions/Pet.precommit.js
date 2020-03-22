@@ -24,7 +24,7 @@ module.exports = ({
       id: userProfileId
     })
 
-    if (!userPage || !userPage.total) {
+    if (!userProfileId || !userPage || !userPage.total) {
       triggerValidationError('The user was not found')
     }
 

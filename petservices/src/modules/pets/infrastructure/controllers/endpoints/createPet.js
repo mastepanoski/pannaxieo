@@ -71,7 +71,7 @@ module.exports = ({
 
     return new Promise((resolve, reject) => {
       petProvider.precommit({
-        user_uid: inputDTO.user_uid,
+        user_profile_id: inputDTO.user_profile_id,
         profile_type: inputDTO.profile_type,
         stream: inputDTO.file,
         filename: fileData.filename

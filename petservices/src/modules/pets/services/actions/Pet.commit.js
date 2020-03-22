@@ -27,21 +27,21 @@ module.exports = ({
   lat,
   lon,
   notification_date: notificationDate,
-  user_uid: userUid
+  user_profile_id: userProfileId
 }) => {
   return actionFactory(async () => {
     const userPage = await actionPromisify(userProvider.list)({
-      user_uid: userUid
+      user_profile_id: userProfileId
     })
 
-    if (!userPage || !userPage.total) {
+    if (!userProfileId || !userPage || !userPage.total) {
       triggerValidationError('The user was not found')
     }
 
     const fPetPage = await petRepository.find({
       id,
       profile_type: profileType,
-      user_profile_id: userPage.collection[0].id
+      user_profile_id: userProfileId
     })
 
     if (!fPetPage || !fPetPage.total) {

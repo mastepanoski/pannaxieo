@@ -69,23 +69,23 @@ module.exports = {
       }
 
       if (id) {
-        opts = prepareConds(opts, 'id', Op.eq, id)
+        opts = prepareConds(opts, 'id', Op.eq, id.toLowerCase())
       }
 
       if (userProfileId) {
-        opts = prepareConds(opts, 'user_profile_id', Op.eq, userProfileId)
+        opts = prepareConds(opts, 'user_profile_id', Op.eq, userProfileId.toLowerCase())
       }
 
       if (petType) {
-        opts = prepareConds(opts, 'pet_type', Op.eq, petType)
+        opts = prepareConds(opts, 'pet_type', Op.eq, petType.toLowerCase())
       }
 
       if (profileType) {
-        opts = prepareConds(opts, 'profile_type', Op.eq, profileType)
+        opts = prepareConds(opts, 'profile_type', Op.eq, profileType.toLowerCase())
       }
 
       if (petState) {
-        opts = prepareConds(opts, 'pet_state', Op.eq, petState)
+        opts = prepareConds(opts, 'pet_state', Op.eq, petState.toLowerCase())
       }
 
       const result = await pet.findAndCountAll(opts)
