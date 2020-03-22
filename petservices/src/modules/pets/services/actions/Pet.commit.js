@@ -31,7 +31,7 @@ module.exports = ({
 }) => {
   return actionFactory(async () => {
     const userPage = await actionPromisify(userProvider.list)({
-      user_profile_id: userProfileId
+      id: userProfileId
     })
 
     if (!userProfileId || !userPage || !userPage.total) {

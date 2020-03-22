@@ -302,6 +302,127 @@ describe('Testing PetRestController End-to-End', () => {
     }
   })
 
+  it('It should not precommit a pet profile without a valid user profile ID', async () => {
+    const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+      min: 0,
+      max: VALID_PET_PROFILE_TYPES.length - 1
+    })]
+
+    const body = {
+      user_profile_id: 'fail-' + faker.random.uuid()
+    }
+
+    const file = SAMPLE_IMAGE_FILES[faker.random.number({
+      min: 0,
+      max: SAMPLE_IMAGE_FILES.length - 1
+    })]
+
+    const files = {
+      file: file.filename
+    }
+
+    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+
+    mockAxios.mockImplementationOnce(() => Promise.resolve({
+      data: {
+        label: petType,
+        score: 0.5
+      }
+    }))
+
+    const response = await requestServer.doPOST({
+      endpoint: `/pets/${profileType}`,
+      body,
+      files
+    })
+
+    expect(JSON.stringify(response.result)).toMatch('The user was not found')
+    expect(response).toHaveProperty('statusCode', 406)
+  })
+
+  it('It should not commit a pet profile without a valid user profile ID', async () => {
+    const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+      min: 0,
+      max: VALID_PET_PROFILE_TYPES.length - 1
+    })]
+
+    const body = {
+      user_profile_id: extraUsers[faker.random.number({
+        min: 0,
+        max: extraUsers.length - 1
+      })].id
+    }
+
+    const file = SAMPLE_IMAGE_FILES[faker.random.number({
+      min: 0,
+      max: SAMPLE_IMAGE_FILES.length - 1
+    })]
+
+    const files = {
+      file: file.filename
+    }
+
+    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+
+    mockAxios.mockImplementationOnce(() => Promise.resolve({
+      data: {
+        label: petType,
+        score: 0.5
+      }
+    }))
+
+    const responsePrecommit = await requestServer.doPOST({
+      endpoint: `/pets/${profileType}`,
+      body,
+      files
+    })
+
+    const savedPetProfile = responsePrecommit.result
+
+    pets.push(savedPetProfile)
+
+    const commitedBody = {
+      coords: [faker.address.latitude(), faker.address.longitude()],
+      pet_type: savedPetProfile.pet_type,
+      name: faker.name.firstName(),
+      desc: faker.lorem.sentence(),
+      user_profile_id: faker.random.uuid(),
+      notification_date: faker.date.recent()
+    }
+
+    const responseCommit = await requestServer.doPUT({
+      endpoint: `/pets/${profileType}/${savedPetProfile.id}`,
+      body: commitedBody
+    })
+
+    expect(JSON.stringify(responseCommit.result)).toMatch('The user was not found')
+    expect(responseCommit).toHaveProperty('statusCode', 406)
+  })
+
+  it('It should not commit a pet profile without a valid pet profile ID', async () => {
+    const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+      min: 0,
+      max: VALID_PET_PROFILE_TYPES.length - 1
+    })]
+
+    const commitedBody = {
+      coords: [faker.address.latitude(), faker.address.longitude()],
+      pet_type: 'dog',
+      name: faker.name.firstName(),
+      desc: faker.lorem.sentence(),
+      user_profile_id: pets[0].user_profile.id,
+      notification_date: faker.date.recent()
+    }
+
+    const responseCommit = await requestServer.doPUT({
+      endpoint: `/pets/${profileType}/${faker.random.uuid()}`,
+      body: commitedBody
+    })
+
+    expect(JSON.stringify(responseCommit.result)).toMatch('The pet profile was not found')
+    expect(responseCommit).toHaveProperty('statusCode', 406)
+  })
+
   afterAll(async () => {
     // Remove only added pets, because the database is restarted before each test round.
     try {
