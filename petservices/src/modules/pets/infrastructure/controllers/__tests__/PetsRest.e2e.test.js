@@ -271,7 +271,7 @@ describe('Testing PetRestController End-to-End', () => {
     for (const item of page1.collection) {
       expect(item).toHaveProperty('id')
       expect(item).toHaveProperty('pet_type')
-      expect(item).toHaveProperty('profile_type')
+      expect(item).toHaveProperty('profile_type', profileType)
       expect(item).toHaveProperty('pet_state')
       expect(item).toHaveProperty('name')
       expect(item).toHaveProperty('desc')
@@ -295,7 +295,7 @@ describe('Testing PetRestController End-to-End', () => {
     for (const item of page2.collection) {
       expect(item).toHaveProperty('id')
       expect(item).toHaveProperty('pet_type')
-      expect(item).toHaveProperty('profile_type')
+      expect(item).toHaveProperty('profile_type', profileType)
       expect(item).toHaveProperty('pet_state')
       expect(item).toHaveProperty('name')
       expect(item).toHaveProperty('desc')
