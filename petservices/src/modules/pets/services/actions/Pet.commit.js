@@ -19,19 +19,19 @@ module.exports = ({
   petClassifierProvider,
   imageFileRepository
 }) => ({
-  /* eslint camelcase: off */
   id,
   name,
   desc,
-  pet_type,
+  pet_type: petType,
+  profile_type: profileType,
   lat,
   lon,
-  notification_date,
-  user_uid
+  notification_date: notificationDate,
+  user_uid: userUid
 }) => {
   return actionFactory(async () => {
     const userPage = await actionPromisify(userProvider.list)({
-      user_uid
+      user_uid: userUid
     })
 
     if (!userPage || !userPage.total) {
@@ -40,6 +40,7 @@ module.exports = ({
 
     const fPetPage = await petRepository.find({
       id,
+      profile_type: profileType,
       user_profile_id: userPage.collection[0].id
     })
 
@@ -53,13 +54,13 @@ module.exports = ({
       id,
       name,
       desc,
-      pet_type,
+      pet_type: petType,
       pet_state: COMMITED_PET_STATE,
       coords: [lat, lon],
-      notification_date
+      notification_date: notificationDate
     })
 
-    if (pet.pet_type !== pet_type) {
+    if (pet.pet_type !== petType) {
       let imageFile = null
 
       try {
@@ -67,11 +68,11 @@ module.exports = ({
           id: pet.image_file_id
         })
         petClassifierProvider.markToRetrain({
-          pet_type,
+          pet_type: petType,
           image_url: imageFile.filename
         })
       } catch (err) {
-        console.error(`Couldn't be send to retrain: { petType: ${pet_type}, image_url: ${imageFile ? imageFile.filename : ''} }`)
+        console.error(`Couldn't be send to retrain: { petType: ${petType}, image_url: ${imageFile ? imageFile.filename : ''} }`)
       }
     }
 

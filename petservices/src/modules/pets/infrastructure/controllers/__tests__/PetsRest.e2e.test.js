@@ -12,6 +12,7 @@ const buildRequestServer = require('@quickwire/moduledef/testingTools/buildReque
 
 const {
   DRAFTED_PET_STATE,
+  COMMITED_PET_STATE,
   VALID_PET_PROFILE_TYPES
 } = require('../../constants')
 
@@ -39,7 +40,7 @@ describe('Testing PetRestController End-to-End', () => {
     requestServer = await buildRequestServer()
   })
 
-  it('It should precommit a pet profile through the endpoint: /pets/{petType} [POST]', async () => {
+  it('It should precommit a pet profile through the endpoint: /pets/{profileType} [POST]', async () => {
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
       max: VALID_PET_PROFILE_TYPES.length - 1
@@ -104,6 +105,72 @@ describe('Testing PetRestController End-to-End', () => {
     expect(fs.existsSync(path.join(config.uploadDir, path.basename(savedPetProfile.image_file)))).toBeTruthy()
 
     pets.push(savedPetProfile)
+  })
+
+  it('It should commit a pet profile through the endpoint: /pets/{profileType}/{id} [PUT]', async () => {
+    const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
+      min: 0,
+      max: VALID_PET_PROFILE_TYPES.length - 1
+    })]
+
+    const body = {
+      user_profile_id: faker.random.uuid()
+    }
+
+    const file = SAMPLE_IMAGE_FILES[faker.random.number({
+      min: 0,
+      max: SAMPLE_IMAGE_FILES.length - 1
+    })]
+
+    const files = {
+      file: file.filename
+    }
+
+    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+
+    mockAxios.mockImplementationOnce(() => Promise.resolve({
+      data: {
+        label: petType,
+        score: 0.5
+      }
+    }))
+
+    const responsePrecommit = await requestServer.doPOST({
+      endpoint: `/pets/${profileType}`,
+      body,
+      files
+    })
+
+    const savedPetProfile = responsePrecommit.result
+
+    pets.push(savedPetProfile)
+
+    const commitedBody = {
+      coords: [faker.address.latitude(), faker.address.longitude()],
+      pet_type: savedPetProfile.pet_type,
+      name: faker.name.firstName(),
+      desc: faker.lorem.sentence(),
+      user_profile_id: savedPetProfile.user_profile.id,
+      notification_date: faker.date.recent()
+    }
+
+    const responseCommit = await requestServer.doPUT({
+      endpoint: `/pets/${profileType}/${savedPetProfile.id}`,
+      body: commitedBody
+    })
+
+    const committedPetProfile = responseCommit.result
+
+    expect(committedPetProfile).toHaveProperty('id', savedPetProfile.id)
+    expect(committedPetProfile).toHaveProperty('pet_type', savedPetProfile.pet_type)
+    expect(committedPetProfile).toHaveProperty('profile_type', savedPetProfile.profile_type)
+    expect(committedPetProfile).toHaveProperty('pet_state', COMMITED_PET_STATE)
+    expect(committedPetProfile).toHaveProperty('name', commitedBody.name)
+    expect(committedPetProfile).toHaveProperty('desc', commitedBody.desc)
+    expect(moment.utc(committedPetProfile.notification_date).diff(moment.utc(commitedBody.notification_date), 'minutes')).toEqual(0)
+    expect(committedPetProfile).toHaveProperty('created_at')
+    expect(committedPetProfile).toHaveProperty('updated_at')
+    expect(fs.existsSync(path.join(config.uploadDir, path.basename(committedPetProfile.image_file)))).toBeTruthy()
   })
 
   afterAll(async () => {
