@@ -306,6 +306,145 @@ describe('Testing PetRestController End-to-End', () => {
     }
   })
 
+  it('It should get a list of pet profile by pet_type', async () => {
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${LOSTPET_PROF_TYPE}?page=1&limit=20&pet_type=${DOG_PET_TYPE}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total')
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+
+    for (const item of page.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type', DOG_PET_TYPE)
+      expect(item).toHaveProperty('profile_type', LOSTPET_PROF_TYPE)
+      expect(item).toHaveProperty('pet_state')
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+    }
+  })
+
+  it('It should get a list of pet profile by pet_state', async () => {
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${LOSTPET_PROF_TYPE}?page=1&limit=20&pet_type=${DOG_PET_TYPE}&pet_state=${DRAFTED_PET_STATE}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total')
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+
+    for (const item of page.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type', DOG_PET_TYPE)
+      expect(item).toHaveProperty('profile_type', LOSTPET_PROF_TYPE)
+      expect(item).toHaveProperty('pet_state', DRAFTED_PET_STATE)
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+    }
+  })
+
+  it('It should get a list of pet profile by user_profile_id', async () => {
+    const selectedPet = pets[pets.length - 1]
+
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${selectedPet.profile_type}?page=1&limit=20&user_profile_id=${selectedPet.user_profile.id}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total')
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+
+    for (const item of page.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type')
+      expect(item).toHaveProperty('profile_type', selectedPet.profile_type)
+      expect(item).toHaveProperty('pet_state')
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item.user_profile).toHaveProperty('id', selectedPet.user_profile.id)
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+    }
+  })
+
+  it('It should get a list of pet profile by user_uid', async () => {
+    const selectedPet = pets[pets.length - 1]
+
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${selectedPet.profile_type}?page=1&limit=20&user_uid=${selectedPet.user_profile.user_uid}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total')
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+
+    for (const item of page.collection) {
+      expect(item).toHaveProperty('id')
+      expect(item).toHaveProperty('pet_type')
+      expect(item).toHaveProperty('profile_type', selectedPet.profile_type)
+      expect(item).toHaveProperty('pet_state')
+      expect(item).toHaveProperty('name')
+      expect(item).toHaveProperty('desc')
+      expect(item).toHaveProperty('notification_date')
+      expect(item.user_profile).toHaveProperty('user_uid', selectedPet.user_profile.user_uid)
+      expect(item).toHaveProperty('created_at')
+      expect(item).toHaveProperty('updated_at')
+    }
+  })
+
+  it('It should get a list of pet profile by id', async () => {
+    const selectedPet = pets[pets.length - 1]
+
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${selectedPet.profile_type}?page=1&limit=20&id=${selectedPet.id}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total', 1)
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+
+    for (const item of page.collection) {
+      expect(item).toHaveProperty('id', selectedPet.id)
+    }
+  })
+
+  it('It should get an empty list of pet profile by a not valid user_profile_id', async () => {
+    const responsePage = await requestServer.doGET({
+      endpoint: `/pets/${LOSTPET_PROF_TYPE}?page=1&limit=20&user_profile_id=${faker.random.uuid()}`
+    })
+
+    const page = responsePage.result
+
+    expect(page).toHaveProperty('total', 0)
+    expect(page).toHaveProperty('collection')
+    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('limit', 20)
+    expect(page.collection.length).toEqual(0)
+  })
+
   it('It should not precommit a pet profile without a valid user profile ID', async () => {
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
