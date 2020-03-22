@@ -15,9 +15,13 @@ const {
 } = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/__fixtures__/userProfiles.fixtures')
 
 const {
+  DOG_PET_TYPE,
+  CAT_PET_TYPE,
   DRAFTED_PET_STATE,
   COMMITED_PET_STATE,
-  VALID_PET_PROFILE_TYPES
+  VALID_PET_PROFILE_TYPES,
+  LOSTPET_PROF_TYPE,
+  FOUNDPET_PROF_TYPE
 } = require('../../constants')
 
 const {
@@ -87,7 +91,7 @@ describe('Testing PetRestController End-to-End', () => {
       file: file.filename
     }
 
-    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+    const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
 
     mockAxios.mockImplementationOnce(() => Promise.resolve({
       data: {
@@ -157,7 +161,7 @@ describe('Testing PetRestController End-to-End', () => {
       file: file.filename
     }
 
-    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+    const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
 
     mockAxios.mockImplementationOnce(() => Promise.resolve({
       data: {
@@ -227,7 +231,7 @@ describe('Testing PetRestController End-to-End', () => {
         file: file.filename
       }
 
-      const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+      const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
 
       mockAxios.mockImplementationOnce(() => Promise.resolve({
         data: {
@@ -321,7 +325,7 @@ describe('Testing PetRestController End-to-End', () => {
       file: file.filename
     }
 
-    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+    const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
 
     mockAxios.mockImplementationOnce(() => Promise.resolve({
       data: {
@@ -362,7 +366,7 @@ describe('Testing PetRestController End-to-End', () => {
       file: file.filename
     }
 
-    const petType = files.file[0].indexOf('cat') >= 0 ? 'cat' : 'dog'
+    const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
 
     mockAxios.mockImplementationOnce(() => Promise.resolve({
       data: {
@@ -399,6 +403,62 @@ describe('Testing PetRestController End-to-End', () => {
     expect(responseCommit).toHaveProperty('statusCode', 406)
   })
 
+  it('It should not commit a pet profile without the same profile type', async () => {
+    const profileType = LOSTPET_PROF_TYPE
+
+    const body = {
+      user_profile_id: extraUsers[faker.random.number({
+        min: 0,
+        max: extraUsers.length - 1
+      })].id
+    }
+
+    const file = SAMPLE_IMAGE_FILES[faker.random.number({
+      min: 0,
+      max: SAMPLE_IMAGE_FILES.length - 1
+    })]
+
+    const files = {
+      file: file.filename
+    }
+
+    const petType = files.file[0].indexOf(CAT_PET_TYPE) >= 0 ? CAT_PET_TYPE : DOG_PET_TYPE
+
+    mockAxios.mockImplementationOnce(() => Promise.resolve({
+      data: {
+        label: petType,
+        score: 0.5
+      }
+    }))
+
+    const responsePrecommit = await requestServer.doPOST({
+      endpoint: `/pets/${profileType}`,
+      body,
+      files
+    })
+
+    const savedPetProfile = responsePrecommit.result
+
+    pets.push(savedPetProfile)
+
+    const commitedBody = {
+      coords: [faker.address.latitude(), faker.address.longitude()],
+      pet_type: savedPetProfile.pet_type,
+      name: faker.name.firstName(),
+      desc: faker.lorem.sentence(),
+      user_profile_id: savedPetProfile.user_profile.id,
+      notification_date: faker.date.recent()
+    }
+
+    const responseCommit = await requestServer.doPUT({
+      endpoint: `/pets/${FOUNDPET_PROF_TYPE}/${savedPetProfile.id}`,
+      body: commitedBody
+    })
+
+    expect(JSON.stringify(responseCommit.result)).toMatch('The pet profile was not found')
+    expect(responseCommit).toHaveProperty('statusCode', 406)
+  })
+
   it('It should not commit a pet profile without a valid pet profile ID', async () => {
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
@@ -407,7 +467,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     const commitedBody = {
       coords: [faker.address.latitude(), faker.address.longitude()],
-      pet_type: 'dog',
+      pet_type: DOG_PET_TYPE,
       name: faker.name.firstName(),
       desc: faker.lorem.sentence(),
       user_profile_id: pets[0].user_profile.id,
