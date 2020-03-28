@@ -1,18 +1,30 @@
 'use strict'
 
+/* Pet States */
 const DRAFTED_PET_STATE = 'drafted'
 const COMMITED_PET_STATE = 'commited'
+const PROFILING_PET_STATE = 'profiling'
 const PROFILED_PET_STATE = 'profiled'
 const RESOLVED_PET_STATE = 'resolved'
 const REMOVED_PET_STATE = 'removed'
+
+/* Profile Types */
 const LOSTPET_PROF_TYPE = 'lostpet'
 const FOUNDPET_PROF_TYPE = 'foundpet'
+
+/* Pet Types */
 const DOG_PET_TYPE = 'dog'
 const CAT_PET_TYPE = 'cat'
+
+/* Featuring Op Status */
+const FEATURING_OK = 'FEATURED'
+const FEATURING_FAILED = 'FAILED'
+const FEATURING_INVALID = 'INVALID_PROFILE_TYPE'
 
 module.exports = Object.freeze({
   DRAFTED_PET_STATE,
   COMMITED_PET_STATE,
+  PROFILING_PET_STATE,
   PROFILED_PET_STATE,
   RESOLVED_PET_STATE,
   REMOVED_PET_STATE,
@@ -20,9 +32,13 @@ module.exports = Object.freeze({
   FOUNDPET_PROF_TYPE,
   DOG_PET_TYPE,
   CAT_PET_TYPE,
+  FEATURING_FAILED,
+  FEATURING_INVALID,
+  FEATURING_OK,
   VALID_PET_STATES: [
     DRAFTED_PET_STATE,
     COMMITED_PET_STATE,
+    PROFILED_PET_STATE,
     PROFILED_PET_STATE,
     RESOLVED_PET_STATE,
     REMOVED_PET_STATE
