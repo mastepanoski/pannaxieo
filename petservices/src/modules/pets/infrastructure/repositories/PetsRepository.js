@@ -45,6 +45,7 @@ module.exports = {
     }
 
     async function find ({
+      useSpecialFilter = null,
       id = null,
       user_profile_id: userProfileId = null,
       pet_type: petType = null,
@@ -68,24 +69,28 @@ module.exports = {
         logging: context.globalConfig.logging
       }
 
-      if (id) {
-        opts = prepareConds(opts, 'id', Op.eq, id.toLowerCase())
-      }
+      if (!useSpecialFilter) {
+        if (id) {
+          opts = prepareConds(opts, 'id', Op.eq, id.toLowerCase())
+        }
 
-      if (userProfileId) {
-        opts = prepareConds(opts, 'user_profile_id', Op.eq, userProfileId.toLowerCase())
-      }
+        if (userProfileId) {
+          opts = prepareConds(opts, 'user_profile_id', Op.eq, userProfileId.toLowerCase())
+        }
 
-      if (petType) {
-        opts = prepareConds(opts, 'pet_type', Op.eq, petType.toLowerCase())
-      }
+        if (petType) {
+          opts = prepareConds(opts, 'pet_type', Op.eq, petType.toLowerCase())
+        }
 
-      if (profileType) {
-        opts = prepareConds(opts, 'profile_type', Op.eq, profileType.toLowerCase())
-      }
+        if (profileType) {
+          opts = prepareConds(opts, 'profile_type', Op.eq, profileType.toLowerCase())
+        }
 
-      if (petState) {
-        opts = prepareConds(opts, 'pet_state', Op.eq, petState.toLowerCase())
+        if (petState) {
+          opts = prepareConds(opts, 'pet_state', Op.eq, petState.toLowerCase())
+        }
+      } else {
+        opts = require(`./specialFilters/${useSpecialFilter.filter}`)(opts, useSpecialFilter.params)
       }
 
       const result = await pet.findAndCountAll(opts)
@@ -137,6 +142,10 @@ module.exports = {
       id,
       ...restData
     }) {
+      if (!id) {
+        triggerValidationError('The pet does not exist')
+      }
+
       const toUpdate = await pet.findOne({
         logging: context.globalConfig.logging,
         where: {
@@ -173,10 +182,21 @@ module.exports = {
       return updated.toJSON()
     }
 
+    async function updateState ({
+      id,
+      pet_state: petState
+    }) {
+      return this.update({
+        id,
+        pet_state: petState.toLowerCase()
+      })
+    }
+
     return Object.freeze({
       create,
       remove,
       update,
+      updateState,
       find
     })
   }

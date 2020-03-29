@@ -1,7 +1,16 @@
 'use strict'
 
-// const Package = require('@naxieo_petservices//package.json')
+const Package = require('@naxieo_petservices/package.json')
+const moment = require('moment')
+const util = require('util')
+
 const taskProcFactory = require('@quickwire/moduledef/taskProcFactory')
+const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
+
+/* Pet dependencies */
+const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+const commitFeatureProfile = require('@naxieo_pet_mods/pets/services/actions/Pet.commitFeatureProfile')
+
 const {
   COMMIT_FEATURED_PROFILE_EVENT
 } = require('@quickwire/constants')
@@ -11,7 +20,19 @@ module.exports = taskProcFactory(
     profile_id: profileId,
     op_status: opStatus
   }) => {
-    console.warn('Implement commit Featured Profile')
+    try {
+      const context = {
+        globalConfig: config
+      }
+
+      const petRepository = PetsRepository.build(context)
+      await actionPromisify(commitFeatureProfile({ petRepository }))({
+        profile_id: profileId,
+        op_status: opStatus
+      })
+    } catch (err) {
+      console.error(`[${moment().format()}] - ${Package.name}: ${util.inspect(err)}`)
+    }
   },
   COMMIT_FEATURED_PROFILE_EVENT
 )

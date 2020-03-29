@@ -24,7 +24,7 @@ module.exports = ({
   /**
    * Algorithm:
    *
-   * 1. pets <- get pet with pet_state equal to 'drafted' or ('profiling' and updated_at more than 5 minutes ago), limit to 10 by batch
+   * 1. pets <- get pet with pet_state equal to 'committed' or ('profiling' and updated_at more than 5 minutes ago), limit to 10 by batch
    * 2. do until each pet is profile or the task exceed 5 minutes =>
    * 3.     send current pet in the cycle to the task processor publishing task
    * 4.     switch the current pet state to 'profiling'
@@ -34,11 +34,15 @@ module.exports = ({
     const startTime = Date.now()
 
     const currentPetPage = await petRepository.find({
-      /* drafted or profiling and update_at >= moment.utc().add(DEFAULT_TIME_ELAPSED, 'minutes') */
+      useSpecialFilter: {
+        filter: 'canBeProfiled',
+        params: {
+          elapsedTime: DEFAULT_TIME_ELAPSED
+        }
+      },
       page: 1,
       limit: 10
     })
-    console.warn('Implement makeFeatureProfile')
 
     if (!currentPetPage || !currentPetPage.total) {
       return {

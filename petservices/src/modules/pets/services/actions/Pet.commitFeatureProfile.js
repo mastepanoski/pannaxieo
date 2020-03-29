@@ -1,9 +1,8 @@
 'use strict'
 
-const moment = require('moment')
-/* const {
+const {
   triggerValidationError
-} = require('@quickwire/moduledef/normalizeError') */
+} = require('@quickwire/moduledef/normalizeError')
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
@@ -43,7 +42,7 @@ module.exports = ({
           pet_state: PROFILED_PET_STATE
         })
       } else {
-        console.error(`[${moment().format()}] - Error featuring profile with ID: ${profileId} - [${opStatus}]`)
+        triggerValidationError(`Error featuring profile with ID: ${profileId} - [${opStatus}]`)
       }
     }
 

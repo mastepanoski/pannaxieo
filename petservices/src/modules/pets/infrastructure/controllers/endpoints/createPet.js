@@ -45,7 +45,7 @@ module.exports = ({
     outputDTO: scoredPetDTOSpec,
     info: {
       description: 'Endpoint to create an initial pet profile',
-      notes: ['This endpoint allows to create a precommited profile with only a photography'],
+      notes: ['This endpoint allows to create a precommitted profile with only a photography'],
       tags: ['api', 'pets', 'profiles']
     }
   }), async ({

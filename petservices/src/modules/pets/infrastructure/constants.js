@@ -2,7 +2,7 @@
 
 /* Pet States */
 const DRAFTED_PET_STATE = 'drafted'
-const COMMITED_PET_STATE = 'commited'
+const COMMITTED_PET_STATE = 'committed'
 const PROFILING_PET_STATE = 'profiling'
 const PROFILED_PET_STATE = 'profiled'
 const RESOLVED_PET_STATE = 'resolved'
@@ -23,7 +23,7 @@ const FEATURING_INVALID = 'INVALID_PROFILE_TYPE'
 
 module.exports = Object.freeze({
   DRAFTED_PET_STATE,
-  COMMITED_PET_STATE,
+  COMMITTED_PET_STATE,
   PROFILING_PET_STATE,
   PROFILED_PET_STATE,
   RESOLVED_PET_STATE,
@@ -37,7 +37,7 @@ module.exports = Object.freeze({
   FEATURING_OK,
   VALID_PET_STATES: [
     DRAFTED_PET_STATE,
-    COMMITED_PET_STATE,
+    COMMITTED_PET_STATE,
     PROFILED_PET_STATE,
     PROFILED_PET_STATE,
     RESOLVED_PET_STATE,

@@ -1,27 +1,30 @@
 'use strict'
 
 const Package = require('@naxieo_petservices/package.json')
-/* const moment = require('moment')
+const moment = require('moment')
 const util = require('util')
-const actionPromisify = require('@quickwire/moduledef/providerActionPromisify') */
+const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
 
 // Pet dependencies
-// const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+const makeFeatureProfiles = require('@naxieo_pet_mods/pets/services/actions/Pet.makeFeatureProfile')
 
 module.exports = config => ({
   label: 'The task takes the committed profiles and send them to the task processor so it can generate the features from the images.',
   cronTime: '0 */5 * * * *',
   execute: async function () {
     try {
-      /* const context = {
+      const context = {
         globalConfig: config
       }
 
-      const petsRepository = PetsRepository.build(context) */
-
-      console.warn('Implement makeFeatureProfiles')
+      const petRepository = PetsRepository.build(context)
+      await actionPromisify(makeFeatureProfiles({
+        petRepository,
+        taskProcessor: context.globalConfig.taskProcessor
+      }))()
     } catch (err) {
-      console.error(`Error trying to send the pet profiles to the featuring service ${Package.name}: ${err}`)
+      console.error(`[${moment().format()}] - Error trying to send the pet profiles to the featuring service ${Package.name}: ${util.inspect(err)}`)
     }
   }
 })

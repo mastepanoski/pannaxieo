@@ -10,7 +10,7 @@ const {
 } = require('../normalizers')
 
 const {
-  COMMITED_PET_STATE
+  COMMITTED_PET_STATE
 } = require('../../infrastructure/constants')
 
 module.exports = ({
@@ -55,7 +55,7 @@ module.exports = ({
       name,
       desc,
       pet_type: petType,
-      pet_state: COMMITED_PET_STATE,
+      pet_state: COMMITTED_PET_STATE,
       coords: [lat, lon],
       notification_date: notificationDate
     })

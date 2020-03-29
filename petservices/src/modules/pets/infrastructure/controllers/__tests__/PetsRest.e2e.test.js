@@ -18,7 +18,7 @@ const {
   DOG_PET_TYPE,
   CAT_PET_TYPE,
   DRAFTED_PET_STATE,
-  COMMITED_PET_STATE,
+  COMMITTED_PET_STATE,
   VALID_PET_PROFILE_TYPES,
   LOSTPET_PROF_TYPE,
   FOUNDPET_PROF_TYPE
@@ -180,7 +180,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     pets.push(savedPetProfile)
 
-    const commitedBody = {
+    const committedBody = {
       coords: [faker.address.latitude(), faker.address.longitude()],
       pet_type: savedPetProfile.pet_type,
       name: faker.name.firstName(),
@@ -191,7 +191,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     const responseCommit = await requestServer.doPUT({
       endpoint: `/pets/${profileType}/${savedPetProfile.id}`,
-      body: commitedBody
+      body: committedBody
     })
 
     const committedPetProfile = responseCommit.result
@@ -199,10 +199,10 @@ describe('Testing PetRestController End-to-End', () => {
     expect(committedPetProfile).toHaveProperty('id', savedPetProfile.id)
     expect(committedPetProfile).toHaveProperty('pet_type', savedPetProfile.pet_type)
     expect(committedPetProfile).toHaveProperty('profile_type', savedPetProfile.profile_type)
-    expect(committedPetProfile).toHaveProperty('pet_state', COMMITED_PET_STATE)
-    expect(committedPetProfile).toHaveProperty('name', commitedBody.name)
-    expect(committedPetProfile).toHaveProperty('desc', commitedBody.desc)
-    expect(moment.utc(committedPetProfile.notification_date).diff(moment.utc(commitedBody.notification_date), 'minutes')).toEqual(0)
+    expect(committedPetProfile).toHaveProperty('pet_state', COMMITTED_PET_STATE)
+    expect(committedPetProfile).toHaveProperty('name', committedBody.name)
+    expect(committedPetProfile).toHaveProperty('desc', committedBody.desc)
+    expect(moment.utc(committedPetProfile.notification_date).diff(moment.utc(committedBody.notification_date), 'minutes')).toEqual(0)
     expect(committedPetProfile).toHaveProperty('created_at')
     expect(committedPetProfile).toHaveProperty('updated_at')
     expect(fs.existsSync(path.join(config.uploadDir, path.basename(committedPetProfile.image_file)))).toBeTruthy()
@@ -524,7 +524,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     pets.push(savedPetProfile)
 
-    const commitedBody = {
+    const committedBody = {
       coords: [faker.address.latitude(), faker.address.longitude()],
       pet_type: savedPetProfile.pet_type,
       name: faker.name.firstName(),
@@ -535,7 +535,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     const responseCommit = await requestServer.doPUT({
       endpoint: `/pets/${profileType}/${savedPetProfile.id}`,
-      body: commitedBody
+      body: committedBody
     })
 
     expect(JSON.stringify(responseCommit.result)).toMatch('The user was not found')
@@ -580,7 +580,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     pets.push(savedPetProfile)
 
-    const commitedBody = {
+    const committedBody = {
       coords: [faker.address.latitude(), faker.address.longitude()],
       pet_type: savedPetProfile.pet_type,
       name: faker.name.firstName(),
@@ -591,7 +591,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     const responseCommit = await requestServer.doPUT({
       endpoint: `/pets/${FOUNDPET_PROF_TYPE}/${savedPetProfile.id}`,
-      body: commitedBody
+      body: committedBody
     })
 
     expect(JSON.stringify(responseCommit.result)).toMatch('The pet profile was not found')
@@ -604,7 +604,7 @@ describe('Testing PetRestController End-to-End', () => {
       max: VALID_PET_PROFILE_TYPES.length - 1
     })]
 
-    const commitedBody = {
+    const committedBody = {
       coords: [faker.address.latitude(), faker.address.longitude()],
       pet_type: DOG_PET_TYPE,
       name: faker.name.firstName(),
@@ -615,7 +615,7 @@ describe('Testing PetRestController End-to-End', () => {
 
     const responseCommit = await requestServer.doPUT({
       endpoint: `/pets/${profileType}/${faker.random.uuid()}`,
-      body: commitedBody
+      body: committedBody
     })
 
     expect(JSON.stringify(responseCommit.result)).toMatch('The pet profile was not found')
