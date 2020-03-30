@@ -15,7 +15,7 @@ const FOUNDPET_PROF_TYPE = 'foundpet'
 /* Pet Types */
 const DOG_PET_TYPE = 'dog'
 const CAT_PET_TYPE = 'cat'
-const NOPET_PET_TYPE = 'nopet'
+const UNDEFINED_PET_TYPE = 'nopet'
 
 /* Featuring Op Status */
 const FEATURING_OK = 'FEATURED'
@@ -51,6 +51,6 @@ module.exports = Object.freeze({
   VALID_PET_TYPES: [
     DOG_PET_TYPE,
     CAT_PET_TYPE,
-    NOPET_PET_TYPE
+    UNDEFINED_PET_TYPE
   ]
 })
