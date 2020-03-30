@@ -14,7 +14,7 @@ const {
   normalizePet
 } = require('../normalizers')
 
-const DEFAULT_TIME_ELAPSED = 5
+const DEFAULT_TIME_ELAPSED = 45
 
 const hasBeenActiveForLessThan = (startTime, minutes = DEFAULT_TIME_ELAPSED) => {
   const elapsedTime = moment().diff(moment(startTime), 'minutes')
@@ -30,7 +30,7 @@ module.exports = ({
    * Algorithm:
    *
    * 1. pets <- get pet with pet_state equal to 'committed' or ('profiling' and updated_at more than 5 minutes ago), limit to 10 by batch
-   * 2. do until each pet is profile or the task exceed 5 minutes =>
+   * 2. do until each pet is profile or the task exceed DEFAULT_TIME_ELAPSED minutes =>
    * 3.     send current pet in the cycle to the task processor publishing task
    * 4.     switch the current pet state to 'profiling'
    * 5. end do
