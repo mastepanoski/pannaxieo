@@ -247,7 +247,7 @@ describe('Testing PetRestController End-to-End', () => {
       })
 
       const savedPetProfile = responsePrecommit.result
-      console.log('SAVED PET PROFILE ' + JSON.stringify(savedPetProfile))
+
       pets.push(savedPetProfile)
     }
 
