@@ -7,6 +7,7 @@ const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
 
 // Pet dependencies
 const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+const ImageFileRepository = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/ImageFileRepository')
 const makeFeatureProfiles = require('@naxieo_pet_mods/pets/services/actions/Pet.makeFeatureProfile')
 
 module.exports = config => ({
@@ -19,8 +20,11 @@ module.exports = config => ({
       }
 
       const petRepository = PetsRepository.build(context)
+      const imageFileRepository = ImageFileRepository.build(context)
+
       await actionPromisify(makeFeatureProfiles({
         petRepository,
+        imageFileRepository,
         taskProcessor: context.globalConfig.taskProcessor
       }))()
     } catch (err) {

@@ -1,5 +1,7 @@
 'use strict'
 
+const path = require('path')
+
 module.exports = function (config) {
   return {
     plugin: {
@@ -10,7 +12,7 @@ module.exports = function (config) {
           path: '/files/{param*}',
           handler: {
             directory: {
-              path: config.uploadDir,
+              path: path.dirname(config.uploadDir),
               listing: true,
               index: false,
               redirectToSlash: true

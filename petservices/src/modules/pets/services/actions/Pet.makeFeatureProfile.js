@@ -10,6 +10,10 @@ const {
   PROFILING_PET_STATE
 } = require('../../infrastructure/constants')
 
+const {
+  normalizePet
+} = require('../normalizers')
+
 const DEFAULT_TIME_ELAPSED = 5
 
 const hasBeenActiveForLessThan = (startTime, minutes = DEFAULT_TIME_ELAPSED) => {
@@ -19,6 +23,7 @@ const hasBeenActiveForLessThan = (startTime, minutes = DEFAULT_TIME_ELAPSED) => 
 
 module.exports = ({
   petRepository,
+  imageFileRepository,
   taskProcessor
 }) => () => {
   /**
@@ -59,6 +64,8 @@ module.exports = ({
       if (!currentPet) {
         break // END
       }
+
+      currentPet = await normalizePet(imageFileRepository)(currentPet)
 
       await taskProcessor.publishFeature({
         image_url: currentPet.image_file,

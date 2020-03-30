@@ -17,7 +17,7 @@ const config = {
   logging: process.env.APP_DEBUG === 'true' ? console.log : () => { },
   db: require('../datasources')(process.env.APP_DEBUG === 'true'),
   cdn: process.env.APP_CDN,
-  uploadDir: process.env.APP_UPLOAD_PROFILES_DIR ? path.resolve(process.env.APP_UPLOAD_PROFILES_DIR) : path.resolve('public', 'profileimg'),
+  uploadDir: process.env.APP_UPLOAD_PROFILES_DIR ? path.resolve(process.env.APP_UPLOAD_PROFILES_DIR) : path.resolve('uploads', 'profileimg'),
   api: {
     validVersions: process.env.API_VALID_VERSIONS ? JSON.parse(process.env.API_DEFAULT_VERSIONS) : [1],
     defaultVersion: process.env.API_DEFAULT_VERSION || 1
