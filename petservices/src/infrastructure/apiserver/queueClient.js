@@ -12,15 +12,29 @@ module.exports = config => {
   return {
     getComparingResultQueue: () => resultComparingQueue,
     getFeaturingResultQueue: () => resultPublishingQueue,
-    publishFeature: data => {
-      return publishingQueue.add(data, {
+    publishFeature: ({
+      image_url: imageUrl,
+      profile_id: profileId,
+      profile_type: profileType
+    }) => {
+      return publishingQueue.add({
+        imageUrl,
+        profileId,
+        profileType
+      }, {
         removeOnComplete: true,
         removeOnFail: true,
         attempts: 5
       })
     },
-    calculateFeatureGroupScore: data => {
-      return comparingQueue.add(data, {
+    calculateFeatureGroupScore: ({
+      main_profile_id: mainProfileId,
+      links
+    }) => {
+      return comparingQueue.add({
+        mainProfileId,
+        links
+      }, {
         removeOnComplete: true,
         removeOnFail: true,
         attempts: 5
