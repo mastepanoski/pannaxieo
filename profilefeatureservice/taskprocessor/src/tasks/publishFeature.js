@@ -6,8 +6,6 @@ module.exports = async function (job) {
   const queueClient = require('./../utils/queueClient')
 
   try {
-    console.log('Procesando feature...')
-    console.log('Data ... ' + JSON.stringify(job.data))
     const response = await featureEngineClient.publishFeature({ ...job.data })
 
     await queueClient.publishFeaturingResult(response)
