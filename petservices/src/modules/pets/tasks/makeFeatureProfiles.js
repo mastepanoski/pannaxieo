@@ -22,11 +22,13 @@ module.exports = config => ({
       const petRepository = PetsRepository.build(context)
       const imageFileRepository = ImageFileRepository.build(context)
 
-      await actionPromisify(makeFeatureProfiles({
+      const result = await actionPromisify(makeFeatureProfiles({
         petRepository,
         imageFileRepository,
         taskProcessor: context.globalConfig.taskProcessor
       }))()
+
+      return result
     } catch (err) {
       console.error(`[${moment().format()}] - Error trying to send the pet profiles to the featuring service ${Package.name}: ${util.inspect(err)}`)
     }
