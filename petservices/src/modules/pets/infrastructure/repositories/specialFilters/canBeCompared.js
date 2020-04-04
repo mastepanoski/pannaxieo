@@ -1,0 +1,37 @@
+'use strict'
+
+const {
+  Op
+} = require('sequelize')
+const moment = require('moment')
+
+const {
+  PROFILED_PET_STATE,
+  COMPARING_PET_STATE
+} = require('../../constants')
+
+module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
+  /* profiled or comparing and update_at >= moment.utc().add(DEFAULT_TIME_ELAPSED, 'minutes') */
+  const profilingCond = {
+    [Op.or]: [
+      { pet_state: PROFILED_PET_STATE },
+      {
+        [Op.and]: [
+          { pet_state: COMPARING_PET_STATE },
+          {
+            updated_at: moment.utc().add(elapsedTime, 'minutes')
+          }
+        ]
+      }
+    ]
+  }
+  const opts = {
+    ...prevConditions,
+    where: {
+      ...((prevConditions && prevConditions.where) || {}),
+      ...profilingCond
+    }
+  }
+
+  return opts
+}

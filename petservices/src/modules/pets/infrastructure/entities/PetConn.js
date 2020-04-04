@@ -41,7 +41,7 @@ const TABLE_ATTRIBUTES = {
   c_state: {
     type: Sequelize.STRING(15),
     allowNull: false,
-    defaultValue: 'built'
+    defaultValue: 'drafted'
   },
   updated_at: Sequelize.DATE,
   created_at: Sequelize.DATE

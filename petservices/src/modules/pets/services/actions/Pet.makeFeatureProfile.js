@@ -1,9 +1,6 @@
 'use strict'
 
 const moment = require('moment')
-/* const {
-  triggerValidationError
-} = require('@quickwire/moduledef/normalizeError') */
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
@@ -29,7 +26,7 @@ module.exports = ({
   /**
    * Algorithm:
    *
-   * 1. pets <- get pet with pet_state equal to 'committed' or ('profiling' and updated_at more than 5 minutes ago), limit to 10 by batch
+   * 1. pets <- get pet with pet_state equal to 'committed' or ('profiling' and updated_at more than DEFAULT TIME ELAPSED * 3 minutes ago), limit to 10 by batch
    * 2. do until each pet is profile or the task exceed DEFAULT_TIME_ELAPSED minutes =>
    * 3.     send current pet in the cycle to the task processor publishing task
    * 4.     switch the current pet state to 'profiling'
@@ -42,7 +39,7 @@ module.exports = ({
       useSpecialFilter: {
         filter: 'canBeProfiled',
         params: {
-          elapsedTime: DEFAULT_TIME_ELAPSED
+          elapsedTime: DEFAULT_TIME_ELAPSED * 3
         }
       },
       page: 1,
