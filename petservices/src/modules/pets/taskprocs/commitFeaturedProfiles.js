@@ -26,10 +26,12 @@ module.exports = taskProcFactory(
       }
 
       const petRepository = PetsRepository.build(context)
-      await actionPromisify(commitFeatureProfile({ petRepository }))({
+      const result = await actionPromisify(commitFeatureProfile({ petRepository }))({
         profile_id: profileId,
         op_status: opStatus
       })
+
+      return result
     } catch (err) {
       console.error(`[${moment().format()}] - ${Package.name}: ${util.inspect(err)}`)
     }
