@@ -9,10 +9,13 @@ const ServerBuilder = require('./src/infrastructure/apiserver')
 
 const start = async function () {
   try {
-    const server = await new ServerBuilder().build()
+    const serverBuilder = new ServerBuilder()
+    const server = await serverBuilder.build()
     await server.start()
 
-    console.log(chalk.green(`🚀 ${Package.name} is on and waiting for tasks 😀.`))
+    const { globalConfig } = serverBuilder.getContext()
+
+    console.log(chalk.green(`🚀 ${Package.name} is on and waiting for tasks 😀 on http://${globalConfig.host}:${globalConfig.port}`))
 
     if (process.platform === 'win32') {
       const rl = require('readline').createInterface({
