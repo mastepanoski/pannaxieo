@@ -43,7 +43,7 @@ module.exports = (prevConditions = {}, {
     ]
   }
 
-  const location = Sequelize.literal(`ST_GeomFromText('POINT(${refCoords[0]} ${refCoords[1]})')`)
+  const location = Sequelize.literal(`ST_GeomFromText('POINT(${refCoords[1]} ${refCoords[0]})')`)
   const distance = Sequelize.fn('ST_Distance_Sphere', Sequelize.literal('coords'), location)
 
   const opts = {

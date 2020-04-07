@@ -21,7 +21,7 @@ const TABLE_ATTRIBUTES = {
     allowNull: true,
     get: function () {
       const geoPoint = this.getDataValue('coords')
-      return (!geoPoint) ? null : geoPoint.coordinates
+      return (!geoPoint) ? null : [geoPoint.coordinates[1], geoPoint.coordinates[0]]
     },
     set: function (coords) {
       if (!coords) {
@@ -29,7 +29,7 @@ const TABLE_ATTRIBUTES = {
       } else {
         this.setDataValue('coords', {
           type: 'Point',
-          coordinates: coords
+          coordinates: [coords[1], coords[0]]
         })
       }
     },
