@@ -167,18 +167,22 @@ describe('Testing ChatsRestController End-to-End', () => {
     const selectedUserProfile = chatDS.savedPets[0].userProfile
 
     const response1 = await requestServer.doGET({
-      endpoint: `/userprofiles/${selectedUserProfile.id}/chats?limit=5`
+      endpoint: `/userprofiles/${selectedUserProfile.id}/chats`
     })
 
-    expect(response1.result).toHaveProperty('total')
-    expect(response1.result).toHaveProperty('page', 1)
-    expect(response1.result).toHaveProperty('limit', 5)
     expect(response1.result).toHaveProperty('collection')
-    expect(response1.result.collection.length).toBeLessThanOrEqual(5)
 
     for (const msg of response1.result.collection) {
+      expect(msg).toHaveProperty('lost_pet_id')
+      expect(msg).toHaveProperty('found_pet_id')
+      expect(msg).toHaveProperty('from_user_id')
+      expect(msg).toHaveProperty('to_user_id')
       expect(msg.from_user_id === selectedUserProfile.id || msg.to_user_id === selectedUserProfile.id).toBeTruthy()
     }
+
+    expect(response1.result.collection.length).toEqual(response1.result.collection.filter((item, idx) => response1.result.collection.findIndex(toSrch => {
+      return JSON.stringify(item) === JSON.stringify(toSrch)
+    }) === idx).length)
   })
 
   afterAll(async () => {

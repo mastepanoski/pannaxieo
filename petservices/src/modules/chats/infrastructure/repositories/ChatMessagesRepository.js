@@ -106,22 +106,20 @@ module.exports = {
     }
 
     async function findMessageGroups ({
-      user_profile_id: userProfileId,
-      page = 1,
-      limit = paginator.DEFAULT_LIMIT_PER_PAGE
+      user_profile_id: userProfileId
     } = {}) {
       if (!userProfileId) {
         throw new Error('You should provide the user profile ID')
       }
 
-      limit = limit || paginator.DEFAULT_LIMIT_PER_PAGE
-
-      const offset = paginator.calculateOffset(page, limit)
       const opts = {
-        limit,
-        offset,
         logging: context.globalConfig.logging,
-        attributes: { exclude: ['id', 'created_at', 'body'] },
+        attributes: [
+          'lost_pet_id',
+          'found_pet_id',
+          'from_user_id',
+          'to_user_id'
+        ],
         where: {
           [Op.or]: [
             {
@@ -132,18 +130,18 @@ module.exports = {
             }
           ]
         },
-        order: [
-          ['created_at', 'DESC']
+        group: [
+          'lost_pet_id',
+          'found_pet_id',
+          'from_user_id',
+          'to_user_id'
         ]
       }
 
-      const result = await chatMessage.findAndCountAll(opts)
-      const collection = result.rows.map(item => item.toJSON())
+      const result = await chatMessage.findAll(opts)
+      const collection = result.map(item => item.toJSON())
 
       return {
-        total: result.count,
-        page,
-        limit,
         collection
       }
     }
