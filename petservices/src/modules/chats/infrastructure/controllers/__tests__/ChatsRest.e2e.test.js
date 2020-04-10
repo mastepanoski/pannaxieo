@@ -131,6 +131,17 @@ describe('Testing ChatsRestController End-to-End', () => {
         endpoint: `/chats/${pair.lostPet.id}/${pair.foundPet.id}/messages`,
         body: bodyChat1
       })
+
+      const bodyChat2 = {
+        from_user_id: pair.lostPet.userProfile.id,
+        to_user_id: pair.foundPet.userProfile.id,
+        body: faker.lorem.sentence()
+      }
+
+      await requestServer.doPOST({
+        endpoint: `/chats/${pair.lostPet.id}/${pair.foundPet.id}/messages`,
+        body: bodyChat2
+      })
     }
 
     const response1 = await requestServer.doGET({
@@ -175,9 +186,8 @@ describe('Testing ChatsRestController End-to-End', () => {
     for (const msg of response1.result.collection) {
       expect(msg).toHaveProperty('lost_pet_id')
       expect(msg).toHaveProperty('found_pet_id')
-      expect(msg).toHaveProperty('from_user_id')
       expect(msg).toHaveProperty('to_user_id')
-      expect(msg.from_user_id === selectedUserProfile.id || msg.to_user_id === selectedUserProfile.id).toBeTruthy()
+      expect(msg.to_user_id !== selectedUserProfile.id).toBeTruthy()
     }
 
     expect(response1.result.collection.length).toEqual(response1.result.collection.filter((item, idx) => response1.result.collection.findIndex(toSrch => {

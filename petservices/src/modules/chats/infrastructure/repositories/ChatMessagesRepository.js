@@ -142,7 +142,28 @@ module.exports = {
       const collection = result.map(item => item.toJSON())
 
       return {
-        collection
+        collection: collection.filter((item, idx) => {
+          return collection.findIndex(toSrch => {
+            if (
+              item.lost_pet_id === toSrch.lost_pet_id &&
+              item.found_pet_id === toSrch.found_pet_id
+            ) {
+              const possibilities = [
+                toSrch.from_user_id + '-' + toSrch.to_user_id,
+                toSrch.to_user_id + '-' + toSrch.from_user_id
+              ]
+
+              return possibilities.indexOf(item.from_user_id + '-' + item.to_user_id) >= 0 ||
+                possibilities.indexOf(item.to_user_id + '-' + item.from_user_id)
+            } else {
+              return false
+            }
+          }) === idx
+        }).map(item => ({
+          lost_pet_id: item.lost_pet_id,
+          found_pet_id: item.found_pet_id,
+          to_user_id: item.from_user_id === userProfileId ? item.to_user_id : item.from_user_id
+        }))
       }
     }
 
