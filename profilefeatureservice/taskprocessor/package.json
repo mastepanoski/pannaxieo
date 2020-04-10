@@ -23,8 +23,8 @@
   },
   "devDependencies": {
     "faker": "^4.1.0",
-    "husky": "4.2.3",
-    "jest": "25.2.7",
+    "husky": "4.2.5",
+    "jest": "25.3.0",
     "snazzy": "^8.0.0",
     "standard": "14.3.3"
   },
