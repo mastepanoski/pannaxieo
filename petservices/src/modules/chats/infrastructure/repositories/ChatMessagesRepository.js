@@ -154,7 +154,7 @@ module.exports = {
               ]
 
               return possibilities.indexOf(item.from_user_id + '-' + item.to_user_id) >= 0 ||
-                possibilities.indexOf(item.to_user_id + '-' + item.from_user_id)
+                possibilities.indexOf(item.to_user_id + '-' + item.from_user_id) >= 0
             } else {
               return false
             }
