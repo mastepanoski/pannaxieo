@@ -47,6 +47,7 @@ module.exports = {
     async function find ({
       useSpecialFilter = null,
       id = null,
+      ids = null,
       user_profile_id: userProfileId = null,
       pet_type: petType = null,
       profile_type: profileType = null,
@@ -72,6 +73,10 @@ module.exports = {
       if (!useSpecialFilter) {
         if (id) {
           opts = prepareConds(opts, 'id', Op.eq, id.toLowerCase())
+        }
+
+        if (!id && ids && Array.isArray(ids) && ids.length) {
+          opts = prepareConds(opts, 'id', Op.in, ids.map(item => item.toLowerCase()))
         }
 
         if (userProfileId) {

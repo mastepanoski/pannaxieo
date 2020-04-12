@@ -1,6 +1,8 @@
 'use strict'
 
 const moment = require('moment')
+const geolib = require('geolib')
+
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
@@ -20,6 +22,7 @@ const hasBeenActiveForLessThan = (startTime, minutes = DEFAULT_TIME_ELAPSED) => 
 
 module.exports = ({
   petRepository,
+  petConnRepository,
   taskProcessor
 }) => () => {
   /**
@@ -80,9 +83,30 @@ module.exports = ({
       })
 
       if (nNcp && nNcp.total) {
+        const ids = nNcp.collection.map(({
+          id
+        }) => id)
+
+        for (const curId of ids) {
+          const curPet = nNcp.collection.find(item => item.id === curId)
+          const distance = geolib.getDistance({
+            lat: currentPet.coords[0],
+            lon: currentPet.coords[1]
+          }, {
+            lat: curPet.coords[0],
+            lon: curPet.coords[1]
+          }) / 1000
+
+          await petConnRepository.create({
+            lost_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? currentPet.id : curId,
+            found_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? curId : currentPet.id,
+            distance
+          })
+        }
+
         await taskProcessor.calculateFeatureGroupScore({
           main_profile_id: currentPet.id,
-          links: nNcp.collection.map(({ id }) => id)
+          links: ids
         })
 
         await petRepository.updateState({

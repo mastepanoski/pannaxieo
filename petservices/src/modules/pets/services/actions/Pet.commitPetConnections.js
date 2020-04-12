@@ -1,17 +1,20 @@
 'use strict'
 
-/* const {
-  triggerValidationError
-} = require('@quickwire/moduledef/normalizeError') */
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
-/* const {
+const {
+  LOSTPET_PROF_TYPE,
+  DRAFTED_PET_CONN_STATE,
+  BUILT_PET_CONN_STATE,
   CONNECTED_PET_STATE,
   CONNECTING_PET_STATE
-} = require('../../infrastructure/constants') */
+} = require('../../infrastructure/constants')
+
+const DISCARD_SCORE = 0.8
 
 module.exports = ({
-  petRepository
+  petRepository,
+  petConnRepository
 }) => ({
   main_profile_id: mainProfileId,
   scores
@@ -34,6 +37,50 @@ module.exports = ({
    * 13. end if
    */
   return actionFactory(async () => {
+    const petPage = await petRepository.find({
+      id: mainProfileId,
+      pet_state: CONNECTING_PET_STATE,
+      page: 1,
+      limit: 1
+    })
+
+    if (petPage && petPage.total) {
+      const currentPet = petPage.collection[0]
+
+      for (const scoreItem of scores) {
+        const connId = {
+          lost_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? currentPet.id : scoreItem.profile_id,
+          found_pet_id: currentPet.profile_type !== LOSTPET_PROF_TYPE ? currentPet.id : scoreItem.profile_id
+        }
+
+        const curConnPage = await petConnRepository.find({
+          ...connId,
+          c_state: DRAFTED_PET_CONN_STATE
+        })
+
+        if (curConnPage && curConnPage.total) {
+          const sScore = parseFloat(scoreItem.score)
+
+          if (sScore <= DISCARD_SCORE) {
+            await petConnRepository.update({
+              ...connId,
+              s_score: sScore,
+              c_state: BUILT_PET_CONN_STATE
+            })
+          } else {
+            await petConnRepository.remove({
+              ...connId
+            })
+          }
+        }
+      }
+
+      await petRepository.updateState({
+        id: currentPet.id,
+        pet_state: CONNECTED_PET_STATE
+      })
+    }
+
     return {
       result: true
     }

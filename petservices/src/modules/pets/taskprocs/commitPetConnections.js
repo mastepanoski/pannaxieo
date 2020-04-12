@@ -9,6 +9,7 @@ const actionPromisify = require('@quickwire/moduledef/providerActionPromisify')
 
 /* Pet dependencies */
 const PetsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetsRepository')
+const PetConnsRepository = require('@naxieo_pet_mods/pets/infrastructure/repositories/PetConnsRepository')
 const commitPetConnections = require('@naxieo_pet_mods/pets/services/actions/Pet.commitPetConnections')
 
 const {
@@ -26,7 +27,12 @@ module.exports = taskProcFactory(
       }
 
       const petRepository = PetsRepository.build(context)
-      const result = await actionPromisify(commitPetConnections({ petRepository }))({
+      const petConnRepository = PetConnsRepository.build(context)
+
+      const result = await actionPromisify(commitPetConnections({
+        petRepository,
+        petConnRepository
+      }))({
         main_profile_id: mainProfileId,
         scores: linkScores
       })
