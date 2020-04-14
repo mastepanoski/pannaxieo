@@ -1,6 +1,7 @@
 'use strict'
 
 const Sequelize = require('sequelize')
+const Pet = require('../../entities/Pet')
 const PetConn = require('../../entities/PetConn')
 
 const { Op } = Sequelize
@@ -21,19 +22,17 @@ module.exports = (prevConditions = {}, {
   restrictToProfileType,
   restrictToPetType
 } = {}) => {
-  let cond = `NOT EXISTS (SELECT PetConn.id FROM ${PetConn.tableName} `
-  cond += `PetConn WHERE PetConn.${restrictToProfileType === LOSTPET_PROF_TYPE ? LOSTPET_PROF_TYPE : FOUNDPET_PROF_TYPE} = ${refId} `
-  cond += ` AND PetConn.${restrictToProfileType === LOSTPET_PROF_TYPE ? FOUNDPET_PROF_TYPE : LOSTPET_PROF_TYPE} = Pet.id LIMIT 1)`
+  let cond = `NOT EXISTS (SELECT * FROM ${PetConn.tableName} `
+  cond += `PetConn WHERE PetConn.${restrictToProfileType === LOSTPET_PROF_TYPE ? 'lost_pet_id' : 'found_pet_id'} = '${refId}' `
+  cond += ` AND PetConn.${restrictToProfileType === LOSTPET_PROF_TYPE ? 'found_pet_id' : 'lost_pet_id'} = ${Pet.tableName}.id LIMIT 1)`
+
+  const distance = Sequelize.literal(`ST_Distance_Sphere(coords,ST_GeomFromText('POINT(${refCoords[1]} ${refCoords[0]})')) <= ${maxDistanceKms * 1000}`)
 
   const profilingCond = {
     [Op.and]: [
       { pet_type: restrictToPetType === DOG_PET_TYPE ? DOG_PET_TYPE : CAT_PET_TYPE },
       { profile_type: restrictToProfileType === LOSTPET_PROF_TYPE ? FOUNDPET_PROF_TYPE : LOSTPET_PROF_TYPE },
-      {
-        distance: {
-          [Op.lte]: maxDistanceKms * 1000
-        }
-      },
+      distance,
       {
         id: {
           [Op.ne]: refId
@@ -43,15 +42,8 @@ module.exports = (prevConditions = {}, {
     ]
   }
 
-  const location = Sequelize.literal(`ST_GeomFromText('POINT(${refCoords[1]} ${refCoords[0]})')`)
-  const distance = Sequelize.fn('ST_Distance_Sphere', Sequelize.literal('coords'), location)
-
   const opts = {
     ...prevConditions,
-    attributes: [
-      ...(prevConditions.attributes || []),
-      [distance, 'distance']
-    ],
     where: {
       ...((prevConditions && prevConditions.where) || {}),
       ...profilingCond
