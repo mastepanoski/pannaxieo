@@ -19,7 +19,7 @@
     "chalk": "4.0.0",
     "dotenv": "8.2.0",
     "grpc": "1.24.2",
-    "ioredis": "4.16.1"
+    "ioredis": "4.16.2"
   },
   "devDependencies": {
     "faker": "^4.1.0",
