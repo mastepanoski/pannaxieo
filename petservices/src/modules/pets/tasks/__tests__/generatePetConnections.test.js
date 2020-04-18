@@ -7,6 +7,10 @@ const faker = require('faker')
 const config = require('@quickwire/apiserver/config')
 const UserProfileRepository = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/UserProfileRepository')
 const ImageFileRepository = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/ImageFileRepository')
+const {
+  fakeNearCoordinate
+} = require('@naxieo_petservices/src/lib/utils/extraFakers')
+
 const PetsRepository = require('../../infrastructure/repositories/PetsRepository')
 const PetConnsRepository = require('../../infrastructure/repositories/PetConnsRepository')
 
@@ -34,24 +38,6 @@ const generatePetConnections = require('../generatePetConnections')
 /* global jasmine */
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
-
-const fakeNearCoordinate = ({
-  lat,
-  lon,
-  maxDistance = 10000
-}) => {
-  const TH = Math.PI * 50 / 180 // Must convert Bearing in degrees to radians
-  const EARTH_RADIUS = 6378 * 1000
-  const distance = maxDistance - (10 * faker.random.number({ min: 0, max: 50 }))
-
-  lat = parseFloat(lat)
-  lon = parseFloat(lon)
-
-  return [
-    Math.asin(Math.sin(lat) * Math.cos(distance / EARTH_RADIUS) + Math.cos(lat) * Math.sin(distance / EARTH_RADIUS) * Math.cos(TH)),
-    lon + Math.atan2(Math.sin(TH) * Math.sin(distance / EARTH_RADIUS) * Math.cos(lat), Math.cos(distance / EARTH_RADIUS) - Math.sin(lat) * Math.sin(lat))
-  ]
-}
 
 describe('Testing generatePetConnections', () => {
   let petRepository = null
