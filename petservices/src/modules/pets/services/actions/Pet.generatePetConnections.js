@@ -86,27 +86,42 @@ module.exports = ({
         const ids = nNcp.collection.map(({
           id
         }) => id)
+        const ignoreIds = []
 
         for (const curId of ids) {
-          const curPet = nNcp.collection.find(item => item.id === curId)
-          const distance = geolib.getDistance({
-            lat: currentPet.coords[0],
-            lon: currentPet.coords[1]
-          }, {
-            lat: curPet.coords[0],
-            lon: curPet.coords[1]
-          }) / 1000
-
-          await petConnRepository.create({
+          const connId = {
             lost_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? currentPet.id : curId,
-            found_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? curId : currentPet.id,
-            distance
+            found_pet_id: currentPet.profile_type === LOSTPET_PROF_TYPE ? curId : currentPet.id
+          }
+
+          const connPage = await petConnRepository.find({
+            ...connId,
+            page: 1,
+            limit: 1
           })
+
+          if (!connPage || !connPage.total) {
+            const curPet = nNcp.collection.find(item => item.id === curId)
+            const distance = geolib.getDistance({
+              lat: currentPet.coords[0],
+              lon: currentPet.coords[1]
+            }, {
+              lat: curPet.coords[0],
+              lon: curPet.coords[1]
+            }) / 1000
+
+            await petConnRepository.create({
+              ...connId,
+              distance
+            })
+          } else {
+            ignoreIds.push(curId)
+          }
         }
 
         await taskProcessor.calculateFeatureGroupScore({
           main_profile_id: currentPet.id,
-          links: ids
+          links: ids.filter(id => ignoreIds.indexOf(id) < 0)
         })
 
         await petRepository.updateState({

@@ -2,11 +2,13 @@
 
 const path = require('path')
 const fs = require('fs-extra')
+const faker = require('faker')
 
 const config = require('@quickwire/apiserver/config')
 const UserProfileRepository = require('@naxieo_pet_mods/userprofiles/infrastructure/repositories/UserProfileRepository')
 const ImageFileRepository = require('@naxieo_pet_mods/imagefiles/infrastructure/repositories/ImageFileRepository')
 const PetsRepository = require('../../infrastructure/repositories/PetsRepository')
+const PetConnsRepository = require('../../infrastructure/repositories/PetConnsRepository')
 
 const {
   SAMPLE_USER_PROFILES,
@@ -18,7 +20,8 @@ const {
 
 const {
   PROFILED_PET_STATE,
-  CONNECTING_PET_STATE
+  CONNECTING_PET_STATE,
+  LOSTPET_PROF_TYPE
 } = require('../../infrastructure/constants')
 
 const generatePetConnections = require('../generatePetConnections')
@@ -32,8 +35,27 @@ const generatePetConnections = require('../generatePetConnections')
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
 
+const fakeNearCoordinate = ({
+  lat,
+  lon,
+  maxDistance = 10000
+}) => {
+  const TH = Math.PI * 50 / 180 // Must convert Bearing in degrees to radians
+  const EARTH_RADIUS = 6378 * 1000
+  const distance = maxDistance - (10 * faker.random.number({ min: 0, max: 50 }))
+
+  lat = parseFloat(lat)
+  lon = parseFloat(lon)
+
+  return [
+    Math.asin(Math.sin(lat) * Math.cos(distance / EARTH_RADIUS) + Math.cos(lat) * Math.sin(distance / EARTH_RADIUS) * Math.cos(TH)),
+    lon + Math.atan2(Math.sin(TH) * Math.sin(distance / EARTH_RADIUS) * Math.cos(lat), Math.cos(distance / EARTH_RADIUS) - Math.sin(lat) * Math.sin(lat))
+  ]
+}
+
 describe('Testing generatePetConnections', () => {
   let petRepository = null
+  let petConnRepository = null
   let userProfileRepository = null
   let imageFileRepository = null
   let createdPets = []
@@ -48,6 +70,9 @@ describe('Testing generatePetConnections', () => {
       globalConfig: config
     })
     petRepository = PetsRepository.build({
+      globalConfig: config
+    })
+    petConnRepository = PetConnsRepository.build({
       globalConfig: config
     })
 
@@ -66,12 +91,25 @@ describe('Testing generatePetConnections', () => {
       createdImgFiles.push(savedImgFile)
     }))
 
+    const startCoords = [
+      faker.address.latitude(),
+      faker.address.longitude()
+    ]
+
     const pets = generatePets({
       imageFiles: createdImgFiles,
       userProfiles: createdProfiles
     })
 
     for (let idx = 0; idx < pets.length; idx++) {
+      const alteredData = {
+        pet_state: PROFILED_PET_STATE,
+        coords: fakeNearCoordinate({
+          lat: startCoords[0],
+          lon: startCoords[1]
+        })
+      }
+
       const {
         /* eslint no-unused-vars: off */
         /* eslint camelcase: off */
@@ -79,6 +117,7 @@ describe('Testing generatePetConnections', () => {
         updated_at,
         ...currentPet
       } = pets[idx]
+
       const {
         /* eslint no-unused-vars: off */
         /* eslint camelcase: off */
@@ -87,7 +126,7 @@ describe('Testing generatePetConnections', () => {
         ...cPet
       } = await petRepository.create({
         ...currentPet,
-        pet_state: PROFILED_PET_STATE
+        ...alteredData
       })
 
       createdPets.push({
@@ -146,17 +185,21 @@ describe('Testing generatePetConnections', () => {
       page: 1
     })
 
-    // expect(pageAfter.total).toEqual(pageBefore.total >= 10 ? (pageBefore.total - 10) : 0)
-    // expect(pageAfterC.total).toBeGreaterThanOrEqual(10)
+    expect(pageAfter.total).toBeLessThan(pageBefore.total)
+    expect(pageAfterC.total).toBeGreaterThan(0)
   })
 
   afterAll(async () => {
     try {
-      await Promise.all(createdPets.map(({
-        id
-      }) => petRepository.remove({
-        id
-      })))
+      await Promise.all(createdPets.map(async ({
+        id,
+        profile_type: profileType
+      }) => {
+        await petConnRepository.remove({
+          [(profileType === LOSTPET_PROF_TYPE ? 'lost' : 'found') + '_pet_id']: id
+        })
+        await petRepository.remove({ id })
+      }))
       await Promise.all(createdImgFiles.map(({
         id
       }) => imageFileRepository.remove({

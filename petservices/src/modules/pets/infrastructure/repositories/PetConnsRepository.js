@@ -109,16 +109,21 @@ module.exports = {
     }
 
     async function remove ({
-      lost_pet_id: lostPetId,
-      found_pet_id: foundPetId
+      lost_pet_id: lostPetId = null,
+      found_pet_id: foundPetId = null
     }) {
-      if (!lostPetId || !foundPetId) {
+      if (!lostPetId && !foundPetId) {
         triggerValidationError('You should pass the pet connection ID')
       }
 
-      const where = {
-        lost_pet_id: lostPetId.toLowerCase(),
-        found_pet_id: foundPetId.toLowerCase()
+      const where = {}
+
+      if (lostPetId) {
+        where.lost_pet_id = lostPetId.toLowerCase()
+      }
+
+      if (foundPetId) {
+        where.found_pet_id = foundPetId.toLowerCase()
       }
 
       const toRemove = await petConn.findOne({
