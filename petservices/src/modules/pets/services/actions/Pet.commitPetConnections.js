@@ -10,7 +10,7 @@ const {
   CONNECTING_PET_STATE
 } = require('../../infrastructure/constants')
 
-const DISCARD_SCORE = 0.8
+const DISCARD_SCORE = 0.31
 
 module.exports = ({
   petRepository,

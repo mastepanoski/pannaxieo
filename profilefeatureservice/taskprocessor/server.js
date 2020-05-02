@@ -23,8 +23,8 @@ const ServerBuilder = (function () {
       return this
     },
     stop: async function () {
-      await comparingQueue.close()
-      await publishingQueue.close()
+      /* await comparingQueue.close()
+      await publishingQueue.close() */
     }
   }
 })()

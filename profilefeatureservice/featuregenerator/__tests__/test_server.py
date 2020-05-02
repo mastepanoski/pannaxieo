@@ -94,6 +94,7 @@ def test_calculate_feature_group_score(server):
 
         score_res = stub.CalculateFeatureGroupScore(FeatureGroup(
             main_profile_id=SAMPLE_PROFILE_ID1,
+            main_profile_type=LOSTPET_FEATURETYPE,
             links=[
                 SAMPLE_PROFILE_ID2,
                 SAMPLE_PROFILE_ID3

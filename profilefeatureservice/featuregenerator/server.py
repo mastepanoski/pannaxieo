@@ -31,6 +31,7 @@ class FeatureEngineServicer(feature_engine_pb2_grpc.FeatureEngineServicer):
     def CalculateFeatureGroupScore(self, request, context):
         scores = FeaturePublisher().calculateSimilarityScore(
             main_profile_id=request.main_profile_id,
+            main_profile_type=request.main_profile_type,
             linked_profile_ids=request.links
         )
         

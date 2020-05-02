@@ -135,9 +135,11 @@ describe('Testing commitPetConnection', () => {
     const taskProcessor = {
       calculateFeatureGroupScore: ({
         main_profile_id: mainProfileId,
+        main_profile_type: mainProfileType,
         links
       }) => {
         expect(mainProfileId).not.toBeNull()
+        expect(mainProfileType).not.toBeNull()
         expect(links).not.toBeNull()
         expect(Array.isArray(links)).toBeTruthy()
         expect(links.length).toBeGreaterThan(0)

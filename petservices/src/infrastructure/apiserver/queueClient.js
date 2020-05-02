@@ -29,10 +29,12 @@ module.exports = config => {
     },
     calculateFeatureGroupScore: ({
       main_profile_id: mainProfileId,
+      main_profile_type: mainProfileType,
       links
     }) => {
       return comparingQueue.add({
         mainProfileId,
+        mainProfileType,
         links
       }, {
         removeOnComplete: true,
@@ -41,16 +43,16 @@ module.exports = config => {
       })
     },
     stopAll: async () => {
-      await publishingQueue.stop()
+      /* await publishingQueue.stop()
       await comparingQueue.stop()
       await resultComparingQueue.stop()
-      await resultPublishingQueue.stop()
+      await resultPublishingQueue.stop() */
     },
     cleanAll: async timeAgoMs => {
-      await publishingQueue.clean(timeAgoMs)
+      /* await publishingQueue.clean(timeAgoMs)
       await comparingQueue.clean(timeAgoMs)
       await resultComparingQueue.clean(timeAgoMs)
-      await resultPublishingQueue.clean(timeAgoMs)
+      await resultPublishingQueue.clean(timeAgoMs) */
     }
   }
 }

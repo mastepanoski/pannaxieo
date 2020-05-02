@@ -20,7 +20,8 @@ message FeatureResponse {
 
 message FeatureGroup {
   string main_profile_id = 1;
-  repeated string links = 2;
+  string main_profile_type = 2;
+  repeated string links = 3;
 }
 
 message FeatureGroupScore {

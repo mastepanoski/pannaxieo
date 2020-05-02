@@ -44,9 +44,9 @@ describe('Testing generatePetConnections', () => {
   let petConnRepository = null
   let userProfileRepository = null
   let imageFileRepository = null
-  let createdPets = []
-  let createdProfiles = []
-  let createdImgFiles = []
+  const createdPets = []
+  const createdProfiles = []
+  const createdImgFiles = []
 
   beforeAll(async () => {
     userProfileRepository = UserProfileRepository.build({
@@ -127,9 +127,11 @@ describe('Testing generatePetConnections', () => {
     const taskProcessor = {
       calculateFeatureGroupScore: ({
         main_profile_id: mainProfileId,
+        main_profile_type: mainProfileType,
         links
       }) => {
         expect(mainProfileId).not.toBeNull()
+        expect(mainProfileType).not.toBeNull()
         expect(links).not.toBeNull()
         expect(Array.isArray(links)).toBeTruthy()
         expect(links.length).toBeGreaterThan(0)
@@ -197,9 +199,6 @@ describe('Testing generatePetConnections', () => {
         id
       })))
 
-      createdPets = null
-      createdImgFiles = null
-      createdProfiles = null
       userProfileRepository = null
       imageFileRepository = null
       petRepository = null

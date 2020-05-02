@@ -32,10 +32,10 @@ class FeaturePublisher(object):
     def __init__(self):
         """Constructor."""
 
-    def calculateSimilarityScore(self, main_profile_id, linked_profile_ids):
-        vector_profile = self.buildFeatureVectorPath(LOSTPET_FEATURETYPE, main_profile_id) + '.npz'
+    def calculateSimilarityScore(self, main_profile_id, main_profile_type, linked_profile_ids):
+        vector_profile = self.buildFeatureVectorPath(main_profile_type, main_profile_id) + '.npz'
         linked_profiles = list(map(lambda profile_id: {
-            'path': self.buildFeatureVectorPath(FOUNDPET_FEATURETYPE, profile_id) + '.npz',
+            'path': self.buildFeatureVectorPath(FOUNDPET_FEATURETYPE if main_profile_type == LOSTPET_FEATURETYPE else LOSTPET_FEATURETYPE, profile_id) + '.npz',
             'profile_id': profile_id
         }, linked_profile_ids))
 
@@ -44,10 +44,16 @@ class FeaturePublisher(object):
         with np.load(vector_profile) as gp:
             for linked_profile in linked_profiles:
                 with np.load(linked_profile.get('path')) as vp:
-                    scores.append({
-                        'profile_id': linked_profile.get('profile_id'),
-                        'score': distance.cdist(gp['arr_0'], np.array([vp['arr_0'].squeeze()]), 'cosine').min()
-                    })
+                    if main_profile_type == LOSTPET_FEATURETYPE:
+                        scores.append({
+                            'profile_id': linked_profile.get('profile_id'),
+                            'score': distance.cdist(gp['arr_0'], np.array([vp['arr_0'].squeeze()]), 'cosine').min()
+                        })
+                    else:
+                        scores.append({
+                            'profile_id': linked_profile.get('profile_id'),
+                            'score': distance.cdist(vp['arr_0'], np.array([gp['arr_0'].squeeze()]), 'cosine').min()
+                        })
 
         return scores
 

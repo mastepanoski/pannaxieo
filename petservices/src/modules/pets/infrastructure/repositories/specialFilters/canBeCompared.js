@@ -19,7 +19,9 @@ module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
         [Op.and]: [
           { pet_state: CONNECTING_PET_STATE },
           {
-            updated_at: moment.utc().add(elapsedTime, 'minutes')
+            updated_at: {
+              [Op.gte]: moment.utc().add(elapsedTime, 'minutes')
+            }
           }
         ]
       }

@@ -36,9 +36,9 @@ describe('Testing makeFeatureProfile', () => {
   let petRepository = null
   let userProfileRepository = null
   let imageFileRepository = null
-  let createdPets = []
-  let createdProfiles = []
-  let createdImgFiles = []
+  const createdPets = []
+  const createdProfiles = []
+  const createdImgFiles = []
 
   beforeAll(async () => {
     userProfileRepository = UserProfileRepository.build({
@@ -166,9 +166,6 @@ describe('Testing makeFeatureProfile', () => {
         id
       })))
 
-      createdPets = null
-      createdImgFiles = null
-      createdProfiles = null
       userProfileRepository = null
       imageFileRepository = null
       petRepository = null

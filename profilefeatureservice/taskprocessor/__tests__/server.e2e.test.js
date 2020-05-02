@@ -102,6 +102,7 @@ describe('TaskProcessor Queues', () => {
   it('Debería comparar los features de dos perros', async () => {
     const toCmp = {
       mainProfileId: LOSTDOG_PROF_ID,
+      mainProfileType: 'lostpet',
       links: [FOUNDDOG_PROF_ID]
     }
 

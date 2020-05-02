@@ -12,7 +12,7 @@ const generatePetConnections = require('@naxieo_pet_mods/pets/services/actions/P
 
 module.exports = config => ({
   label: 'The task takes the profiled pets and send them to the task processor so it can generate the connections between profiles.',
-  cronTime: '0 */25 * * * *',
+  cronTime: '0 */12 * * * *',
   execute: async function () {
     try {
       const context = {

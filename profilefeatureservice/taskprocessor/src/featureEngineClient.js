@@ -41,14 +41,17 @@ module.exports = function (config) {
     },
     calculateFeatureGroupScore: ({
       mainProfileId,
+      mainProfileType,
       links
     }) => {
       return new Promise((resolve, reject) => {
         client.calculateFeatureGroupScore({
           main_profile_id: mainProfileId,
+          main_profile_type: mainProfileType,
           links
         }, (err, featureGroupScore) => {
           if (err) {
+            console.error('Error featuring ' + err)
             return reject(err)
           } else {
             return resolve(featureGroupScore)

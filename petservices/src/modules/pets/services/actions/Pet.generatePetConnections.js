@@ -7,11 +7,12 @@ const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
   CONNECTING_PET_STATE,
+  CONNECTED_PET_STATE,
   LOSTPET_PROF_TYPE,
   FOUNDPET_PROF_TYPE
 } = require('../../infrastructure/constants')
 
-const DEFAULT_TIME_ELAPSED = 65
+const DEFAULT_TIME_ELAPSED = 5
 const TOTAL_CONNECTING_PETS = 1000
 const MAX_CONNECTING_DISTANCE_KMS = 200
 
@@ -28,8 +29,8 @@ module.exports = ({
   /**
    * Algorithm:
    *
-   * 1. pets <- get pet with pet_state equal to 'profiled' or ('connecting' and updated_at more than DEFAULT TIME ELAPSED * 3 minutes ago), limit to 10 by batch
-   * 2. do until each pet is compared or the task exceed DEFAULT_TIME_ELAPSED minutes =>
+   * 1. do until each pet is compared or the task exceed DEFAULT_TIME_ELAPSED minutes =>
+   * 2.     pet <- get pet with pet_state equal to 'profiled' or ('connecting' and updated_at more than DEFAULT TIME ELAPSED * 3 minutes ago), limit to 10 by batch
    * 3.     nNcp <- get the nearest (<= 200 kms) not connected pets of the opposite profile type and with the same pet type
    * 4.     add a drafted connection for each pet in nNcp with pet, putting the distance between pet and nNcp(i)
    * 5.     send current pet and the pets in nNcp in this cycle to the task processor comparing task
@@ -39,28 +40,23 @@ module.exports = ({
   return actionFactory(async () => {
     const startTime = Date.now()
 
-    const currentPetPage = await petRepository.find({
-      useSpecialFilter: {
-        filter: 'canBeCompared',
-        params: {
-          elapsedTime: DEFAULT_TIME_ELAPSED * 3
-        }
-      },
-      page: 1,
-      limit: 10
-    })
-
-    if (!currentPetPage || !currentPetPage.total) {
-      return {
-        result: true
-      }
-    }
-
-    let petIdx = 0
-    let currentPet = null
-
     do {
-      currentPet = currentPetPage.collection[petIdx]
+      const currentPetPage = await petRepository.find({
+        useSpecialFilter: {
+          filter: 'canBeCompared',
+          params: {
+            elapsedTime: DEFAULT_TIME_ELAPSED * 3
+          }
+        },
+        page: 1,
+        limit: 1
+      })
+
+      if (!currentPetPage || !currentPetPage.total) {
+        break // END
+      }
+
+      const currentPet = currentPetPage.collection[0]
 
       if (!currentPet) {
         break // END
@@ -121,16 +117,15 @@ module.exports = ({
 
         await taskProcessor.calculateFeatureGroupScore({
           main_profile_id: currentPet.id,
+          main_profile_type: currentPet.profile_type,
           links: ids.filter(id => ignoreIds.indexOf(id) < 0)
-        })
-
-        await petRepository.updateState({
-          id: currentPet.id,
-          pet_state: CONNECTING_PET_STATE
         })
       }
 
-      petIdx++
+      await petRepository.updateState({
+        id: currentPet.id,
+        pet_state: nNcp && nNcp.total ? CONNECTING_PET_STATE : CONNECTED_PET_STATE
+      })
     } while (hasBeenActiveForLessThan(startTime))
 
     return {

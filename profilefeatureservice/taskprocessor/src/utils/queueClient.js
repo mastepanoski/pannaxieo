@@ -44,15 +44,15 @@ module.exports = {
     })
   },
   stopAll: async () => {
-    await publishingQueue.stop()
+    /* await publishingQueue.stop()
     await comparingQueue.stop()
     await resultComparingQueue.stop()
-    await resultPublishingQueue.stop()
+    await resultPublishingQueue.stop() */
   },
   cleanAll: async timeAgoMs => {
-    await publishingQueue.clean(timeAgoMs)
+    /* await publishingQueue.clean(timeAgoMs)
     await comparingQueue.clean(timeAgoMs)
     await resultComparingQueue.clean(timeAgoMs)
-    await resultPublishingQueue.clean(timeAgoMs)
+    await resultPublishingQueue.clean(timeAgoMs) */
   }
 }

@@ -19,25 +19,27 @@ module.exports = {
 
     async function create (data) {
       try {
-        const savedPetConn = await petConn.create(
-          {
-            lost_pet_id: data.lost_pet_id.toLowerCase(),
-            found_pet_id: data.found_pet_id.toLowerCase(),
-            c_state: data.c_state ? data.c_state.toLowerCase() : DRAFTED_PET_CONN_STATE,
-            distance: data.distance !== null && typeof data.distance === 'number' ? data.distance : Number.POSITIVE_INFINITY,
-            s_score: data.s_score !== null && typeof data.s_score === 'number' ? data.s_score : 1
-          }, {
-            logging: context.globalConfig.logging
-          }
-        )
-
-        const created = await petConn.findOne({
+        let created = await petConn.findOne({
           logging: context.globalConfig.logging,
           where: {
-            lost_pet_id: savedPetConn.lost_pet_id,
-            found_pet_id: savedPetConn.found_pet_id
+            lost_pet_id: data.lost_pet_id.toLowerCase(),
+            found_pet_id: data.found_pet_id.toLowerCase()
           }
         })
+
+        if (!created || !created.id) {
+          created = await petConn.create(
+            {
+              lost_pet_id: data.lost_pet_id.toLowerCase(),
+              found_pet_id: data.found_pet_id.toLowerCase(),
+              c_state: data.c_state ? data.c_state.toLowerCase() : DRAFTED_PET_CONN_STATE,
+              distance: data.distance !== null && typeof data.distance === 'number' ? data.distance : Number.POSITIVE_INFINITY,
+              s_score: data.s_score !== null && typeof data.s_score === 'number' ? data.s_score : 1
+            }, {
+              logging: context.globalConfig.logging
+            }
+          )
+        }
 
         return created.toJSON()
       } catch (err) {
@@ -131,16 +133,16 @@ module.exports = {
         where
       })
 
-      if (!toRemove) {
-        triggerValidationError('The pet connection was not found')
+      if (toRemove) {
+        await petConn.destroy({
+          logging: context.globalConfig.logging,
+          where
+        })
+
+        return toRemove.toJSON()
+      } else {
+        return null
       }
-
-      await petConn.destroy({
-        logging: context.globalConfig.logging,
-        where
-      })
-
-      return toRemove.toJSON()
     }
 
     async function update ({

@@ -40,8 +40,8 @@ module.exports = config => {
       }))
     },
     close: async () => {
-      await queueClient.getFeaturingResultQueue().close()
-      await queueClient.getComparingResultQueue().close()
+      /* await queueClient.getFeaturingResultQueue().close()
+      await queueClient.getComparingResultQueue().close() */
     }
   }
 
