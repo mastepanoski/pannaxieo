@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/pantaskprocessor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Procesador de tareas de PAN",
   "main": "server.js",
   "author": "mastepanoski@gmail.com",
@@ -15,18 +15,18 @@
   },
   "dependencies": {
     "@grpc/proto-loader": "0.5.4",
-    "bull": "3.13.0",
+    "bull": "3.14.0",
     "chalk": "4.0.0",
     "dotenv": "8.2.0",
     "grpc": "1.24.2",
-    "ioredis": "4.16.3"
+    "ioredis": "4.17.1"
   },
   "devDependencies": {
     "faker": "^4.1.0",
     "husky": "4.2.5",
-    "jest": "25.4.0",
+    "jest": "26.0.1",
     "snazzy": "^8.0.0",
-    "standard": "14.3.3"
+    "standard": "14.3.4"
   },
   "husky": {
     "hooks": {
