@@ -94,6 +94,15 @@ const TABLE_ATTRIBUTES = {
     type: Sequelize.DATE,
     allowNull: true
   },
+  last_suggestion: {
+    type: Sequelize.DATE,
+    allowNull: true
+  },
+  total_suggestions: {
+    type: Sequelize.INTEGER,
+    allowNull: true,
+    defaultValue: 0
+  },
   updated_at: Sequelize.DATE,
   created_at: Sequelize.DATE
 }

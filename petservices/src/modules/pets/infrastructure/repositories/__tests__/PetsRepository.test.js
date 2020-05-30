@@ -185,6 +185,8 @@ describe('Testing PetsRepository', () => {
         /* eslint camelcase: off */
         created_at,
         updated_at,
+        last_suggestion,
+        total_suggestions,
         ...currentPet
       } = pets[idx]
 
@@ -197,6 +199,8 @@ describe('Testing PetsRepository', () => {
       /* eslint camelcase: off */
       created_at: sCDate,
       updated_at: sUDate,
+      last_suggestion: sULS,
+      total_suggestions: sUTS,
       notification_date: onlyNDate,
       ...curPet
     } = pets[faker.random.number({
@@ -211,6 +215,8 @@ describe('Testing PetsRepository', () => {
       /* eslint camelcase: off */
       created_at: modDate,
       updated_at: umodDate,
+      last_suggestion: modLS,
+      total_suggestions: modTS,
       notification_date: notificationDate,
       userProfile,
       ...modPet
@@ -246,6 +252,8 @@ describe('Testing PetsRepository', () => {
         /* eslint camelcase: off */
         created_at,
         updated_at,
+        last_suggestion,
+        total_suggestions,
         ...currentPet
       } = pets[idx]
 

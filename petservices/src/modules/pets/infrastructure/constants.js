@@ -27,6 +27,9 @@ const FEATURING_INVALID = 'INVALID_PROFILE_TYPE'
 /* Connection States */
 const DRAFTED_PET_CONN_STATE = 'drafted'
 const BUILT_PET_CONN_STATE = 'built'
+const SENT_PET_CONN_STATE = 'sent'
+const RESOLVED_PET_CONN_STATE = 'resolved'
+const DISCARDED_PET_CONN_STATE = 'discarded'
 
 module.exports = Object.freeze({
   DRAFTED_PET_STATE,
@@ -67,6 +70,9 @@ module.exports = Object.freeze({
   ],
   VALID_CONNECTION_STATES: [
     DRAFTED_PET_CONN_STATE,
-    BUILT_PET_CONN_STATE
+    BUILT_PET_CONN_STATE,
+    SENT_PET_CONN_STATE,
+    RESOLVED_PET_CONN_STATE,
+    DISCARDED_PET_CONN_STATE
   ]
 })

@@ -28,6 +28,8 @@ const schema = {
   }).required().description('User profile who create the pet profile'),
   image_file: Joi.string().required().description('Pet image URL'),
   notification_date: Joi.date().required(),
+  total_suggestions: Joi.number().allow(null).required(),
+  last_suggestion: Joi.date().allow(null).required(),
   created_at: Joi.date().required(),
   updated_at: Joi.date().required()
 }
