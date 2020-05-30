@@ -4,6 +4,7 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+absl-py = "*"
 grpcio = "*"
 grpcio-tools = "*"
 googleapis-common-protos = "*"
@@ -12,9 +13,11 @@ numpy = "*"
 pillow = "*"
 scipy = "*"
 tensorflow = "==1.14"
+wrapt = "*"
 
 [dev-packages]
 pytest = "*"
+setuptools = "*"
 
 [requires]
 python_version = "3.6"

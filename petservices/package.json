@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/petservices",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Servicios Core de PAN",
   "main": "src/server.js",
   "private": true,
@@ -35,19 +35,20 @@
     "cross-var": "^1.1.0",
     "dotenv": "8.2.0",
     "fs-extra": "9.0.0",
-    "geolib": "^3.2.1",
+    "geolib": "3.3.1",
     "glob": "7.1.6",
     "hapi-api-version": "^2.3.1",
-    "hapi-swagger": "13.0.1",
+    "hapi-swagger": "13.0.2",
     "module-alias": "2.2.2",
     "moment": "2.26.0",
     "mysql2": "2.1.0",
     "query-string": "6.12.1",
     "ramda": "0.27.0",
-    "sequelize": "5.21.10",
+    "sequelize": "5.21.11",
     "sequelize-cli": "5.5.1",
     "sharp": "0.25.3",
-    "uuid": "8.1.0"
+    "uuid": "8.1.0",
+    "wkx": "^0.5.0"
   },
   "devDependencies": {
     "babel-eslint": "10.1.0",
@@ -59,7 +60,7 @@
     "nodemon": "2.0.4",
     "snazzy": "8.0.0",
     "standard": "14.3.4",
-    "stream-to-promise": "^2.2.0"
+    "stream-to-promise": "3.0.0"
   },
   "standard": {
     "parser": "babel-eslint",

@@ -1,6 +1,6 @@
 'use strict'
 const Config = require('./config')
-const Sequelize = require('sequelize')
+const Sequelize = require('./adaptedSequelize')
 
 module.exports = (debug) => ({
   connection: new Sequelize(Config.database, Config.username, Config.password, {

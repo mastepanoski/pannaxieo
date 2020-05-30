@@ -4,7 +4,7 @@ const path = require('path')
 const fs = require('fs-extra')
 const {
   Op
-} = require('sequelize')
+} = require('@quickwire/datasources/adaptedSequelize')
 const {
   triggerValidationError
 } = require('@quickwire/moduledef/normalizeError')

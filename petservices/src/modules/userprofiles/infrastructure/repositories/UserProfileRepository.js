@@ -2,7 +2,7 @@
 
 const {
   Op
-} = require('sequelize')
+} = require('@quickwire/datasources/adaptedSequelize')
 const {
   triggerValidationError
 } = require('@quickwire/moduledef/normalizeError')

@@ -1,6 +1,6 @@
 'use strict'
 
-const Sequelize = require('sequelize')
+const Sequelize = require('@quickwire/datasources/adaptedSequelize')
 const ModelBuilder = require('@quickwire/datasources/modelBuilder')
 const Pet = require('../../../pets/infrastructure/entities/Pet')
 

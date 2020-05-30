@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/pantaskprocessor",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Procesador de tareas de PAN",
   "main": "server.js",
   "author": "mastepanoski@gmail.com",
@@ -19,7 +19,7 @@
     "chalk": "4.0.0",
     "dotenv": "8.2.0",
     "grpc": "1.24.2",
-    "ioredis": "4.17.1"
+    "ioredis": "4.17.3"
   },
   "devDependencies": {
     "faker": "^4.1.0",

@@ -1,6 +1,6 @@
 'use strict'
 
-const Sequelize = require('sequelize')
+const Sequelize = require('@quickwire/datasources/adaptedSequelize')
 const Pet = require('../../entities/Pet')
 const PetConn = require('../../entities/PetConn')
 
@@ -23,7 +23,7 @@ module.exports = (prevConditions = {}, {
   cond += `PetConn WHERE PetConn.${(restrictToPetProfile === LOSTPET_PROF_TYPE ? 'found' : 'lost') + '_pet_id'} = '${refId}' `
   cond += ` AND PetConn.${(restrictToPetProfile === LOSTPET_PROF_TYPE ? 'lost' : 'found') + '_pet_id'} = ${Pet.tableName}.id LIMIT 1)`
 
-  const distance = Sequelize.literal(`ST_Distance_Sphere(coords,ST_GeomFromText('POINT(${refCoords[1]} ${refCoords[0]})')) <= ${maxDistanceKms * 1000}`)
+  const distance = Sequelize.literal(`${Sequelize.NAXIEO_FUNCS.distance('coords', refCoords)} <= ${maxDistanceKms * 1000}`)
 
   const profilingCond = {
     [Op.and]: [

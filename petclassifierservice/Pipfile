@@ -4,16 +4,19 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+absl-py = "*"
+wrapt = "*"
 python-dotenv = "*"
 flask = "*"
 flask-restful = "*"
-gevent = "*"
+gevent = "==1.3.6"
 termcolor = "*"
 tensorflow = "==1.14"
 
 [dev-packages]
 pytest = "*"
 pylint = "*"
+setuptools = "*"
 
 [requires]
 python_version = "3.6"

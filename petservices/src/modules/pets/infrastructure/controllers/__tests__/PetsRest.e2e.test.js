@@ -69,7 +69,7 @@ describe('Testing PetRestController End-to-End', () => {
     }
   })
 
-  it('It should precommit a pet profile through the endpoint: /pets/{profileType} [POST]', async () => {
+  it('It should precommit a pet profile through the endpoint: /pets/{profileType}/users/{userProfileId} [POST]', async () => {
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
       max: VALID_PET_PROFILE_TYPES.length - 1
@@ -101,8 +101,7 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const response1 = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}`,
-      body,
+      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
       files
     })
 
@@ -171,8 +170,7 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}`,
-      body,
+      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
       files
     })
 
@@ -241,8 +239,7 @@ describe('Testing PetRestController End-to-End', () => {
       }))
 
       const responsePrecommit = await requestServer.doPOST({
-        endpoint: `/pets/${profileType}`,
-        body,
+        endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
         files
       })
 
@@ -474,8 +471,7 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const response = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}`,
-      body,
+      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
       files
     })
 
@@ -515,8 +511,7 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}`,
-      body,
+      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
       files
     })
 
@@ -571,8 +566,7 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}`,
-      body,
+      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
       files
     })
 
