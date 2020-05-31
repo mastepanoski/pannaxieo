@@ -11,6 +11,7 @@ const {
   consumes,
   doPOST,
   defineShape,
+  acceptBody,
   acceptFiles,
   acceptParams,
   identityParamMap,
@@ -25,11 +26,13 @@ module.exports = ({
   context,
   defineEndpoint
 }) => {
-  defineEndpoint(doPOST('/pets/{profileType}/users/{userProfileId}', defineShape(
+  defineEndpoint(doPOST('/pets/{profileType}', defineShape(
     consumes([FORM_TYPE]),
     acceptParams([
-      fromUrlToDTOParam('profileType', 'profile_type'),
-      fromUrlToDTOParam('userProfileId', 'user_profile_id')
+      fromUrlToDTOParam('profileType', 'profile_type')
+    ]),
+    acceptBody([
+      identityParamMap('user_profile_id')
     ]),
     acceptFiles(
       [
@@ -60,7 +63,7 @@ module.exports = ({
     try {
       petProvider = context.getDependency('PetsProvider')
     } catch (err) {
-      console.error('Error al definir el endpoint /pets/{profileType}/users/{userProfileId} [POST]: ', err)
+      console.error('Error al definir el endpoint /pets/{profileType} [POST]: ', err)
       return Promise.reject(responseBuilder.makeInternalError(err))
     }
 

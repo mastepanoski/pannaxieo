@@ -101,7 +101,8 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const response1 = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+      endpoint: `/pets/${profileType}`,
+      body,
       files
     })
 
@@ -170,7 +171,8 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+      endpoint: `/pets/${profileType}`,
+      body,
       files
     })
 
@@ -239,7 +241,8 @@ describe('Testing PetRestController End-to-End', () => {
       }))
 
       const responsePrecommit = await requestServer.doPOST({
-        endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+        endpoint: `/pets/${profileType}`,
+        body,
         files
       })
 
@@ -471,7 +474,8 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const response = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+      endpoint: `/pets/${profileType}`,
+      body,
       files
     })
 
@@ -511,7 +515,8 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+      endpoint: `/pets/${profileType}`,
+      body,
       files
     })
 
@@ -566,7 +571,8 @@ describe('Testing PetRestController End-to-End', () => {
     }))
 
     const responsePrecommit = await requestServer.doPOST({
-      endpoint: `/pets/${profileType}/users/${body.user_profile_id}`,
+      endpoint: `/pets/${profileType}`,
+      body,
       files
     })
 
