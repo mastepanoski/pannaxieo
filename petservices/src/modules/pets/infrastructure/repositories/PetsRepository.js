@@ -1,7 +1,8 @@
 'use strict'
 
+const moment = require('moment')
 const {
-  Op
+  Op, literal
 } = require('@quickwire/datasources/adaptedSequelize')
 const {
   triggerValidationError
@@ -197,12 +198,21 @@ module.exports = {
       })
     }
 
+    async function increaseSuggestions (id) {
+      return this.update({
+        id,
+        total_suggestions: literal('total_suggestions + 1'),
+        last_suggestion: moment.utc().toDate()
+      })
+    }
+
     return Object.freeze({
       create,
       remove,
       update,
       updateState,
-      find
+      find,
+      increaseSuggestions
     })
   }
 }

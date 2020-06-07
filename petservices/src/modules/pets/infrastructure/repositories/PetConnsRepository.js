@@ -52,6 +52,7 @@ module.exports = {
     }
 
     async function find ({
+      useSpecialFilter = null,
       found_pet_id: foundPetId = null,
       lost_pet_id: lostPetId = null,
       maxDistance = null,
@@ -71,32 +72,36 @@ module.exports = {
         logging: context.globalConfig.logging
       }
 
-      if (lostPetId) {
-        opts = prepareConds(opts, 'lost_pet_id', Op.eq, lostPetId.toLowerCase())
-      }
+      if (!useSpecialFilter) {
+        if (lostPetId) {
+          opts = prepareConds(opts, 'lost_pet_id', Op.eq, lostPetId.toLowerCase())
+        }
 
-      if (foundPetId) {
-        opts = prepareConds(opts, 'found_pet_id', Op.eq, foundPetId.toLowerCase())
-      }
+        if (foundPetId) {
+          opts = prepareConds(opts, 'found_pet_id', Op.eq, foundPetId.toLowerCase())
+        }
 
-      if (cState) {
-        opts = prepareConds(opts, 'c_state', Op.eq, cState.toLowerCase())
-      }
+        if (cState) {
+          opts = prepareConds(opts, 'c_state', Op.eq, cState.toLowerCase())
+        }
 
-      if (maxDistance !== null) {
-        opts = prepareConds(opts, 'distance', Op.lte, parseFloat(maxDistance))
-      }
+        if (maxDistance !== null) {
+          opts = prepareConds(opts, 'distance', Op.lte, parseFloat(maxDistance))
+        }
 
-      if (minDistance !== null) {
-        opts = prepareConds(opts, 'distance', Op.gte, parseFloat(minDistance))
-      }
+        if (minDistance !== null) {
+          opts = prepareConds(opts, 'distance', Op.gte, parseFloat(minDistance))
+        }
 
-      if (maxScore !== null) {
-        opts = prepareConds(opts, 's_score', Op.lte, parseFloat(maxScore))
-      }
+        if (maxScore !== null) {
+          opts = prepareConds(opts, 's_score', Op.lte, parseFloat(maxScore))
+        }
 
-      if (minScore !== null) {
-        opts = prepareConds(opts, 's_score', Op.gte, parseFloat(minScore))
+        if (minScore !== null) {
+          opts = prepareConds(opts, 's_score', Op.gte, parseFloat(minScore))
+        }
+      } else {
+        opts = require(`./specialFilters/${useSpecialFilter.filter}`)(opts, useSpecialFilter.params)
       }
 
       const result = await petConn.findAndCountAll(opts)
@@ -188,12 +193,12 @@ module.exports = {
     async function updateState ({
       lost_pet_id: lostPetId,
       found_pet_id: foundPetId,
-      petConn_state: petConnState
+      c_state: petConnState
     }) {
       return this.update({
         lost_pet_id: lostPetId,
         found_pet_id: foundPetId,
-        petConn_state: petConnState.toLowerCase()
+        c_state: petConnState.toLowerCase()
       })
     }
 
