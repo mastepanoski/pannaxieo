@@ -18,7 +18,7 @@ const schema = {
   user_uid: Joi.string().optional().description('Firebase UID'),
   user_profile_id: Joi.string().optional().description('User Profile ID'),
   offset: Joi.number().integer().min(0).optional().description('Offset number. Default 0.'),
-  page: Joi.number().integer().min(1).optional().description('Page number. Default 1.'),
+  page: Joi.number().integer().min(1).optional().description('Page number. Default null.'),
   limit: Joi.number().integer().min(1).optional().description('Total items by collection. Default 10.')
 }
 
