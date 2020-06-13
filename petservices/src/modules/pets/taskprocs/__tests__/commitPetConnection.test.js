@@ -149,7 +149,7 @@ describe('Testing commitPetConnection', () => {
     await petRepository.find({
       pet_state: PROFILED_PET_STATE,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     const mGPCTask = generatePetConnections({
@@ -162,7 +162,7 @@ describe('Testing commitPetConnection', () => {
     const pageBefore = await petRepository.find({
       pet_state: CONNECTING_PET_STATE,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     expect(pageBefore.total).toBeGreaterThan(0)
@@ -180,7 +180,7 @@ describe('Testing commitPetConnection', () => {
       [currentIdAttr]: currentPet.id,
       c_state: DRAFTED_PET_CONN_STATE,
       limit: 1000,
-      page: 1
+      offset: 0
     })
 
     const result = await cPCTask.execute({
@@ -202,13 +202,13 @@ describe('Testing commitPetConnection', () => {
       pet_state: CONNECTED_PET_STATE,
       id: currentPet.id,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     const pageRelatedConnAfter = await petConnRepository.find({
       [currentIdAttr]: currentPet.id,
       limit: 1000,
-      page: 1
+      offset: 0
     })
 
     expect(pageAfter.total).toEqual(1)

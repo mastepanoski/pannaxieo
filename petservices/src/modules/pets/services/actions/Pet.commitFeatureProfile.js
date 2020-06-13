@@ -31,7 +31,7 @@ module.exports = ({
     const currentPetPage = await petRepository.find({
       id: profileId,
       pet_state: PROFILING_PET_STATE,
-      page: 1,
+      offset: 0,
       limit: 1
     })
 

@@ -144,7 +144,7 @@ describe('Testing notifyPossibleMatches', () => {
     const petsPage = await petRepository.find({
       profile_type: LOSTPET_PROF_TYPE,
       limit: 1000,
-      page: 1
+      offset: 0
     })
 
     for (const currentPet of petsPage.collection) {
@@ -154,7 +154,7 @@ describe('Testing notifyPossibleMatches', () => {
         [currentIdAttr]: currentPet.id,
         c_state: DRAFTED_PET_CONN_STATE,
         limit: 1000,
-        page: 1
+        offset: 0
       })
 
       await cPCTask.execute({

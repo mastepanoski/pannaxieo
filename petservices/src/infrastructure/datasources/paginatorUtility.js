@@ -9,5 +9,8 @@ module.exports = {
   },
   calculateTotalPages: (total, limit = DEFAULT_LIMIT_PER_PAGE) => {
     return Math.ceil(total / limit)
+  },
+  calculatePage: (offset, limit = DEFAULT_LIMIT_PER_PAGE) => {
+    return Math.floor(offset / limit) + 1
   }
 }

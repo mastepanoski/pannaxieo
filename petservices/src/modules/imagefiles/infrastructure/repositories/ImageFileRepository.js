@@ -94,12 +94,18 @@ module.exports = {
     async function find ({
       id = null,
       filename = null,
-      page = 1,
+      page = null,
+      offset = 0,
       limit = paginator.DEFAULT_LIMIT_PER_PAGE
     } = {}) {
       limit = limit || paginator.DEFAULT_LIMIT_PER_PAGE
 
-      const offset = paginator.calculateOffset(page, limit)
+      if (page) {
+        offset = paginator.calculateOffset(page, limit)
+      } else {
+        page = paginator.calculatePage(offset, limit)
+      }
+
       let opts = {
         limit,
         offset,
@@ -119,6 +125,7 @@ module.exports = {
 
       return {
         total: result.count,
+        offset,
         page,
         limit,
         collection

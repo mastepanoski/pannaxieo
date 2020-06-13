@@ -53,7 +53,7 @@ module.exports = ({
             elapsedTimeToResuggest: MAX_OLD_SUGGESTION_DAYS
           }
         },
-        page: 1,
+        offset: 0,
         limit: 1
       })
 
@@ -69,7 +69,7 @@ module.exports = ({
             elapsedTimeToResuggest: MAX_RESUGGEST_DAYS
           }
         },
-        page: 1,
+        offset: 0,
         limit: MAX_CONNS_TO_SUGGEST_BY_PET
       })
 

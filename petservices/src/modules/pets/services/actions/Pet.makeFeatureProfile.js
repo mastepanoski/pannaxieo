@@ -42,7 +42,7 @@ module.exports = ({
           elapsedTime: DEFAULT_TIME_ELAPSED * 3
         }
       },
-      page: 1,
+      offset: 0,
       limit: 10
     })
 

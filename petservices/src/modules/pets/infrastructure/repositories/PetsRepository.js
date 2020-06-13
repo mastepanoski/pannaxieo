@@ -53,12 +53,18 @@ module.exports = {
       pet_type: petType = null,
       profile_type: profileType = null,
       pet_state: petState = null,
-      page = 1,
+      offset = 0,
+      page = null,
       limit = paginator.DEFAULT_LIMIT_PER_PAGE
     }) {
       limit = limit || paginator.DEFAULT_LIMIT_PER_PAGE
 
-      const offset = paginator.calculateOffset(page, limit)
+      if (page) {
+        offset = paginator.calculateOffset(page, limit)
+      } else {
+        page = paginator.calculatePage(offset, limit)
+      }
+
       let opts = {
         limit,
         offset,
@@ -104,6 +110,7 @@ module.exports = {
 
       return {
         total: result.count,
+        offset,
         page,
         limit,
         collection

@@ -83,6 +83,7 @@ describe('Testing ChatsRestController End-to-End', () => {
 
     expect(response1.result).toHaveProperty('total', 1)
     expect(response1.result).toHaveProperty('page', 1)
+    expect(response1.result).toHaveProperty('offset', 0)
     expect(response1.result).toHaveProperty('collection')
     expect(response1.result).toHaveProperty('limit', 1)
     expect(response1.result.collection.length).toEqual(1)
@@ -103,6 +104,7 @@ describe('Testing ChatsRestController End-to-End', () => {
 
     expect(response2.result).toHaveProperty('total', 0)
     expect(response2.result).toHaveProperty('page', 1)
+    expect(response2.result).toHaveProperty('offset', 0)
     expect(response2.result).toHaveProperty('collection')
     expect(response2.result.collection.length).toEqual(0)
   })
@@ -150,6 +152,7 @@ describe('Testing ChatsRestController End-to-End', () => {
 
     expect(response1.result).toHaveProperty('total')
     expect(response1.result).toHaveProperty('page', 1)
+    expect(response1.result).toHaveProperty('offset', 0)
     expect(response1.result).toHaveProperty('limit', 10)
     expect(response1.result).toHaveProperty('collection')
 
@@ -159,11 +162,12 @@ describe('Testing ChatsRestController End-to-End', () => {
     }
 
     const response2 = await requestServer.doGET({
-      endpoint: `/chats/${pairs[1].lostPet.id}/${pairs[1].foundPet.id}/messages?page=2&limit=10`
+      endpoint: `/chats/${pairs[1].lostPet.id}/${pairs[1].foundPet.id}/messages?offset=10&limit=10`
     })
 
     expect(response2.result).toHaveProperty('total', response1.result.total)
     expect(response2.result).toHaveProperty('page', 2)
+    expect(response2.result).toHaveProperty('offset', 10)
     expect(response2.result).toHaveProperty('limit', 10)
     expect(response2.result).toHaveProperty('collection')
 

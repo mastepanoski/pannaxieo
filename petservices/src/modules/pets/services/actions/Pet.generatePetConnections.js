@@ -48,7 +48,7 @@ module.exports = ({
             elapsedTime: DEFAULT_TIME_ELAPSED * 3
           }
         },
-        page: 1,
+        offset: 0,
         limit: 1
       })
 
@@ -75,7 +75,7 @@ module.exports = ({
           }
         },
         limit: TOTAL_CONNECTING_PETS,
-        page: 1
+        offset: 0
       })
 
       if (nNcp && nNcp.total) {
@@ -92,7 +92,7 @@ module.exports = ({
 
           const connPage = await petConnRepository.find({
             ...connId,
-            page: 1,
+            offset: 0,
             limit: 1
           })
 

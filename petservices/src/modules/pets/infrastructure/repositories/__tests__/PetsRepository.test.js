@@ -113,7 +113,7 @@ describe('Testing PetsRepository', () => {
       })
 
       expect(page).toHaveProperty('total', 1)
-      expect(page).toHaveProperty('page', 1)
+      expect(page).toHaveProperty('offset', 0)
       expect(page).toHaveProperty('limit', 1)
 
       const {
@@ -166,7 +166,7 @@ describe('Testing PetsRepository', () => {
       })
 
       expect(page).toHaveProperty('total', 0)
-      expect(page).toHaveProperty('page', 1)
+      expect(page).toHaveProperty('offset', 0)
       expect(page).toHaveProperty('limit', 1)
       expect(page).toHaveProperty('collection', [])
     }
@@ -235,7 +235,7 @@ describe('Testing PetsRepository', () => {
     })
 
     expect(page).toHaveProperty('total', 1)
-    expect(page).toHaveProperty('page', 1)
+    expect(page).toHaveProperty('offset', 0)
     expect(page).toHaveProperty('limit', 1)
     expect(page.collection[0]).toHaveProperty('id', modPet.id)
     expect(page.collection[0]).toHaveProperty('name', modPet.name)
@@ -264,12 +264,12 @@ describe('Testing PetsRepository', () => {
     const currentLimit = 5
 
     const page1 = await petRepository.find({
-      page: 1,
+      offset: 0,
       limit: currentLimit
     })
 
     const page2 = await petRepository.find({
-      page: 2,
+      offset: currentLimit,
       limit: currentLimit
     })
 
@@ -277,8 +277,8 @@ describe('Testing PetsRepository', () => {
     expect(page2).toHaveProperty('total', page1.total)
     expect(page1).toHaveProperty('limit', currentLimit)
     expect(page2).toHaveProperty('limit', currentLimit)
-    expect(page1).toHaveProperty('page', 1)
-    expect(page2).toHaveProperty('page', 2)
+    expect(page1).toHaveProperty('offset', 0)
+    expect(page2).toHaveProperty('offset', currentLimit)
 
     for (let idx = 0; idx < page1.collection; idx++) {
       expect(page1.collection[idx].id).not.toEqual(page2.collection[idx].id)
@@ -288,15 +288,16 @@ describe('Testing PetsRepository', () => {
     expect(page2.collection.length).toEqual(currentLimit)
 
     const lastPagePlusOne = paginator.calculateTotalPages(page1.total, currentLimit) + 1
+    const lastOffset = (lastPagePlusOne - 1) * currentLimit
 
     const pageMoreThanLast = await petRepository.find({
-      page: lastPagePlusOne,
+      offset: lastOffset,
       limit: currentLimit
     })
 
     expect(pageMoreThanLast).toHaveProperty('total', page1.total)
     expect(pageMoreThanLast).toHaveProperty('limit', currentLimit)
-    expect(pageMoreThanLast).toHaveProperty('page', lastPagePlusOne)
+    expect(pageMoreThanLast).toHaveProperty('offset', lastOffset)
     expect(pageMoreThanLast).toHaveProperty('collection', [])
   })
 

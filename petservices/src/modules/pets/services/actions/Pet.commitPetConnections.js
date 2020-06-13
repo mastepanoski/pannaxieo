@@ -40,7 +40,7 @@ module.exports = ({
     const petPage = await petRepository.find({
       id: mainProfileId,
       pet_state: CONNECTING_PET_STATE,
-      page: 1,
+      offset: 0,
       limit: 1
     })
 

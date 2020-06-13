@@ -107,7 +107,7 @@ describe('Testing makeFeatureProfile', () => {
     const pageBefore = await petRepository.find({
       pet_state: PROFILING_PET_STATE,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     expect(pageBefore.total).toBeGreaterThan(0)
@@ -128,13 +128,13 @@ describe('Testing makeFeatureProfile', () => {
       pet_state: PROFILED_PET_STATE,
       id: pageBefore.collection[0].id,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     const pageAfterC = await petRepository.find({
       pet_state: PROFILING_PET_STATE,
       limit: 1,
-      page: 1
+      offset: 0
     })
 
     expect(pageAfter.total).toEqual(1)
