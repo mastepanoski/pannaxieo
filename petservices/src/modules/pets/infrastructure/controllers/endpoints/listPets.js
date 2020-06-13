@@ -29,6 +29,7 @@ module.exports = ({
     acceptQuery([
       identityParamMap('id'),
       identityParamMap('pet_type'),
+      identityParamMap('offset'),
       identityParamMap('page'),
       identityParamMap('limit'),
       identityParamMap('pet_state'),

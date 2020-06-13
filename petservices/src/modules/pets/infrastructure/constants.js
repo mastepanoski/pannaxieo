@@ -31,6 +31,10 @@ const SENT_PET_CONN_STATE = 'sent'
 const RESOLVED_PET_CONN_STATE = 'resolved'
 const DISCARDED_PET_CONN_STATE = 'discarded'
 
+/* Connection Ops */
+const MATCH_CONN = 'match'
+const DISCARD_CONN = 'discard'
+
 module.exports = Object.freeze({
   DRAFTED_PET_STATE,
   COMMITTED_PET_STATE,
@@ -51,6 +55,12 @@ module.exports = Object.freeze({
   BUILT_PET_CONN_STATE,
   DISCARDED_PET_CONN_STATE,
   SENT_PET_CONN_STATE,
+  MATCH_CONN,
+  DISCARD_CONN,
+  VALID_CONN_OPS: [
+    MATCH_CONN,
+    DISCARD_CONN
+  ],
   VALID_PET_STATES: [
     DRAFTED_PET_STATE,
     COMMITTED_PET_STATE,
