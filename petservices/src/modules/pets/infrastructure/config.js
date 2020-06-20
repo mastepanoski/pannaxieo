@@ -2,6 +2,7 @@
 
 const moduleFactory = require('@quickwire/moduledef/moduleFactory')
 const PetsRepository = require('./repositories/PetsRepository')
+const PetConnsRepository = require('./repositories/PetConnsRepository')
 const PetsProvider = require('../services/PetsProvider')
 const PetsRestController = require('./controllers/PetsRestController')
 
@@ -20,6 +21,7 @@ module.exports = moduleFactory({
 
     setupCtx.context.addDependency('PetsProvider', PetsProvider({
       petRepository: PetsRepository.build(setupCtx.context),
+      petConnRepository: PetConnsRepository.build(setupCtx.context),
       imageFileRepository,
       petClassifierProvider,
       userProvider
