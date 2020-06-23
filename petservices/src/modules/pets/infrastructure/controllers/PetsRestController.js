@@ -3,6 +3,7 @@
 const defineListPets = require('./endpoints/listPets')
 const defineCreatePet = require('./endpoints/createPet')
 const defineCommitPet = require('./endpoints/commitPet')
+const defineListCandidates = require('./endpoints/candidates')
 
 module.exports = {
   setup: ({
@@ -18,6 +19,10 @@ module.exports = {
       defineEndpoint
     })
     defineCommitPet({
+      context,
+      defineEndpoint
+    })
+    defineListCandidates({
       context,
       defineEndpoint
     })

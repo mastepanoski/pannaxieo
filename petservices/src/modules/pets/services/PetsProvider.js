@@ -7,6 +7,7 @@ const commit = require('./actions/Pet.commit')
 const list = require('./actions/Pet.list')
 const remove = require('./actions/Pet.remove')
 const candidateOp = require('./actions/candidates/Candidate.op')
+const candidateList = require('./actions/candidates/Candidate.list')
 
 module.exports = function ({
   petRepository,
@@ -46,6 +47,11 @@ module.exports = function ({
     }),
     candidates: {
       executeOp: candidateOp({
+        petRepository,
+        petConnRepository,
+        imageFileRepository
+      }),
+      list: candidateList({
         petRepository,
         petConnRepository,
         imageFileRepository

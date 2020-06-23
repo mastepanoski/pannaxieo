@@ -51,7 +51,7 @@ module.exports = ({
     }
 
     return new Promise((resolve, reject) => {
-      petProvider.list(inputDTO).on(
+      petProvider.candidates.list(inputDTO).on(
         SERVICE_SUCCESS, petsPage => {
           if (petListDTOSpec.validate(petsPage)) {
             resolve(responseBuilder.makeSuccess(petsPage))

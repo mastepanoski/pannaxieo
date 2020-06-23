@@ -17,7 +17,8 @@ module.exports = ({
   pet_state: petState = null,
   user_uid: userUid = null,
   user_profile_id: userProfileId = null,
-  page = 1,
+  offset = 0,
+  page = null,
   limit = 10
 }) => {
   return actionFactory(async () => {
@@ -29,6 +30,7 @@ module.exports = ({
       if (!userPage || !userPage.total) {
         return {
           total: 0,
+          offset,
           page,
           limit,
           collection: []
@@ -44,6 +46,7 @@ module.exports = ({
       profile_type: profileType,
       pet_state: petState,
       user_profile_id: userProfileId,
+      offset,
       page,
       limit
     })
