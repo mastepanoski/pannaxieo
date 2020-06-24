@@ -9,6 +9,7 @@ const CONNECTING_PET_STATE = 'connecting'
 const CONNECTED_PET_STATE = 'connected'
 const RESOLVED_PET_STATE = 'resolved'
 const REMOVED_PET_STATE = 'removed'
+const CONFIRMING_MATCHING_STATE = 'confirming_matching_state'
 
 /* Profile Types */
 const LOSTPET_PROF_TYPE = 'lostpet'
@@ -82,7 +83,8 @@ module.exports = Object.freeze({
     CONNECTING_PET_STATE,
     CONNECTED_PET_STATE,
     RESOLVED_PET_STATE,
-    REMOVED_PET_STATE
+    REMOVED_PET_STATE,
+    CONFIRMING_MATCHING_STATE
   ],
   VALID_PET_PROFILE_TYPES: [
     LOSTPET_PROF_TYPE,

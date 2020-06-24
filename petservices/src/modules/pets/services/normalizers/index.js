@@ -1,6 +1,22 @@
 'use strict'
 
 module.exports = {
+  normalizeConn: ({
+    /* eslint camelcase: off */
+    lost_pet_id,
+    found_pet_id,
+    c_state,
+    distance,
+    created_at,
+    updated_at
+  }) => ({
+    lost_pet_id,
+    found_pet_id,
+    c_state,
+    distance,
+    created_at,
+    updated_at
+  }),
   normalizePet: imageFileRepository => async ({
     /* eslint camelcase: off */
     image_file_id,
