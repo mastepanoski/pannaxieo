@@ -22,7 +22,7 @@ module.exports = ({
 }) => async petConn => {
   // Check that only a pet connection with a 'SENT' state can be matched.
   if (petConn.c_state === SENT_PET_CONN_STATE) {
-    // START CHECK: If both profiled are in a 'connected state'...
+    // START CHECK: If both profiles are in a 'connected state'...
     const pets = await petRepository.find({
       ids: [petConn.lost_pet_id, petConn.found_pet_id]
     })
