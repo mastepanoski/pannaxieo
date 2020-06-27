@@ -6,15 +6,12 @@ const {
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
-  normalizeConn
-} = require('../../normalizers')
-
-const {
   MATCH_CONN,
-  SENT_PET_CONN_STATE,
-  RESOLVED_PET_CONN_STATE,
-  CONFIRMING_MATCHING_STATE
-} = require('../../constants')
+  DISCARD_CONN,
+  UNDO_MATCH_CONN,
+  CONFIRM_MATCHING_CONN,
+  CONFIRM_DISCARD_CONN
+} = require('../../../infrastructure/constants')
 
 module.exports = ({
   petRepository,
@@ -23,27 +20,30 @@ module.exports = ({
   lost_pet_id: lostPetId,
   found_pet_id: foundPetId
 }) => {
-  const handleMatch = async petConn => {
-    if (petConn.c_state === SENT_PET_CONN_STATE) {
-      await petConnRepository.updateState({
-        lost_pet_id: lostPetId,
-        found_pet_id: foundPetId,
-        c_state: RESOLVED_PET_CONN_STATE
-      })
-      await petRepository.updateState({
-        id: lostPetId,
-        pet_state: CONFIRMING_MATCHING_STATE
-      })
-      await petRepository.updateState({
-        id: foundPetId,
-        pet_state: CONFIRMING_MATCHING_STATE
-      })
-    } else if (petConn.c_state !== RESOLVED_PET_CONN_STATE) {
-      triggerValidationError(`The pet connection cannot be matched, because it has the state: ${petConn.c_state}`)
-    }
+  const handleMatch = require({
+    petRepository,
+    petConnRepository
+  })
 
-    return normalizeConn(petConn)
-  }
+  const handleDiscard = require({
+    petRepository,
+    petConnRepository
+  })
+
+  const handleUndoMatch = require({
+    petRepository,
+    petConnRepository
+  })
+
+  const handleConfirmMatching = require({
+    petRepository,
+    petConnRepository
+  })
+
+  const handleConfirmDiscard = require({
+    petRepository,
+    petConnRepository
+  })
 
   return actionFactory(async () => {
     const connPage = await petConnRepository.find({
@@ -58,6 +58,14 @@ module.exports = ({
     switch (action.toLowerCase()) {
       case MATCH_CONN:
         return handleMatch(connPage.collection[0])
+      case DISCARD_CONN:
+        return handleDiscard(connPage.collection[0])
+      case UNDO_MATCH_CONN:
+        return handleUndoMatch(connPage.collection[0])
+      case CONFIRM_MATCHING_CONN:
+        return handleConfirmMatching(connPage.collection[0])
+      case CONFIRM_DISCARD_CONN:
+        return handleConfirmDiscard(connPage.collection[0])
       default:
         return null
     }
