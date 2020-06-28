@@ -8,6 +8,7 @@ const list = require('./actions/Pet.list')
 const remove = require('./actions/Pet.remove')
 const candidateOp = require('./actions/candidates/Candidate.op')
 const candidateList = require('./actions/candidates/Candidate.list')
+const matchedList = require('./actions/candidates/Candidate.matchedList')
 
 module.exports = function ({
   petRepository,
@@ -51,6 +52,11 @@ module.exports = function ({
         petConnRepository
       }),
       list: candidateList({
+        petRepository,
+        petConnRepository,
+        imageFileRepository
+      }),
+      matchedList: matchedList({
         petRepository,
         petConnRepository,
         imageFileRepository

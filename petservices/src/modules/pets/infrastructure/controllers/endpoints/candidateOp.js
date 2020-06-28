@@ -31,8 +31,8 @@ module.exports = ({
     inputDTO: candidateOpDTOSpec,
     outputDTO: petConnDTOSpec,
     info: {
-      description: 'Endpoint to commit an existing pet profile',
-      notes: ['This endpoint allows to commit an existing profile providing additional profiling data'],
+      description: 'Endpoint to match/unmatch/discard/confirm matching/confirm discards over two pet profiles',
+      notes: ['This endpoint allows to execute operation over pet profile connections'],
       tags: ['api', 'pets', 'profiles']
     }
   }), async ({
