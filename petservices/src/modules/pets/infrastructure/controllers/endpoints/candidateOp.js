@@ -26,14 +26,14 @@ module.exports = ({
     acceptParams([
       fromUrlToDTOParam('lostPetId', 'lost_pet_id')
     ]),
-    acceptBody(Object.keys(petConnDTOSpec.schema).filter(key => key !== 'lost_pet_id').map(identityParamMap))
+    acceptBody(Object.keys(candidateOpDTOSpec.schema).filter(key => key !== 'lost_pet_id').map(identityParamMap))
   )({
     inputDTO: candidateOpDTOSpec,
     outputDTO: petConnDTOSpec,
     info: {
-      description: 'Endpoint to execute an action over two candidates (lost-found)',
-      notes: ['This endpoint allows to match/discard/undo a relationship over two candidates'],
-      tags: ['api', 'pets']
+      description: 'Endpoint to commit an existing pet profile',
+      notes: ['This endpoint allows to commit an existing profile providing additional profiling data'],
+      tags: ['api', 'pets', 'profiles']
     }
   }), async ({
     inputDTO,
@@ -57,11 +57,11 @@ module.exports = ({
     return new Promise((resolve, reject) => {
       petProvider.candidates.executeOp(inputDTO.action, {
         lost_pet_id: inputDTO.lost_pet_id,
-        found_pet_id: inputDTO.candate_id
+        found_pet_id: inputDTO.candidate_id
       }).on(
-        SERVICE_SUCCESS, pet => {
-          if (petConnDTOSpec.validate(pet)) {
-            resolve(responseBuilder.makeSuccess(pet))
+        SERVICE_SUCCESS, petConn => {
+          if (petConnDTOSpec.validate(petConn)) {
+            resolve(responseBuilder.makeSuccess(petConn))
           } else {
             reject(responseBuilder.makeImplementationError(BAD_OUTPUT_DTO))
           }

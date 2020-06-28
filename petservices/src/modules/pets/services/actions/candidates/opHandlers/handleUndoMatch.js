@@ -21,7 +21,7 @@ module.exports = ({
 }) => async petConn => {
   // Check that only a pet connection with a 'RESOLVED' state can be undone.
   if (petConn.c_state === RESOLVED_PET_CONN_STATE) {
-    // START CHECK: If both profiles are in a 'resolved state'...
+    // START CHECK: If both profiles are in the right state...
     const pets = await petRepository.find({
       ids: [petConn.lost_pet_id, petConn.found_pet_id]
     })
@@ -39,11 +39,9 @@ module.exports = ({
         lostPet = pets.collection[1]
       }
 
-      const validStates = [CONFIRMING_MATCHING_STATE]
-
       if (
-        validStates.indexOf(lostPet.pet_state.toLowerCase()) < 0 ||
-        validStates.indexOf(foundPet.pet_state.toLowerCase()) < 0
+        CONFIRMING_MATCHING_STATE !== lostPet.pet_state.toLowerCase() ||
+        CONFIRMING_MATCHING_STATE !== foundPet.pet_state.toLowerCase()
       ) {
         triggerValidationError(`The pet connection cannot be undone, because at least one of the pet profiles is not ready to be undone: ${petConn.c_state}`)
       }
@@ -65,7 +63,7 @@ module.exports = ({
       pet_state: CONNECTED_PET_STATE
     })
     // END UPDATE STATES
-  } else {
+  } else if (petConn.c_state !== CONFIRMED_DISCARD_CONN_STATE) {
     triggerValidationError(`The pet connection cannot be undone, because it has the state: ${petConn.c_state}`)
   }
 

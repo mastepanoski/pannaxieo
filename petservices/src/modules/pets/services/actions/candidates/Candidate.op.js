@@ -20,27 +20,27 @@ module.exports = ({
   lost_pet_id: lostPetId,
   found_pet_id: foundPetId
 }) => {
-  const handleMatch = require({
+  const handleMatch = require('./opHandlers/handleMatch')({
     petRepository,
     petConnRepository
   })
 
-  const handleDiscard = require({
+  const handleDiscard = require('./opHandlers/handleDiscard')({
     petRepository,
     petConnRepository
   })
 
-  const handleUndoMatch = require({
+  const handleUndoMatch = require('./opHandlers/handleUndoMatch')({
     petRepository,
     petConnRepository
   })
 
-  const handleConfirmMatching = require({
+  const handleConfirmMatching = require('./opHandlers/handleConfirmingMatching')({
     petRepository,
     petConnRepository
   })
 
-  const handleConfirmDiscard = require({
+  const handleConfirmDiscard = require('./opHandlers/handleConfirmDiscard')({
     petRepository,
     petConnRepository
   })

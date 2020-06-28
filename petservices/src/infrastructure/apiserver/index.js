@@ -2,6 +2,7 @@
 
 require('module-alias/register')
 
+const util = require('util')
 const Hapi = require('@hapi/hapi')
 const Inert = require('@hapi/inert')
 const Vision = require('@hapi/vision')
@@ -27,7 +28,7 @@ class ServerBuilder {
               throw err
             } else {
               // During development, log and respond with the full error.
-              console.error(err)
+              console.error('Error executing action: ' + util.inspect(err))
               throw err
             }
           }
