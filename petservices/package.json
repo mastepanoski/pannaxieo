@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/petservices",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Servicios Core de PAN",
   "main": "src/server.js",
   "private": true,
@@ -44,7 +44,7 @@
     "mysql2": "2.1.0",
     "query-string": "6.13.1",
     "ramda": "0.27.0",
-    "sequelize": "6.2.2",
+    "sequelize": "6.2.3",
     "sequelize-cli": "6.1.0",
     "sharp": "0.25.4",
     "uuid": "8.2.0",
