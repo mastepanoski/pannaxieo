@@ -15,8 +15,8 @@ const {
   identityParamMap
 } = require('@quickwire/moduledef/endpointBuilder')
 
-const petListDTOSpec = require('../../dto/PetListDTO')
-const petSearchDTOSpec = require('../../dto/CandidateSearchDTO')
+const candidateListDTOSpec = require('../../dto/CandidateListDTO')
+const candidateSearchDTOSpec = require('../../dto/CandidateSearchDTO')
 
 module.exports = ({
   context,
@@ -26,10 +26,10 @@ module.exports = ({
     acceptParams([
       fromUrlToDTOParam('lostPetId', 'lost_pet_id')
     ]),
-    acceptQuery(Object.keys(petSearchDTOSpec.schema).filter(key => key !== 'lost_pet_id').map(identityParamMap))
+    acceptQuery(Object.keys(candidateSearchDTOSpec.schema).filter(key => key !== 'lost_pet_id').map(identityParamMap))
   )({
-    inputDTO: petSearchDTOSpec,
-    outputDTO: petListDTOSpec,
+    inputDTO: candidateSearchDTOSpec,
+    outputDTO: candidateListDTOSpec,
     info: {
       description: 'Endpoint to get a candidates of found pets for a lost pet',
       notes: ['Get a page of candidates'],
@@ -53,7 +53,7 @@ module.exports = ({
     return new Promise((resolve, reject) => {
       petProvider.candidates.list(inputDTO).on(
         SERVICE_SUCCESS, petsPage => {
-          if (petListDTOSpec.validate(petsPage)) {
+          if (candidateListDTOSpec.validate(petsPage)) {
             resolve(responseBuilder.makeSuccess(petsPage))
           } else {
             reject(responseBuilder.makeImplementationError(BAD_OUTPUT_DTO))

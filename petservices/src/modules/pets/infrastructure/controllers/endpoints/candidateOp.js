@@ -16,7 +16,7 @@ const {
 } = require('@quickwire/moduledef/endpointBuilder')
 
 const candidateOpDTOSpec = require('../../dto/CandidateOpDTO')
-const petConnDTOSpec = require('../../dto/PetConnDTO')
+const candidateDTOSpec = require('../../dto/CandidateDTO')
 
 module.exports = ({
   context,
@@ -29,7 +29,7 @@ module.exports = ({
     acceptBody(Object.keys(candidateOpDTOSpec.schema).filter(key => key !== 'lost_pet_id').map(identityParamMap))
   )({
     inputDTO: candidateOpDTOSpec,
-    outputDTO: petConnDTOSpec,
+    outputDTO: candidateDTOSpec,
     info: {
       description: 'Endpoint to match/unmatch/discard/confirm matching/confirm discards over two pet profiles',
       notes: ['This endpoint allows to execute operation over pet profile connections'],
@@ -60,7 +60,7 @@ module.exports = ({
         found_pet_id: inputDTO.candidate_id
       }).on(
         SERVICE_SUCCESS, petConn => {
-          if (petConnDTOSpec.validate(petConn)) {
+          if (candidateDTOSpec.validate(petConn)) {
             resolve(responseBuilder.makeSuccess(petConn))
           } else {
             reject(responseBuilder.makeImplementationError(BAD_OUTPUT_DTO))

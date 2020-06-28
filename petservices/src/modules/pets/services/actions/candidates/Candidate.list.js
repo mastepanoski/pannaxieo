@@ -3,7 +3,7 @@
 const actionFactory = require('@quickwire/moduledef/providerActionFactory')
 
 const {
-  normalizePet
+  normalizeCandidatePet
 } = require('../../normalizers')
 
 const {
@@ -49,7 +49,7 @@ module.exports = ({
     if (petPage.total) {
       petPage = {
         ...petPage,
-        collection: await Promise.all(petPage.collection.map(normalizePet(imageFileRepository)))
+        collection: await Promise.all(petPage.collection.map(normalizeCandidatePet(imageFileRepository, connPage.collection)))
       }
     }
 

@@ -15,34 +15,40 @@ const {
 
 module.exports = ({
   petRepository,
-  petConnRepository
+  petConnRepository,
+  imageFileRepository
 }) => (action, {
   lost_pet_id: lostPetId,
   found_pet_id: foundPetId
 }) => {
   const handleMatch = require('./opHandlers/handleMatch')({
     petRepository,
-    petConnRepository
+    petConnRepository,
+    imageFileRepository
   })
 
   const handleDiscard = require('./opHandlers/handleDiscard')({
     petRepository,
-    petConnRepository
+    petConnRepository,
+    imageFileRepository
   })
 
   const handleUndoMatch = require('./opHandlers/handleUndoMatch')({
     petRepository,
-    petConnRepository
+    petConnRepository,
+    imageFileRepository
   })
 
   const handleConfirmMatching = require('./opHandlers/handleConfirmingMatching')({
     petRepository,
-    petConnRepository
+    petConnRepository,
+    imageFileRepository
   })
 
   const handleConfirmDiscard = require('./opHandlers/handleConfirmDiscard')({
     petRepository,
-    petConnRepository
+    petConnRepository,
+    imageFileRepository
   })
 
   return actionFactory(async () => {

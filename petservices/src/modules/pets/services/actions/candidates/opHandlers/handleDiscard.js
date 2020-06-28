@@ -5,7 +5,7 @@ const {
 } = require('@quickwire/moduledef/normalizeError')
 
 const {
-  normalizeConn
+  normalizeCandidatePet
 } = require('../../../normalizers')
 
 const {
@@ -17,7 +17,8 @@ const {
 
 module.exports = ({
   petRepository,
-  petConnRepository
+  petConnRepository,
+  imageFileRepository
 }) => async petConn => {
   // Check that only a pet connection with a 'SENT' state can be discarded.
   if (petConn.c_state === SENT_PET_CONN_STATE) {
@@ -69,5 +70,5 @@ module.exports = ({
     triggerValidationError(`The pet connection cannot be discarded, because it has the state: ${petConn.c_state}`)
   }
 
-  return normalizeConn(petConn)
+  return normalizeCandidatePet(imageFileRepository, [petConn])
 }

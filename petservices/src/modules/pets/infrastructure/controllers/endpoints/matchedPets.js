@@ -15,7 +15,7 @@ const {
   identityParamMap
 } = require('@quickwire/moduledef/endpointBuilder')
 
-const petConnListDTOSpec = require('../../dto/PetConnListDTO')
+const candidateListDTOSpec = require('../../dto/CandidateListDTO')
 const matchedPetSearchDTOSpec = require('../../dto/MatchedPetSearchDTO')
 
 module.exports = ({
@@ -30,7 +30,7 @@ module.exports = ({
     acceptQuery(Object.keys(matchedPetSearchDTOSpec.schema).filter(key => ['id', 'profile_type'].indexOf(key) < 0).map(identityParamMap))
   )({
     inputDTO: matchedPetSearchDTOSpec,
-    outputDTO: petConnListDTOSpec,
+    outputDTO: candidateListDTOSpec,
     info: {
       description: 'Endpoint to get a matched pet list',
       notes: ['Get a page of matched pets (resolved or confirmed matching)'],
@@ -54,7 +54,7 @@ module.exports = ({
     return new Promise((resolve, reject) => {
       petProvider.candidates.matchedList(inputDTO).on(
         SERVICE_SUCCESS, petConnsPage => {
-          if (petConnListDTOSpec.validate(petConnsPage)) {
+          if (candidateListDTOSpec.validate(petConnsPage)) {
             resolve(responseBuilder.makeSuccess(petConnsPage))
           } else {
             reject(responseBuilder.makeImplementationError(BAD_OUTPUT_DTO))

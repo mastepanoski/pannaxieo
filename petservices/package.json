@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/petservices",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Servicios Core de PAN",
   "main": "src/server.js",
   "private": true,

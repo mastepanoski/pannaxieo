@@ -49,7 +49,8 @@ module.exports = function ({
     candidates: {
       executeOp: candidateOp({
         petRepository,
-        petConnRepository
+        petConnRepository,
+        imageFileRepository
       }),
       list: candidateList({
         petRepository,
