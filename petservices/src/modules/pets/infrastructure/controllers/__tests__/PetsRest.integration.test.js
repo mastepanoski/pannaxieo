@@ -40,7 +40,7 @@ jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
 
 jest.mock('axios')
 
-describe('Testing PetRestController End-to-End', () => {
+describe('Testing PetRestController Integration', () => {
   let requestServer = null
   const pets = []
   const extraUsers = []

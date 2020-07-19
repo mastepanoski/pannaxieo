@@ -80,11 +80,11 @@ module.exports = {
 
       if (!useSpecialFilter) {
         if (lostPetId) {
-          opts = prepareConds(opts, 'lost_pet_id', Op.eq, lostPetId.toLowerCase())
+          opts = prepareConds(opts, 'lost_pet_id', Op.eq, `${lostPetId}`.toLowerCase())
         }
 
         if (foundPetId) {
-          opts = prepareConds(opts, 'found_pet_id', Op.eq, foundPetId.toLowerCase())
+          opts = prepareConds(opts, 'found_pet_id', Op.eq, `${foundPetId}`.toLowerCase())
         }
 
         if (cState) {

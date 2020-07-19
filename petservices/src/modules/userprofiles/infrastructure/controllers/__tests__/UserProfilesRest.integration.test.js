@@ -17,7 +17,7 @@ const PAGESIZE = 10
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
 
-describe('Testing UserProfilesRestController End-to-End', () => {
+describe('Testing UserProfilesRestController Integration', () => {
   let requestServer = null
   let users = null
   const extraUsers = []

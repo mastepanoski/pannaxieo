@@ -16,7 +16,7 @@ const chatDataSet = require('../__fixtures__/chatDataSet.fixtures')({
 
 jasmine.DEFAULT_TIMEOUT_INTERVAL = 60000
 
-describe('Testing ChatsRestController End-to-End', () => {
+describe('Testing ChatsRestController Integration', () => {
   let requestServer = null
   let chatDS = null
 

@@ -62,6 +62,11 @@ module.exports = ({
           const sScore = parseFloat(scoreItem.score)
 
           if (sScore <= DISCARD_SCORE) {
+            console.log('updateConn ' + JSON.stringify({
+              ...connId,
+              s_score: sScore,
+              c_state: BUILT_PET_CONN_STATE
+            }))
             await petConnRepository.update({
               ...connId,
               s_score: sScore,

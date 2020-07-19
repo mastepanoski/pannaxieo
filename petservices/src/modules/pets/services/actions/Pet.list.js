@@ -31,7 +31,7 @@ module.exports = ({
         return {
           total: 0,
           offset,
-          page,
+          page: page || 1,
           limit,
           collection: []
         }
