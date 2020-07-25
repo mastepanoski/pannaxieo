@@ -148,7 +148,7 @@ describe('Testing notifyPossibleMatches', () => {
     })
 
     for (const currentPet of petsPage.collection) {
-      const currentIdAttr = 'lost_pet_id'
+      const currentIdAttr = `${currentPet.profile_type === LOSTPET_PROF_TYPE ? 'lost' : 'found'}_pet_id`
 
       const pageRelatedConn = await petConnRepository.find({
         [currentIdAttr]: currentPet.id,
@@ -160,7 +160,7 @@ describe('Testing notifyPossibleMatches', () => {
       await cPCTask.execute({
         main_profile_id: currentPet.id,
         linkScores: pageRelatedConn.collection.map(conn => ({
-          profile_id: conn.found_pet_id,
+          profile_id: conn[`${currentPet.profile_type === LOSTPET_PROF_TYPE ? 'found' : 'lost'}_pet_id`],
           score: faker.random.number({
             min: 0,
             max: 20

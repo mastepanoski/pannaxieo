@@ -174,23 +174,23 @@ const generateAndCommitConnections = async ({ pets }) => {
   const cPCTask = commitPetConnections(config)
 
   await cPCTask.execute({
-    main_profile_id: pets[2].id,
+    main_profile_id: pets[0].id,
     linkScores: [{
-      profile_id: pets[0],
+      profile_id: pets[2].id,
       score: 0.2
     }, {
-      profile_id: pets[1],
+      profile_id: pets[3].id,
       score: 0.8
     }]
   })
 
   await cPCTask.execute({
-    main_profile_id: pets[3].id,
+    main_profile_id: pets[1].id,
     linkScores: [{
-      profile_id: pets[0],
+      profile_id: pets[2].id,
       score: 0.7
     }, {
-      profile_id: pets[1],
+      profile_id: pets[3].id,
       score: 0.1
     }]
   })
@@ -199,6 +199,7 @@ const generateAndCommitConnections = async ({ pets }) => {
 describe('Testing CandidatesRestController Integration', () => {
   let requestServer = null
   let extraUsers = null
+  let dogs = null
 
   beforeAll(async () => {
     requestServer = await buildRequestServer()
@@ -207,15 +208,11 @@ describe('Testing CandidatesRestController Integration', () => {
       requestServer,
       total: 4
     })
-  })
 
-  it('It should get a list of candidates through the endpoint: /candidates/{lostPetId} [GET]', async () => {
-    const dogs = await precommitAndCommitDifferentAndEqualDogs({
+    dogs = await precommitAndCommitDifferentAndEqualDogs({
       requestServer,
       users: extraUsers
     })
-
-    console.log('DOGS: ' + JSON.stringify(dogs))
 
     await profileAndCommitPets({
       pets: dogs
@@ -224,18 +221,25 @@ describe('Testing CandidatesRestController Integration', () => {
     await generateAndCommitConnections({
       pets: dogs
     })
+  })
 
+  it('It should get a list of candidates through the endpoint: /candidates/{lostPetId} [GET]', async () => {
     const nTask = notifyPossibleMatches(config)
 
     await nTask.execute()
 
-    const results = dogs.filter(dog => dog.profile_type === LOSTPET_PROF_TYPE).map(async dog => {
+    const results = dogs.filter(dog => dog.profile_type === LOSTPET_PROF_TYPE).map(async (dog, idx) => {
       const response1 = await requestServer.doGET({
         endpoint: `/candidates/${dog.id}`
       })
 
       expect(response1.result).toHaveProperty('collection')
       expect(response1.result.collection.length).toBeGreaterThan(0)
+      expect(response1.result.collection[0].pet.id).toEqual(dogs[idx === 0 ? 2 : 3].id)
+      expect(response1.result.collection[0]).toHaveProperty('c_state')
+      expect(response1.result.collection[0]).toHaveProperty('distance')
+      expect(response1.result.collection[0]).toHaveProperty('updated_at')
+      expect(response1.result.collection[0]).toHaveProperty('created_at')
     })
 
     await Promise.all(results)
