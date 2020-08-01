@@ -20,7 +20,9 @@ const {
   DOG_PET_TYPE,
   LOSTPET_PROF_TYPE,
   FOUNDPET_PROF_TYPE,
-  FEATURING_OK
+  FEATURING_OK,
+  MATCH_CONN,
+  CONFIRM_MATCHING_CONN
 } = require('../../constants')
 
 const {
@@ -243,5 +245,49 @@ describe('Testing CandidatesRestController Integration', () => {
     })
 
     await Promise.all(results)
+  })
+
+  it('It should match two candidates through the endpoint: /candidates/{lostPetId} [PUT]', async () => {
+    const response1 = await requestServer.doPUT({
+      endpoint: `/candidates/${dogs[0].id}`,
+      body: {
+        action: MATCH_CONN,
+        candidate_id: dogs[2].id
+      }
+    })
+
+    expect(response1.result).toHaveProperty('pet')
+    expect(response1.result).toHaveProperty('c_state')
+    expect(response1.result).toHaveProperty('distance')
+    expect(response1.result).toHaveProperty('updated_at')
+    expect(response1.result).toHaveProperty('created_at')
+  })
+
+  it('It should confirm a matching between two candidates through the endpoint: /candidates/{lostPetId} [PUT]', async () => {
+    const response1 = await requestServer.doPUT({
+      endpoint: `/candidates/${dogs[0].id}`,
+      body: {
+        action: CONFIRM_MATCHING_CONN,
+        candidate_id: dogs[2].id
+      }
+    })
+
+    expect(response1.result).toHaveProperty('pet')
+    expect(response1.result).toHaveProperty('c_state')
+    expect(response1.result).toHaveProperty('distance')
+    expect(response1.result).toHaveProperty('updated_at')
+    expect(response1.result).toHaveProperty('created_at')
+
+    const response2 = await requestServer.doGET({
+      endpoint: `/matchedpets/${dogs[0].profile_type}/${dogs[0].id}`
+    })
+
+    expect(response2.result).toHaveProperty('collection')
+    expect(response2.result.collection.length).toBeGreaterThan(0)
+    expect(response2.result.collection[0].pet.id).toEqual(dogs[2].id)
+    expect(response2.result.collection[0]).toHaveProperty('c_state')
+    expect(response2.result.collection[0]).toHaveProperty('distance')
+    expect(response2.result.collection[0]).toHaveProperty('updated_at')
+    expect(response2.result.collection[0]).toHaveProperty('created_at')
   })
 })

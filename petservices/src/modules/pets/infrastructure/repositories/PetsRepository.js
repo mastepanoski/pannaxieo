@@ -199,6 +199,12 @@ module.exports = {
       id,
       pet_state: petState
     }) {
+      if (!petState) {
+        console.log('UPSSS ' + JSON.stringify({
+          id,
+          pet_state: petState
+        }))
+      }
       return this.update({
         id,
         pet_state: petState.toLowerCase()

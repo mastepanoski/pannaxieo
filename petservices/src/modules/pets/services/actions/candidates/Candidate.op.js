@@ -39,7 +39,7 @@ module.exports = ({
     imageFileRepository
   })
 
-  const handleConfirmMatching = require('./opHandlers/handleConfirmingMatching')({
+  const handleConfirmMatching = require('./opHandlers/handleConfirmMatching')({
     petRepository,
     petConnRepository,
     imageFileRepository

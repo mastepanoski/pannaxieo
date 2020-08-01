@@ -9,7 +9,7 @@ const CONNECTING_PET_STATE = 'connecting'
 const CONNECTED_PET_STATE = 'connected'
 const RESOLVED_PET_STATE = 'resolved'
 const REMOVED_PET_STATE = 'removed'
-const CONFIRMING_MATCHING_STATE = 'confirming_matching_state'
+const CONFIRMING_MATCHING_STATE = 'conf_matching'
 
 /* Profile Types */
 const LOSTPET_PROF_TYPE = 'lostpet'
@@ -31,15 +31,15 @@ const BUILT_PET_CONN_STATE = 'built'
 const SENT_PET_CONN_STATE = 'sent'
 const RESOLVED_PET_CONN_STATE = 'resolved'
 const DISCARDED_PET_CONN_STATE = 'discarded'
-const CONFIRMED_MATCHING_CONN_STATE = 'confirmed_matching'
-const CONFIRMED_DISCARD_CONN_STATE = 'confirmed_discard'
+const CONFIRMED_MATCHING_CONN_STATE = 'conf_matching'
+const CONFIRMED_DISCARD_CONN_STATE = 'conf_discard'
 
 /* Connection Ops */
 const MATCH_CONN = 'match'
 const DISCARD_CONN = 'discard'
 const UNDO_MATCH_CONN = 'undo_match'
-const CONFIRM_MATCHING_CONN = 'confirm_matching'
-const CONFIRM_DISCARD_CONN = 'confirm_discard'
+const CONFIRM_MATCHING_CONN = 'conf_matching'
+const CONFIRM_DISCARD_CONN = 'conf_discard'
 
 module.exports = Object.freeze({
   DRAFTED_PET_STATE,
@@ -50,6 +50,7 @@ module.exports = Object.freeze({
   CONNECTED_PET_STATE,
   RESOLVED_PET_STATE,
   REMOVED_PET_STATE,
+  CONFIRMING_MATCHING_STATE,
   LOSTPET_PROF_TYPE,
   FOUNDPET_PROF_TYPE,
   DOG_PET_TYPE,
@@ -63,6 +64,7 @@ module.exports = Object.freeze({
   SENT_PET_CONN_STATE,
   CONFIRMED_MATCHING_CONN_STATE,
   CONFIRMED_DISCARD_CONN_STATE,
+  RESOLVED_PET_CONN_STATE,
   MATCH_CONN,
   DISCARD_CONN,
   UNDO_MATCH_CONN,

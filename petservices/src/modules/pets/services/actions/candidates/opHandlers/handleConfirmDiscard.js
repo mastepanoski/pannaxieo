@@ -70,6 +70,8 @@ module.exports = ({
   } else if (petConn.c_state !== CONFIRMED_DISCARD_CONN_STATE) {
     triggerValidationError(`The pet connection cannot be 'a sure discard', because it has the state: ${petConn.c_state}`)
   }
-
-  return normalizeCandidatePet(imageFileRepository, [petConn])
+  const petPage = await petRepository.find({
+    id: petConn.lost_pet_id
+  })
+  return normalizeCandidatePet(imageFileRepository, [petConn])(petPage.collection[0])
 }
