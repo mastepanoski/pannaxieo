@@ -43,7 +43,7 @@ module.exports = ({
     }
 
     let petPage = await petRepository.find({
-      ids: connPage.collection.map(pet => `${(profileType === LOSTPET_PROF_TYPE ? 'found' : 'lost')}_pet_id`),
+      ids: connPage.collection.map(pet => pet[`${(profileType === LOSTPET_PROF_TYPE ? 'found' : 'lost')}_pet_id`]),
       offset,
       page,
       limit
