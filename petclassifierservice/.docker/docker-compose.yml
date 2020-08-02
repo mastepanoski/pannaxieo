@@ -1,0 +1,10 @@
+version: '3.7'
+services:
+  petclassifierservice:
+    build: ../
+    ports:
+      - "5001:5001"
+    restart: "always"
+    volumes:
+      - ../imagestoretrain:/usr/src/app/imagestoretrain
+      - ../classifier/tf_files:/usr/src/app/classifier/tf_files

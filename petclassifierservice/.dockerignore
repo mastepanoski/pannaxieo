@@ -1,8 +1,11 @@
 .pytest_cache
 __tests__
 _env.default
-.env
+Dockerfile
 README.md
-imagestoretraing/*
 .gitignore
 .git
+.docker
+.vscode
+classifier/tf_files/*
+imagestoretrain/*

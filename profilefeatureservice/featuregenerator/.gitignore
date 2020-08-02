@@ -1,3 +1,5 @@
-published_features
+published_features/*
+.pytest_cache
+.vscode
 .env
 .env.test

@@ -1,0 +1,11 @@
+.pytest_cache
+__tests__
+_env.default
+Dockerfile
+README.md
+.gitignore
+.git
+.docker
+.vscode
+featurer/tf_files/*
+published_features/*
