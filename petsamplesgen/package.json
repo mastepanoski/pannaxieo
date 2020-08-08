@@ -1,0 +1,75 @@
+{
+  "name": "@naxieo/petsamplesgen",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "description": "This project was created to allow load samples on the platform to execute e2e testing",
+  "author": "Naxieo Team",
+  "contributors": [
+    "Mauro Stepanoski <mastepanoski@gmail.com>",
+    "Leandro Lezcando <leandro.c.lezcano@gmail.com>"
+  ],
+  "license": "EULA",
+  "private": true,
+  "scripts": {
+    "lint": "standard --verbose | snazzy",
+    "lintdiff": "git diff --name-only --cached --relative | grep '\\.js$' | xargs standard | snazzy",
+    "fixcode": "standard --fix",
+    "cli": "export NODE_ENV=production || set NODE_ENV=production&& node ./src/index.js"
+  },
+  "dependencies": {
+    "axios": "^0.19.2",
+    "chalk": "^4.1.0",
+    "clear": "^0.1.0",
+    "figlet": "^1.5.0",
+    "firebase-admin": "^9.0.0",
+    "inquirer": "^7.3.3"
+  },
+  "devDependencies": {
+    "babel-eslint": "10.1.0",
+    "babel-preset-env": "^1.7.0",
+    "faker": "^4.1.0",
+    "form-data": "3.0.0",
+    "husky": "4.2.5",
+    "jest": "26.2.2",
+    "snazzy": "8.0.0",
+    "standard": "14.3.4",
+    "stream-to-promise": "3.0.0"
+  },
+  "standard": {
+    "parser": "babel-eslint",
+    "parserOptions": {
+      "ecmaFeatures": {
+        "jsx": false,
+        "esversion": 6
+      }
+    },
+    "env": {
+      "browser": false,
+      "node": true
+    },
+    "rules": {
+      "space-before-function-paren": "off",
+      "eqeqeq": "off"
+    },
+    "globals": [
+      "describe",
+      "it",
+      "fetch",
+      "navigator",
+      "__DEV__",
+      "XMLHttpRequest",
+      "FormData",
+      "React$Element"
+    ],
+    "ignore": [
+      "api",
+      "logs",
+      "node_modules"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run lint"
+    }
+  }
+}
