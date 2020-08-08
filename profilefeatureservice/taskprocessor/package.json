@@ -1,6 +1,6 @@
 {
   "name": "@naxieo/pantaskprocessor",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Procesador de tareas de PAN",
   "main": "server.js",
   "author": "mastepanoski@gmail.com",
@@ -24,7 +24,7 @@
   "devDependencies": {
     "faker": "^4.1.0",
     "husky": "4.2.5",
-    "jest": "26.1.0",
+    "jest": "26.2.2",
     "snazzy": "^8.0.0",
     "standard": "14.3.4"
   },
