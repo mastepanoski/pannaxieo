@@ -61,7 +61,9 @@ module.exports = config => [{
 
     const result = await inquirer.prompt(questions)
 
-    const userRepository = FBUserRepository.build(config)
+    const userRepository = FBUserRepository.build({
+      globalConfig: config
+    })
     const progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic)
 
     progressBar.start(MAX_PROGRESS_SIZE, 0)

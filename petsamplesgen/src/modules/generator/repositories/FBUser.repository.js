@@ -15,11 +15,11 @@ module.exports = {
     /**
      * @see: https://firebase.google.com/docs/auth/admin/manage-users?hl=es-419
      */
-    if (!fbAdmin.isMock && context.globalConfig.fb.serviceAccount) {
+    if (!fbAdmin.isMock && context.globalConfig.firebaseConfig.serviceAccount) {
       if (fbAdmin.apps.length === 0) {
         fbAdmin.initializeApp({
-          credential: fbAdmin.credential.cert(context.globalConfig.fb.serviceAccount),
-          databaseURL: context.globalConfig.fb.databaseURL
+          credential: fbAdmin.credential.cert(context.globalConfig.firebaseConfig.serviceAccount),
+          databaseURL: context.globalConfig.firebaseConfig.databaseURL
         })
       }
     } else {

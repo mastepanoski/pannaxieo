@@ -7,6 +7,7 @@ const figlet = require('figlet')
 const inquirer = require('inquirer')
 const path = require('path')
 const glob = require('glob')
+const config = require('./src/infrastructure/config')
 
 clear()
 
@@ -16,7 +17,7 @@ const cmds = glob.sync('**/cli/index.js', {
 })
 
 const commands = cmds.reduce((result, current) => {
-  const cmd = require(current)({})
+  const cmd = require(current)(config)
 
   return [
     ...result,
