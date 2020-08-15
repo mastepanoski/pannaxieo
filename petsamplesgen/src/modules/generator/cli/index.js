@@ -1,6 +1,5 @@
 'use strict'
 
-const moment = require('moment-timezone')
 const faker = require('faker')
 const Joi = require('joi')
 const inquirer = require('inquirer')
@@ -10,89 +9,126 @@ const chalk = require('chalk')
 const requester = require('../../../infrastructure/requester')
 const FBUserRepository = require('../repositories/FBUser.repository')
 
-const getARandomTimezone = () => {
-  const timezones = moment.tz.names()
-  return timezones[faker.random.number({
-    min: 0,
-    max: timezones.length - 1
-  })]
-}
+const {
+  getNewUser,
+  getImages,
+  getCities
+} = require('./fixture')
 
-const getNewUser = () => {
-  return {
-    id: faker.random.uuid(),
-    user_uid: faker.random.uuid(),
-    first_name: faker.name.firstName(),
-    last_name: faker.name.lastName(),
-    phone: faker.phone.phoneNumber(),
-    email: `${faker.internet.userName().toLowerCase()}@naxieotest.com`,
-    du: `${faker.random.number(40000000)}`,
-    timezone: getARandomTimezone(),
-    last_activity: faker.date.recent(),
-    enabled: faker.random.number() % 2 === 0,
-    created_at: faker.date.recent(),
-    updated_at: faker.date.recent()
-  }
-}
-
-const validInteger = Joi.number().integer().min(1)
+const validInteger = Joi.number().integer()
 
 const MAX_PROGRESS_SIZE = 100
+const MAX_LOSTPET_PERCENT = 30
+const TOTAL_MATCHES_PERCENT = 50
 
-module.exports = config => [{
-  name: 'Generate users, lost and found pets',
-  action: async () => {
-    const questions = [{
-      name: 'totalUsers',
-      type: 'number',
-      message: 'Enter the number of users to generate:',
-      validate: function (value) {
-        const done = this.async()
+module.exports = config => {
+  const images = getImages()
 
-        const { error } = validInteger.validate(value)
+  return [{
+    name: 'Generate users, lost and found pets',
+    action: async () => {
+      const questions = [{
+        name: 'totalUsers',
+        type: 'number',
+        message: `Enter the number of users to generate (1 - ${images.length}):`,
+        validate: function (value) {
+          const done = this.async()
 
-        if (!error) {
-          done(null, true)
-        } else {
-          done(new Error('Please enter an integer bigger than 0'), false)
+          const { error } = validInteger.min(1).max(images.length).validate(value)
+
+          if (!error) {
+            done(null, true)
+          } else {
+            done(new Error(`Please enter an integer bigger than 0 and less or equal to ${images.length}`), false)
+          }
         }
+      }, {
+        name: 'lostPetPercent',
+        type: 'number',
+        message: `Enter the percent of lost pet to generate (0 - ${MAX_LOSTPET_PERCENT}):`,
+        validate: function (value) {
+          const done = this.async()
+
+          const { error } = validInteger.min(0).max(MAX_LOSTPET_PERCENT).validate(value)
+
+          if (!error) {
+            done(null, true)
+          } else {
+            done(new Error(`Please enter an integer bigger than or equal to 0 and less or equal to ${MAX_LOSTPET_PERCENT}`), false)
+          }
+        }
+      }]
+
+      const result = await inquirer.prompt(questions)
+
+      const userRepository = FBUserRepository.build({
+        globalConfig: config
+      })
+
+      const progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic)
+
+      progressBar.start(MAX_PROGRESS_SIZE, 0)
+
+      const lostPetQuantity = Math.ceil((result.totalUsers * result.lostPetPercent) / 100)
+      const foundPetQuantity = result.totalUsers - lostPetQuantity
+      const totalMatchesQuantity = Math.ceil(foundPetQuantity * TOTAL_MATCHES_PERCENT / 100)
+
+      const cities = getCities()
+
+      for (let currentProgress = 0; currentProgress < result.totalUsers; currentProgress++) {
+        const mustBeLostPet = currentProgress < lostPetQuantity
+        const mustBeAMatch = currentProgress < (totalMatchesQuantity + lostPetQuantity)
+
+        const userData = getNewUser()
+
+        const savedFBUser = await userRepository.create({
+          email: userData.email,
+          displayName: `${userData.first_name} ${userData.last_name}`,
+          password: 'tesT_1_2_3_4_5',
+          emailVerified: true
+        })
+
+        const savedUser = await requester.doPOST({
+          endpoint: `${config.petServicesBaseURL}/userprofiles`,
+          body: {
+            name: savedFBUser.displayName,
+            user_uid: savedFBUser.uid,
+            address: faker.address.streetAddress(),
+            phone: faker.phone.phoneNumber()
+          }
+        })
+
+        const savedPet = await requester.doPOST({
+          endpoint: `/pets/${mustBeLostPet ? 'lostpet' : 'foundpet'}`,
+          body: {
+            user_profile_id: savedUser.id
+          },
+          files: [
+            images[mustBeLostPet || !mustBeAMatch ? currentProgress : currentProgress % lostPetQuantity]
+          ]
+        })
+
+        const committedBody = {
+          coords: mustBeLostPet || !mustBeAMatch ? cities[currentProgress % cities.length] : cities[(currentProgress % lostPetQuantity) % cities.length],
+          pet_type: savedPet.pet_type,
+          name: faker.name.firstName(),
+          desc: faker.lorem.sentence(),
+          user_profile_id: savedPet.user_profile.id,
+          notification_date: faker.date.recent()
+        }
+
+        await requester.doPUT({
+          endpoint: `/pets/${savedPet.profile_type}/${savedPet.id}`,
+          body: committedBody
+        })
+
+        progressBar.update(Math.ceil((currentProgress + 1.0) / result.totalUsers) * MAX_PROGRESS_SIZE)
       }
-    }]
 
-    const result = await inquirer.prompt(questions)
+      progressBar.stop()
 
-    const userRepository = FBUserRepository.build({
-      globalConfig: config
-    })
-    const progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic)
-
-    progressBar.start(MAX_PROGRESS_SIZE, 0)
-
-    for (let currentProgress = 0; currentProgress < result.totalUsers; currentProgress++) {
-      const userData = getNewUser()
-      const savedUser = await userRepository.create({
-        email: userData.email,
-        displayName: `${userData.first_name} ${userData.last_name}`,
-        password: 'tesT_1_2_3_4_5',
-        emailVerified: true
-      })
-
-      await requester.doPOST({
-        endpoint: `${config.petServicesBaseURL}/userprofiles`,
-        body: {
-          name: savedUser.displayName,
-          user_uid: savedUser.uid,
-          address: faker.address.streetAddress(),
-          phone: faker.phone.phoneNumber()
-        }
-      })
-
-      progressBar.update(Math.ceil((currentProgress + 1.0) / result.totalUsers) * MAX_PROGRESS_SIZE)
+      console.log(chalk.green('\nThe samples have been generated: '))
+      console.log(chalk.green('------------------------'))
     }
-
-    progressBar.stop()
-
-    console.log(chalk.green('\nThe samples have been generated: '))
-    console.log(chalk.green('------------------------'))
-  }
-}]
+  }]
+}
