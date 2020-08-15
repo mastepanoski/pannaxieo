@@ -55,16 +55,18 @@ const doEffect = method => async (
     payload = await streamToPromise(form)
   }
 
-  return axios({
+  const response = await axios({
     url: endpoint,
     method,
     data: payload,
     headers: reqHeaders
   })
+
+  return response.data
 }
 
 module.exports = Object.freeze({
-  doGET: (
+  doGET: async (
     {
       endpoint,
       headers = {}
@@ -79,15 +81,17 @@ module.exports = Object.freeze({
       ...headers
     }
 
-    return axios({
+    const response = await axios({
       url: endpoint,
       method: 'GET',
       headers: reqHeaders
     })
+
+    return response.data
   },
   doPOST: doEffect('POST'),
   doPUT: doEffect('PUT'),
-  doDELETE: ({
+  doDELETE: async ({
     endpoint,
     headers = {}
   }) => {
@@ -100,10 +104,12 @@ module.exports = Object.freeze({
       ...headers
     }
 
-    return axios({
+    const response = await axios({
       url: endpoint,
       method: 'DELETE',
       headers: reqHeaders
     })
+
+    return response.data
   }
 })

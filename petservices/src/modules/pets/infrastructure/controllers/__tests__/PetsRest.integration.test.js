@@ -69,7 +69,7 @@ describe('Testing PetRestController Integration', () => {
     }
   })
 
-  it('It should precommit a pet profile through the endpoint: /pets/{profileType}/users/{userProfileId} [POST]', async () => {
+  it('It should precommit a pet profile through the endpoint: /pets/{profileType} [POST]', async () => {
     const profileType = VALID_PET_PROFILE_TYPES[faker.random.number({
       min: 0,
       max: VALID_PET_PROFILE_TYPES.length - 1
