@@ -16,6 +16,6 @@ nbproject
 .env
 .env.*
 packages-lock*
-!.env.default.*
+!.env.default
 npm-debug.log
 serviceAccountKey.*
