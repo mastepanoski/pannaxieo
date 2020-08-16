@@ -1,6 +1,6 @@
 'use strict'
 
-const Joi = require('@hapi/joi')
+const Joi = require('joi')
 const extendDTO = require('@quickwire/moduledef/extendDTO')
 const pet = require('./PetDTO')
 

@@ -1,6 +1,6 @@
 'use strict'
 
-const Joi = require('@hapi/joi')
+const Joi = require('joi')
 const Boom = require('@hapi/boom')
 const R = require('ramda')
 const util = require('util')

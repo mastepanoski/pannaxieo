@@ -1,6 +1,6 @@
 'use strict'
 
-const Joi = require('@hapi/joi')
+const Joi = require('joi')
 const ChatMessageBaseDTO = require('./ChatMessageBaseDTO')
 const extendDTO = require('@quickwire/moduledef/extendDTO')
 
