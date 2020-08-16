@@ -28,7 +28,7 @@ module.exports = config => {
   return [{
     name: 'Generate users, lost and found pets',
     action: async () => {
-      const progressBar = null
+      let progressBar = null
 
       try {
         const questions = [{
@@ -65,7 +65,7 @@ module.exports = config => {
 
         const result = await inquirer.prompt(questions)
 
-        const progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic)
+        progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic)
 
         progressBar.start(MAX_PROGRESS_SIZE, 0)
 
@@ -163,14 +163,16 @@ module.exports = config => {
           progressBar.update(Math.ceil(((currentProgress + 1.0) / result.totalUsers) * MAX_PROGRESS_SIZE))
         }
 
+        console.log('\n')
+        console.log(chalk.green('\n------------------------'))
         console.log(chalk.green('\nThe samples have been generated: '))
         console.log(chalk.green(`\nTotal lost pets generated: ${lostPetQuantity}`))
         console.log(chalk.green(`\nTotal found pets generated: ${foundPetQuantity}`))
         console.log(chalk.green(`\nTotal matched pets generated: ${mustMatch.length}`))
-        console.log(chalk.green(`\nMatches: ${JSON.stringify(mustMatch)}`))
-        console.log(chalk.green('------------------------'))
+        console.log(`\nMatches: ${util.inspect(mustMatch)}`)
+        console.log(chalk.green('\n------------------------'))
       } catch (err) {
-        console.error(chalk.red(util.inspect(err)))
+        console.error(util.inspect(err))
       } finally {
         progressBar.stop()
         process.exit(0)
