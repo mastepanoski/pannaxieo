@@ -19,7 +19,7 @@ module.exports = {
       if (fbAdmin.apps.length === 0) {
         fbAdmin.initializeApp({
           credential: fbAdmin.credential.cert(context.globalConfig.firebaseConfig.serviceAccount),
-          databaseURL: context.globalConfig.firebaseConfig.databaseURL
+          databaseURL: context.globalConfig.firebaseConfig.db
         })
       }
     } else {
