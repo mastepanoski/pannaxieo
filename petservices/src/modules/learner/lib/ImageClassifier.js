@@ -1,6 +1,7 @@
 'use strict'
 
 const axios = require('axios')
+const util = require('util')
 
 const I_MIN_SCORE = 1
 const I_MAX_SCORE = 5
@@ -25,19 +26,28 @@ module.exports = function ({ apiBaseURL }) {
 
   return {
     classify: async imageUrl => {
-      const { data } = await axios({
-        url: `${apiBaseURL}/classifications`,
-        method: 'POST',
-        headers: API_POST_HEADERS,
-        data: {
-          profile_image_url: imageUrl
-        },
-        withCredentials: false
-      })
+      try {
+        const { data } = await axios({
+          url: `${apiBaseURL}/classifications`,
+          method: 'POST',
+          headers: API_POST_HEADERS,
+          data: {
+            profile_image_url: imageUrl
+          },
+          withCredentials: false
+        })
 
-      return {
-        label: data.label,
-        score: calculateScore(data.score)
+        return {
+          label: data.label,
+          score: calculateScore(data.score)
+        }
+      } catch (err) {
+        console.error(`Error classifying pet: ${util.inspect(err)}`)
+
+        return {
+          label: 'nopet',
+          score: 0
+        }
       }
     },
     markToRetrain: async ({ imageUrl, petType }) => {

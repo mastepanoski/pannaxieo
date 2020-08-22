@@ -5,6 +5,7 @@ services:
     ports:
       - "50051:50051"
     restart: "always"
+    network_mode: "host"
     volumes:
       - ../published_features:/usr/src/app/published_features
       - ../featurer/tf_files:/usr/src/app/featurer/tf_files
