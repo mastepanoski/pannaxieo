@@ -52,7 +52,16 @@ module.exports = ({
     if (petPage.total) {
       petPage = {
         ...petPage,
+        page: petPage.page || 1,
         collection: await Promise.all(petPage.collection.map(normalizeCandidatePet(imageFileRepository, connPage.collection)))
+      }
+    } else {
+      petPage ={
+        total: 0,
+        offset: 0,
+        page: 1,
+        limit:10,
+        collection: []
       }
     }
 
