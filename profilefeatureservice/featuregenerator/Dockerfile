@@ -11,4 +11,6 @@ RUN pip install pipenv --no-cache-dir && \
 
 COPY . .
 
-CMD ["python", "./server.py"]
+# Turn off python output buffering
+# ref: https://serverfault.com/questions/940281/why-doesnt-my-docker-actually-log-anything
+CMD ["stdbuf", "-oL", "python", "./server.py"]

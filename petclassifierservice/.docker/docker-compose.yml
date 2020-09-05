@@ -1,7 +1,9 @@
 version: '3.7'
 services:
   petclassifierservice:
-    build: ../
+    build: ..
+    environment:
+      - PYTHONUNBUFFERED=1
     ports:
       - "5001:5001"
     restart: "always"

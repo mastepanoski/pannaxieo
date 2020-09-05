@@ -16,10 +16,10 @@ const config = {
   },
   queues: {
     REDIS_URL: process.env.PANNAXIEO_REDIS_URL || 'redis://127.0.0.1:6379/4',
-    comparingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_COMPARING_QUEUE || 'pannaxieo-f-pub'),
-    publishingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_PUBLISHING_QUEUE || 'pannaxieo-f-cmp'),
-    resultComparingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_RESULT_COMPARING_QUEUE || 'pannaxieo-res-f-pub'),
-    resultPublishingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_RESULT_PUBLISHING_QUEUE || 'pannaxieo-res-f-cmp')
+    comparingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_COMPARING_QUEUE || 'pannaxieo-f-cmp'),
+    publishingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_PUBLISHING_QUEUE || 'pannaxieo-f-pub'),
+    resultComparingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_RESULT_COMPARING_QUEUE || 'pannaxieo-res-f-cmp'),
+    resultPublishingQueueName: (!isTestMode ? '' : 'test-') + (process.env.PANNAXIEO_RESULT_PUBLISHING_QUEUE || 'pannaxieo-res-f-pub')
   },
   logging: isDebugMode ? console.log : () => { }
 }

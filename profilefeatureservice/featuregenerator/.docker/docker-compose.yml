@@ -2,6 +2,8 @@ version: '3.7'
 services:
   petfeaturegeneratorservice:
     build: ../
+    environment:
+      - PYTHONUNBUFFERED=1
     ports:
       - "50051:50051"
     restart: "always"
