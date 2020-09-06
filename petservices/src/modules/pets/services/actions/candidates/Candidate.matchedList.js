@@ -36,7 +36,7 @@ module.exports = ({
       return {
         total: 0,
         offset,
-        page,
+        page: page || 1,
         limit,
         collection: []
       }
@@ -56,11 +56,11 @@ module.exports = ({
         collection: await Promise.all(petPage.collection.map(normalizeCandidatePet(imageFileRepository, connPage.collection)))
       }
     } else {
-      petPage ={
+      petPage = {
         total: 0,
         offset: 0,
         page: 1,
-        limit:10,
+        limit: 10,
         collection: []
       }
     }

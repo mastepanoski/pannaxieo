@@ -225,6 +225,32 @@ describe('Testing CandidatesRestController Integration', () => {
     })
   })
 
+  it('It should get an empty list of candidate pets: /candidates/{lostPetId} [GET]', async () => {
+    const response = await requestServer.doGET({
+      endpoint: `/candidates/${dogs[0].id}`
+    })
+
+    expect(response.result).toHaveProperty('collection', [])
+    expect(response.result).toHaveProperty('total', 0)
+    expect(response.result).toHaveProperty('page', 1)
+    expect(response.result).toHaveProperty('limit')
+    expect(response.result).toHaveProperty('offset', 0)
+    expect(response.result.collection.length).toEqual(0)
+  })
+
+  it('It should get an empty list of matched pets: /matchedpets/{profileType}/{id} [GET]', async () => {
+    const response = await requestServer.doGET({
+      endpoint: `/matchedpets/${dogs[0].profile_type}/${dogs[0].id}`
+    })
+
+    expect(response.result).toHaveProperty('collection', [])
+    expect(response.result).toHaveProperty('total', 0)
+    expect(response.result).toHaveProperty('page', 1)
+    expect(response.result).toHaveProperty('limit')
+    expect(response.result).toHaveProperty('offset', 0)
+    expect(response.result.collection.length).toEqual(0)
+  })
+
   it('It should get a list of candidates through the endpoint: /candidates/{lostPetId} [GET]', async () => {
     const nTask = notifyPossibleMatches(config)
 
