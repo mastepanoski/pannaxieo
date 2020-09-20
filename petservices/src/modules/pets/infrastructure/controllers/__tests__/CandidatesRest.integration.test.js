@@ -231,10 +231,6 @@ describe('Testing CandidatesRestController Integration', () => {
     })
 
     expect(response.result).toHaveProperty('collection', [])
-    expect(response.result).toHaveProperty('total', 0)
-    expect(response.result).toHaveProperty('page', 1)
-    expect(response.result).toHaveProperty('limit')
-    expect(response.result).toHaveProperty('offset', 0)
     expect(response.result.collection.length).toEqual(0)
   })
 
@@ -244,10 +240,6 @@ describe('Testing CandidatesRestController Integration', () => {
     })
 
     expect(response.result).toHaveProperty('collection', [])
-    expect(response.result).toHaveProperty('total', 0)
-    expect(response.result).toHaveProperty('page', 1)
-    expect(response.result).toHaveProperty('limit')
-    expect(response.result).toHaveProperty('offset', 0)
     expect(response.result.collection.length).toEqual(0)
   })
 

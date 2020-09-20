@@ -12,6 +12,6 @@ cd ../../petclassifierservice/.docker
 sudo ./destroy.sh
 cd ../../profilefeatureservice/featuregenerator/.docker
 sudo ./destroy.sh
-yes | sudo docker system prune
+yes | docker system prune
 
 

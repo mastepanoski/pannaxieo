@@ -1,5 +1,5 @@
 #!/bin/bash
-yes | sudo docker system prune
+yes | docker system prune
 cd profilefeatureservice/.docker
 sudo ./start.sh
 echo "Asegurarse de tener .env en petclassifier service"

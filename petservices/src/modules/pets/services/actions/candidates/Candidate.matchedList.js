@@ -16,10 +16,7 @@ module.exports = ({
   imageFileRepository
 }) => ({
   id,
-  profile_type: profileType,
-  offset = 0,
-  page = null,
-  limit = 10
+  profile_type: profileType
 }) => {
   return actionFactory(async () => {
     const connPage = await petConnRepository.find({
@@ -27,40 +24,30 @@ module.exports = ({
       useSpecialFilter: {
         filter: 'wasMatched'
       },
-      offset,
-      page,
-      limit
+      offset: 0,
+      page: 1,
+      limit: 100
     })
 
     if (!connPage || !connPage.total) {
       return {
-        total: 0,
-        offset,
-        page: page || 1,
-        limit,
         collection: []
       }
     }
 
     let petPage = await petRepository.find({
       ids: connPage.collection.map(pet => pet[`${(profileType === LOSTPET_PROF_TYPE ? 'found' : 'lost')}_pet_id`]),
-      offset,
-      page,
-      limit
+      offset: 0,
+      page: 1,
+      limit: 100
     })
 
     if (petPage.total) {
       petPage = {
-        ...petPage,
-        page: petPage.page || 1,
         collection: await Promise.all(petPage.collection.map(normalizeCandidatePet(imageFileRepository, connPage.collection)))
       }
     } else {
       petPage = {
-        total: 0,
-        offset: 0,
-        page: 1,
-        limit: 10,
         collection: []
       }
     }
