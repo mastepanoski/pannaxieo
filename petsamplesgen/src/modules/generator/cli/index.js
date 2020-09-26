@@ -27,7 +27,7 @@ module.exports = config => {
 
   return [{
     name: 'Generate users, lost and found pets',
-    action: async () => {
+    action: async done => {
       let progressBar = null
 
       try {
@@ -175,7 +175,7 @@ module.exports = config => {
         console.error(util.inspect(err))
       } finally {
         progressBar.stop()
-        process.exit(0)
+        done()
       }
     }
   }]

@@ -54,10 +54,8 @@ const run = async () => {
   const cmd = commands.find(item => item.name === option.cmd)
 
   if (cmd) {
-    await cmd.action()
+    await cmd.action(run)
   }
-
-  process.exit()
 }
 
 run()
