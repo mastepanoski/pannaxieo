@@ -1,20 +1,17 @@
-version: '3'
+version: '3.5'
 services:
-  redis:
-    container_name: redis-server
-    image: redis:5-alpine
-    command: ["redis-server", "--appendonly", "yes"]
-    hostname: redis
+  nats-server:
+    container_name: pan-naxieo-nats-server
+    image: nats:latest
     ports:
-      - "6379:6379"
+      - "4222:4242"
+      - "8222:8242"
+      - "6222:6242"      
     restart: "always"
-    #networks:
-    #  - redis-net
-    volumes:
-      - redis-data:/data
+    networks:
+      - natsbridge
 
-#networks:
-#  redis-net:
-
-volumes:
-  redis-data:
+networks:
+    natsbridge:
+      name: pan-naxieo-nats-lan
+      driver: bridge
