@@ -20,9 +20,11 @@ module.exports = ({
 }) => {
   return actionFactory(async () => {
     const connPage = await petConnRepository.find({
-      [`${(profileType === LOSTPET_PROF_TYPE ? 'lost' : 'found')}_pet_id`]: id,
       useSpecialFilter: {
-        filter: 'wasMatched'
+        filter: 'wasMatched',
+        params: {
+          [`${(profileType === LOSTPET_PROF_TYPE ? 'lost' : 'found')}_pet_id`]: id
+        }
       },
       offset: 0,
       page: 1,

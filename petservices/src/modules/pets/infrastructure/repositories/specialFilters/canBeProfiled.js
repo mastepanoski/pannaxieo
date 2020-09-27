@@ -29,10 +29,12 @@ module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
   }
   const opts = {
     ...prevConditions,
-    where: {
-      ...((prevConditions && prevConditions.where) || {}),
-      ...profilingCond
-    }
+    where: prevConditions && prevConditions.where ? {
+      [Op.and]: [
+        prevConditions.where,
+        profilingCond
+      ]
+    } : profilingCond
   }
 
   return opts
