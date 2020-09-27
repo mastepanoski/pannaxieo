@@ -1,16 +1,14 @@
 'use strict'
 
-module.exports = async function (job) {
-  const config = require('../config')
-  const featureEngineClient = require('../featureEngineClient')(config)
-  const queueClient = require('./../utils/queueClient')
+module.exports = context => async data => {
+  const featureEngineClient = require('../featureEngineClient')(context.config)
 
   try {
     const response = await featureEngineClient.calculateFeatureGroupScore({
-      ...job.data
+      ...data
     })
 
-    await queueClient.publishComparingResult(response)
+    await context.eventBus.publishComparingResult(response)
 
     return response
   } catch (err) {

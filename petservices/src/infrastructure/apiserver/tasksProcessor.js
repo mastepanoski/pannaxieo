@@ -13,35 +13,31 @@ const {
 } = require('../constants')
 
 module.exports = config => {
-  /* Queues */
-  const queueClient = require('./queueClient')(config)
+  const eventBus = require('./eventBus')(config)
 
   /* Adapters */
   const taskProcessor = {
-    publishFeature: queueClient.publishFeature,
-    calculateFeatureGroupScore: queueClient.calculateFeatureGroupScore
+    publishFeature: eventBus.publishFeature,
+    calculateFeatureGroupScore: eventBus.calculateFeatureGroupScore
   }
 
   const procQueue = {
     process: globalProcessor => {
-      queueClient.getFeaturingResultQueue().process(job => globalProcessor({
-        ...job,
+      eventBus.subscribeFeaturedResult(data => globalProcessor({
         data: {
-          ...job.data,
+          ...data,
           taskType: COMMIT_FEATURED_PROFILE_EVENT
         }
       }))
-      queueClient.getComparingResultQueue().process(job => globalProcessor({
-        ...job,
+      eventBus.subscribeComparedResult(data => globalProcessor({
         data: {
-          ...job.data,
+          ...data,
           taskType: COMMIT_COMPARED_PROFILES_EVENT
         }
       }))
     },
     close: async () => {
-      /* await queueClient.getFeaturingResultQueue().close()
-      await queueClient.getComparingResultQueue().close() */
+      await eventBus.stopAll()
     }
   }
 

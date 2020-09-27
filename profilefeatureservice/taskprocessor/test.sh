@@ -1,7 +1,7 @@
 #!/bin/bash
 cd ..
 cd .docker
-./start.sh
+sudo ./start.sh
 cd ..
 cd featuregenerator
 ./run.sh &
@@ -13,4 +13,4 @@ sleep 60s
 kill `ps -elf | grep featuregenerator | grep -v grep | awk '{print $4}'`
 cd ..
 cd .docker
-./destroy.sh
+sudo ./destroy.sh

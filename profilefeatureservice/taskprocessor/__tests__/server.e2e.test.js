@@ -4,7 +4,7 @@ const EventEmitter = require('events')
 const fs = require('fs')
 const path = require('path')
 const ServerBuilder = require('../server')
-const queueClient = require('../src/utils/queueClient')
+const eventBus = require('../src/utils/eventBus')()
 const faker = require('faker')
 
 /* global describe */
@@ -30,15 +30,13 @@ describe('TaskProcessor Queues', () => {
   beforeAll(async () => {
     console.log('Initializing e2e test...')
     server = await ServerBuilder.build()
-    await queueClient.cleanAll(1000)
+    await eventBus.cleanAll()
 
-    queueClient.getFeaturingResultQueue().process(function (job, done) {
-      featuringQueue.emit(FEATURE_PROCESSED, job.data)
-      done()
+    eventBus.subscribeFeaturedResult(data => {
+      featuringQueue.emit(FEATURE_PROCESSED, data)
     })
-    queueClient.getComparingResultQueue().process(function (job, done) {
-      comparingQueue.emit(COMPARING_PROCESSED, job.data)
-      done()
+    eventBus.subscribeComparedResult(data => {
+      comparingQueue.emit(COMPARING_PROCESSED, data)
     })
 
     FOUNDDOG_PROF_ID = 'test-f-' + faker.random.uuid()
@@ -52,7 +50,7 @@ describe('TaskProcessor Queues', () => {
       profileType: 'lostpet'
     }
 
-    await queueClient.publishFeature(toSend)
+    await eventBus.publishFeature(toSend)
 
     const result = await new Promise(resolve => {
       const timer = setTimeout(() => {
@@ -79,7 +77,7 @@ describe('TaskProcessor Queues', () => {
       profileType: 'foundpet'
     }
 
-    await queueClient.publishFeature(toSend)
+    await eventBus.publishFeature(toSend)
 
     const result = await new Promise(resolve => {
       const timer = setTimeout(() => {
@@ -106,7 +104,7 @@ describe('TaskProcessor Queues', () => {
       links: [FOUNDDOG_PROF_ID]
     }
 
-    await queueClient.calculateFeatureGroupScore(toCmp)
+    await eventBus.calculateFeatureGroupScore(toCmp)
 
     const result = await new Promise(resolve => {
       const timer = setTimeout(() => {
@@ -142,7 +140,7 @@ describe('TaskProcessor Queues', () => {
     fs.unlinkSync(path.resolve(`../featuregenerator/published_features/lostpet/${LOSTDOG_PROF_ID}.npf.npz`))
 
     await server.stop()
-    await queueClient.stopAll()
+    await eventBus.stopAll()
 
     server = null
 

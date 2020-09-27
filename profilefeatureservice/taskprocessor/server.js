@@ -1,30 +1,30 @@
 'use strict'
 
 /* Libraries */
-const path = require('path')
 const chalk = require('chalk')
 
 /* Global configuration */
 const config = require('./src/config')
 const Package = require('./package.json')
-const queueFactory = require('./src/utils/queueFactory')(config)
 
 const ServerBuilder = (function () {
-  /* Queues */
-  const comparingQueue = queueFactory(config.queues.comparingQueueName)
-  const publishingQueue = queueFactory(config.queues.publishingQueueName)
+  const eventBus = require('./src/utils/eventBus')()
 
   return {
     build: async function () {
-      /* Wait for processing */
-      comparingQueue.process(path.resolve('src', 'tasks', 'calculateFeatureGroupScore.js'))
-      publishingQueue.process(path.resolve('src', 'tasks', 'publishFeature.js'))
+      eventBus.subscribePublishingEvent(require('./src/tasks/publishFeature')({
+        config,
+        eventBus
+      }))
+      eventBus.subscribeComparingEvent(require('./src/tasks/calculateFeatureGroupScore')({
+        config,
+        eventBus
+      }))
 
       return this
     },
     stop: async function () {
-      /* await comparingQueue.close()
-      await publishingQueue.close() */
+      await eventBus.stopAll()
     }
   }
 })()
