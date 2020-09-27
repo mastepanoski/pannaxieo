@@ -39,10 +39,12 @@ module.exports = (
 
   const opts = {
     ...prevConditions,
-    where: {
-      ...((prevConditions && prevConditions.where) || {}),
-      ...suggestionCond
-    }
+    where: prevConditions && prevConditions.where ? {
+      [Op.and]: [
+        prevConditions.where,
+        suggestionCond
+      ]
+    } : suggestionCond
   }
 
   return opts

@@ -24,16 +24,20 @@ module.exports = (
    * )
    */
   const suggestionCond = {
-    lost_pet_id: lostPetId,
-    [Op.or]: [
-      { c_state: BUILT_PET_CONN_STATE },
+    [Op.and]: [
+      { lost_pet_id: lostPetId },
       {
-        [Op.and]: [
-          { c_state: DISCARDED_PET_CONN_STATE },
+        [Op.or]: [
+          { c_state: BUILT_PET_CONN_STATE },
           {
-            updated_at: {
-              [Op.gte]: moment.utc().add(elapsedTimeToResuggest, 'days')
-            }
+            [Op.and]: [
+              { c_state: DISCARDED_PET_CONN_STATE },
+              {
+                updated_at: {
+                  [Op.gte]: moment.utc().add(elapsedTimeToResuggest, 'days')
+                }
+              }
+            ]
           }
         ]
       }
@@ -42,10 +46,12 @@ module.exports = (
 
   const opts = {
     ...prevConditions,
-    where: {
-      ...((prevConditions && prevConditions.where) || {}),
-      ...suggestionCond
-    },
+    where: prevConditions && prevConditions.where ? {
+      [Op.and]: [
+        prevConditions.where,
+        suggestionCond
+      ]
+    } : suggestionCond,
     order: [['s_score', 'ASC'], ['distance', 'ASC']]
   }
 
