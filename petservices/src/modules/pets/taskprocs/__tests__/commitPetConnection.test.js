@@ -133,7 +133,7 @@ describe('Testing commitPetConnection', () => {
 
   it('It should commit the pets in a connecting state', async () => {
     const taskProcessor = {
-      calculateFeatureGroupScore: ({
+      calculateFeatureGroupScore: async ({
         main_profile_id: mainProfileId,
         main_profile_type: mainProfileType,
         links

@@ -101,6 +101,7 @@ module.exports = config => {
     stopAll: () => new Promise(resolve => {
       nc.flush(() => {
         nc.close()
+        console.log('EventBus closed.')
         resolve()
       })
     }),

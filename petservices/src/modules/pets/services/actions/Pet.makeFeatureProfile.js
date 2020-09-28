@@ -64,15 +64,15 @@ module.exports = ({
 
       currentPet = await normalizePet(imageFileRepository)(currentPet)
 
+      await petRepository.updateState({
+        id: currentPet.id,
+        pet_state: PROFILING_PET_STATE
+      })
+
       await taskProcessor.publishFeature({
         image_url: currentPet.image_file,
         profile_id: currentPet.id,
         profile_type: currentPet.profile_type
-      })
-
-      await petRepository.updateState({
-        id: currentPet.id,
-        pet_state: PROFILING_PET_STATE
       })
 
       petIdx++

@@ -125,7 +125,7 @@ describe('Testing generatePetConnections', () => {
 
   it('It should send profiles to generate connections to the taskprocessor', async () => {
     const taskProcessor = {
-      calculateFeatureGroupScore: ({
+      calculateFeatureGroupScore: async ({
         main_profile_id: mainProfileId,
         main_profile_type: mainProfileType,
         links

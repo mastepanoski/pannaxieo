@@ -125,7 +125,7 @@ const precommitAndCommitDifferentAndEqualDogs = async ({
 
 const profileAndCommitPets = async ({ pets }) => {
   const taskProcessor = {
-    publishFeature: ({
+    publishFeature: async ({
       image_url: imageUrl,
       profile_id: profileId,
       profile_type: profileType
@@ -153,7 +153,7 @@ const profileAndCommitPets = async ({ pets }) => {
 
 const generateAndCommitConnections = async ({ pets }) => {
   const taskProcessor = {
-    calculateFeatureGroupScore: ({
+    calculateFeatureGroupScore: async ({
       main_profile_id: mainProfileId,
       main_profile_type: mainProfileType,
       links

@@ -127,7 +127,7 @@ describe('Testing notifyPossibleMatches', () => {
 
   it('It should notify possible matches', async () => {
     const taskProcessor = {
-      calculateFeatureGroupScore: () => {
+      calculateFeatureGroupScore: async () => {
         // do nothing
       }
     }

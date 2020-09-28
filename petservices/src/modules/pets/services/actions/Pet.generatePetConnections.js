@@ -30,7 +30,8 @@ module.exports = ({
    * Algorithm:
    *
    * 1. do until each pet is compared or the task exceed DEFAULT_TIME_ELAPSED minutes =>
-   * 2.     pet <- get pet with pet_state equal to 'profiled' or ('connecting' and updated_at more than DEFAULT TIME ELAPSED * 3 minutes ago), limit to 10 by batch
+   * 2.     pet <- get pet with pet_state equal to 'profiled' or
+   *               ('connecting' and updated_at more than DEFAULT TIME ELAPSED * 3 minutes ago), limit to 10 by batch
    * 3.     nNcp <- get the nearest (<= 200 kms) not connected pets of the opposite profile type and with the same pet type
    * 4.     add a drafted connection for each pet in nNcp with pet, putting the distance between pet and nNcp(i)
    * 5.     send current pet and the pets in nNcp in this cycle to the task processor comparing task
@@ -78,6 +79,11 @@ module.exports = ({
         offset: 0
       })
 
+      const res = await petRepository.updateState({
+        id: currentPet.id,
+        pet_state: nNcp && nNcp.total ? CONNECTING_PET_STATE : CONNECTED_PET_STATE
+      })
+
       if (nNcp && nNcp.total) {
         const ids = nNcp.collection.map(({
           id
@@ -121,11 +127,6 @@ module.exports = ({
           links: ids.filter(id => ignoreIds.indexOf(id) < 0)
         })
       }
-
-      await petRepository.updateState({
-        id: currentPet.id,
-        pet_state: nNcp && nNcp.total ? CONNECTING_PET_STATE : CONNECTED_PET_STATE
-      })
     } while (hasBeenActiveForLessThan(startTime))
 
     return {

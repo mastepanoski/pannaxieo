@@ -100,7 +100,7 @@ describe('Testing makeFeatureProfile', () => {
 
   it('It should send a committed profile to the taskprocessor', async () => {
     const taskProcessor = {
-      publishFeature: ({
+      publishFeature: async ({
         image_url: imageUrl,
         profile_id: profileId,
         profile_type: profileType
