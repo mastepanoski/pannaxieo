@@ -38,7 +38,7 @@ const CONFIRMED_DISCARD_CONN_STATE = 'conf_discard'
 const MATCH_CONN = 'match'
 const DISCARD_CONN = 'discard'
 const UNDO_MATCH_CONN = 'undo_match'
-const CONFIRM_MATCHING_CONN = 'conf_matching'
+const CONFIRM_MATCHING_CONN = 'conf_match'
 const CONFIRM_DISCARD_CONN = 'conf_discard'
 
 module.exports = Object.freeze({
