@@ -9,10 +9,10 @@ const {
 } = require('../../../normalizers')
 
 const {
-  CONFIRMING_MATCHING_STATE,
+  CONFIRMING_MATCH_STATE,
   RESOLVED_PET_CONN_STATE,
   RESOLVED_PET_STATE,
-  CONFIRMED_MATCHING_CONN_STATE
+  CONFIRMED_MATCH_CONN_STATE
 } = require('../../../../infrastructure/constants')
 
 module.exports = ({
@@ -20,7 +20,7 @@ module.exports = ({
   petConnRepository,
   imageFileRepository
 }) => async petConn => {
-  // Check that only a pet connection with a 'RESOLVED' state can be 'a sure matching'.
+  // Check that only a pet connection with a 'RESOLVED' state can be 'a sure match'.
   if (petConn.c_state === RESOLVED_PET_CONN_STATE) {
     // START CHECK: If both profiles are in the right state...
     const pets = await petRepository.find({
@@ -28,7 +28,7 @@ module.exports = ({
     })
 
     if (!pets || pets.length < 2) {
-      triggerValidationError(`The pet connection cannot be 'a sure matching', because at least one of the pet profiles does not exist: ${petConn.c_state}`)
+      triggerValidationError(`The pet connection cannot be 'a sure match', because at least one of the pet profiles does not exist: ${petConn.c_state}`)
     } else {
       let foundPet, lostPet
 
@@ -41,10 +41,10 @@ module.exports = ({
       }
 
       if (
-        CONFIRMING_MATCHING_STATE !== lostPet.pet_state.toLowerCase() ||
-        CONFIRMING_MATCHING_STATE !== foundPet.pet_state.toLowerCase()
+        CONFIRMING_MATCH_STATE !== lostPet.pet_state.toLowerCase() ||
+        CONFIRMING_MATCH_STATE !== foundPet.pet_state.toLowerCase()
       ) {
-        triggerValidationError(`The pet connection cannot be 'a sure matching', because at least one of the pet profiles is not ready to be 'a sure matching': ${petConn.c_state}`)
+        triggerValidationError(`The pet connection cannot be 'a sure match', because at least one of the pet profiles is not ready to be 'a sure match': ${petConn.c_state}`)
       }
     }
     // END CHECK.
@@ -53,7 +53,7 @@ module.exports = ({
     await petConnRepository.updateState({
       lost_pet_id: petConn.lost_pet_id,
       found_pet_id: petConn.found_pet_id,
-      c_state: CONFIRMED_MATCHING_CONN_STATE
+      c_state: CONFIRMED_MATCH_CONN_STATE
     })
     await petRepository.updateState({
       id: petConn.lost_pet_id,
@@ -64,8 +64,8 @@ module.exports = ({
       pet_state: RESOLVED_PET_STATE
     })
     // END UPDATE STATES
-  } else if (petConn.c_state !== CONFIRMED_MATCHING_CONN_STATE) {
-    triggerValidationError(`The pet connection cannot be 'a sure matching', because it has the state: ${petConn.c_state}`)
+  } else if (petConn.c_state !== CONFIRMED_MATCH_CONN_STATE) {
+    triggerValidationError(`The pet connection cannot be 'a sure match', because it has the state: ${petConn.c_state}`)
   }
 
   const petPage = await petRepository.find({

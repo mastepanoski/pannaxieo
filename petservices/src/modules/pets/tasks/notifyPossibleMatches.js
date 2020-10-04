@@ -29,7 +29,7 @@ module.exports = config => ({
 
       return result
     } catch (err) {
-      console.error(`[${moment().format()}] - Error trying to process the possible matching pets ${Package.name}: ${util.inspect(err)}`)
+      console.error(`[${moment().format()}] - Error trying to process the possible match pets ${Package.name}: ${util.inspect(err)}`)
     }
   }
 })

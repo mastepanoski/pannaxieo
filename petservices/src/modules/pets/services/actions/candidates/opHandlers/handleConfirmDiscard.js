@@ -13,7 +13,7 @@ const {
   CONFIRMED_DISCARD_CONN_STATE,
   DISCARDED_PET_CONN_STATE,
   RESOLVED_PET_CONN_STATE,
-  CONFIRMING_MATCHING_STATE
+  CONFIRMING_MATCH_STATE
 } = require('../../../../infrastructure/constants')
 
 module.exports = ({
@@ -41,7 +41,7 @@ module.exports = ({
         lostPet = pets.collection[1]
       }
 
-      const validStates = [CONFIRMING_MATCHING_STATE, CONNECTED_PET_STATE]
+      const validStates = [CONFIRMING_MATCH_STATE, CONNECTED_PET_STATE]
 
       if (
         validStates.indexOf(lostPet.pet_state.toLowerCase()) < 0 ||

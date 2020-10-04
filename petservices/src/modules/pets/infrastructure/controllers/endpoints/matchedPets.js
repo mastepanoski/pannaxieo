@@ -33,7 +33,7 @@ module.exports = ({
     outputDTO: candidateListDTOSpec,
     info: {
       description: 'Endpoint to get a matched pet list',
-      notes: ['Get a page of matched pets (resolved or confirmed matching)'],
+      notes: ['Get a page of matched pets (resolved or confirmed match)'],
       tags: ['api', 'pets']
     }
   }), (

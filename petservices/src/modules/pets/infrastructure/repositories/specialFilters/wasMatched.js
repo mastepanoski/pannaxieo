@@ -6,7 +6,7 @@ const {
 
 const {
   RESOLVED_PET_CONN_STATE,
-  CONFIRMED_MATCHING_CONN_STATE
+  CONFIRMED_MATCH_CONN_STATE
 } = require('../../constants')
 
 module.exports = (prevConditions = {}, {
@@ -16,7 +16,7 @@ module.exports = (prevConditions = {}, {
   let newCond = {
     [Op.or]: [
       { c_state: RESOLVED_PET_CONN_STATE },
-      { c_state: CONFIRMED_MATCHING_CONN_STATE }
+      { c_state: CONFIRMED_MATCH_CONN_STATE }
     ]
   }
 

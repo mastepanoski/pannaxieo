@@ -9,7 +9,7 @@ const {
   MATCH_CONN,
   DISCARD_CONN,
   UNDO_MATCH_CONN,
-  CONFIRM_MATCHING_CONN,
+  CONFIRM_MATCH_CONN,
   CONFIRM_DISCARD_CONN
 } = require('../../../infrastructure/constants')
 
@@ -68,7 +68,7 @@ module.exports = ({
         return handleDiscard(connPage.collection[0])
       case UNDO_MATCH_CONN:
         return handleUndoMatch(connPage.collection[0])
-      case CONFIRM_MATCHING_CONN:
+      case CONFIRM_MATCH_CONN:
         return handleConfirmMatching(connPage.collection[0])
       case CONFIRM_DISCARD_CONN:
         return handleConfirmDiscard(connPage.collection[0])

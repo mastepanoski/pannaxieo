@@ -13,7 +13,7 @@ const {
   CONNECTED_PET_STATE,
   SENT_PET_CONN_STATE,
   RESOLVED_PET_CONN_STATE,
-  CONFIRMING_MATCHING_STATE
+  CONFIRMING_MATCH_STATE
 } = require('../../../../infrastructure/constants')
 
 module.exports = ({
@@ -60,11 +60,11 @@ module.exports = ({
     })
     await petRepository.updateState({
       id: petConn.lost_pet_id,
-      pet_state: CONFIRMING_MATCHING_STATE
+      pet_state: CONFIRMING_MATCH_STATE
     })
     await petRepository.updateState({
       id: petConn.found_pet_id,
-      pet_state: CONFIRMING_MATCHING_STATE
+      pet_state: CONFIRMING_MATCH_STATE
     })
     // END UPDATE STATES
   } else if (petConn.c_state !== RESOLVED_PET_CONN_STATE) {

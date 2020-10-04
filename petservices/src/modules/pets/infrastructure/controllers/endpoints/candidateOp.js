@@ -31,7 +31,7 @@ module.exports = ({
     inputDTO: candidateOpDTOSpec,
     outputDTO: candidateDTOSpec,
     info: {
-      description: 'Endpoint to match/unmatch/discard/confirm matching/confirm discards over two pet profiles',
+      description: 'Endpoint to match/unmatch/discard/confirm match/confirm discards over two pet profiles',
       notes: ['This endpoint allows to execute operation over pet profile connections'],
       tags: ['api', 'pets', 'profiles']
     }

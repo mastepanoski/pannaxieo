@@ -12,7 +12,7 @@ const {
   CONNECTED_PET_STATE,
   CONFIRMED_DISCARD_CONN_STATE,
   RESOLVED_PET_CONN_STATE,
-  CONFIRMING_MATCHING_STATE
+  CONFIRMING_MATCH_STATE
 } = require('../../../../infrastructure/constants')
 
 module.exports = ({
@@ -41,8 +41,8 @@ module.exports = ({
       }
 
       if (
-        CONFIRMING_MATCHING_STATE !== lostPet.pet_state.toLowerCase() ||
-        CONFIRMING_MATCHING_STATE !== foundPet.pet_state.toLowerCase()
+        CONFIRMING_MATCH_STATE !== lostPet.pet_state.toLowerCase() ||
+        CONFIRMING_MATCH_STATE !== foundPet.pet_state.toLowerCase()
       ) {
         triggerValidationError(`The pet connection cannot be undone, because at least one of the pet profiles is not ready to be undone: ${petConn.c_state}`)
       }

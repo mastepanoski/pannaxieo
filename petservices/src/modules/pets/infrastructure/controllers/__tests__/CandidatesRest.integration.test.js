@@ -22,7 +22,7 @@ const {
   FOUNDPET_PROF_TYPE,
   FEATURING_OK,
   MATCH_CONN,
-  CONFIRM_MATCHING_CONN
+  CONFIRM_MATCH_CONN
 } = require('../../constants')
 
 const {
@@ -281,11 +281,11 @@ describe('Testing CandidatesRestController Integration', () => {
     expect(response1.result).toHaveProperty('created_at')
   })
 
-  it('It should confirm a matching between two candidates through the endpoint: /candidates/{lostPetId} [PUT]', async () => {
+  it('It should confirm a match between two candidates through the endpoint: /candidates/{lostPetId} [PUT]', async () => {
     const response1 = await requestServer.doPUT({
       endpoint: `/candidates/${dogs[0].id}`,
       body: {
-        action: CONFIRM_MATCHING_CONN,
+        action: CONFIRM_MATCH_CONN,
         candidate_id: dogs[2].id
       }
     })
