@@ -29,7 +29,7 @@ module.exports = (
           { total_suggestions: 0 },
           {
             last_suggestion: {
-              [Op.gte]: moment.utc().subtract(elapsedTimeToResuggest, 'days')
+              [Op.gte]: moment().subtract(elapsedTimeToResuggest, 'days')
             }
           }
         ]

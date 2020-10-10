@@ -11,7 +11,7 @@ const {
 } = require('../../constants')
 
 module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
-  /* committed or profiling and update_at >= moment.utc().subtract(DEFAULT_TIME_ELAPSED, 'minutes') */
+  /* committed or profiling and update_at >= moment().subtract(DEFAULT_TIME_ELAPSED, 'minutes') */
   const profilingCond = {
     [Op.or]: [
       { pet_state: COMMITTED_PET_STATE },
@@ -20,7 +20,7 @@ module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
           { pet_state: PROFILING_PET_STATE },
           {
             updated_at: {
-              [Op.gte]: moment.utc().subtract(elapsedTime, 'minutes')
+              [Op.gte]: moment().subtract(elapsedTime, 'minutes')
             }
           }
         ]
