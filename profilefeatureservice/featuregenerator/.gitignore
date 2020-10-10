@@ -4,3 +4,4 @@ published_features/*
 .env
 .env.test
 requirements.txt
+__pycache__
