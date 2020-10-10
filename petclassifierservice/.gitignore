@@ -1,3 +1,4 @@
 .pytest_cache
 .env
 requirements.txt
+.python-version
