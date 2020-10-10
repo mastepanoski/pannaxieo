@@ -18,7 +18,7 @@ module.exports = (
   /**
    * pet_state equal to 'connected' and (
    *   total_suggestions is 0 or
-   *   elapsed from last_suggestion >= elapsedTimeToResuggest days
+   *   elapsed from last_suggestion <= elapsedTimeToResuggest days
    * )
    */
   const suggestionCond = {
@@ -29,7 +29,7 @@ module.exports = (
           { total_suggestions: 0 },
           {
             last_suggestion: {
-              [Op.gte]: moment().subtract(elapsedTimeToResuggest, 'days')
+              [Op.lte]: moment.utc().subtract(elapsedTimeToResuggest, 'days')
             }
           }
         ]

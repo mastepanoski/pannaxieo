@@ -20,7 +20,7 @@ module.exports = (
   /**
    * c_state is 'built' or (
    *   c_state is 'discarded' and
-   *   elapsed from updated_at >= elapsedTimeToResuggest days
+   *   elapsed from updated_at <= elapsedTimeToResuggest days
    * )
    */
   const suggestionCond = {
@@ -34,7 +34,7 @@ module.exports = (
               { c_state: DISCARDED_PET_CONN_STATE },
               {
                 updated_at: {
-                  [Op.gte]: moment().subtract(elapsedTimeToResuggest, 'days')
+                  [Op.lte]: moment().subtract(elapsedTimeToResuggest, 'days')
                 }
               }
             ]

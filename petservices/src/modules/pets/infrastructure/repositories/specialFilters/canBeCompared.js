@@ -11,7 +11,7 @@ const {
 } = require('../../constants')
 
 module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
-  /* profiled or connecting and update_at >= moment().subtract(DEFAULT_TIME_ELAPSED, 'minutes') */
+  /* profiled or connecting and update_at <= moment().subtract(DEFAULT_TIME_ELAPSED, 'minutes') */
   const profilingCond = {
     [Op.or]: [
       { pet_state: PROFILED_PET_STATE },
@@ -20,7 +20,7 @@ module.exports = (prevConditions = {}, { elapsedTime = 5 } = {}) => {
           { pet_state: CONNECTING_PET_STATE },
           {
             updated_at: {
-              [Op.gte]: moment().subtract(elapsedTime, 'minutes')
+              [Op.lte]: moment().subtract(elapsedTime, 'minutes')
             }
           }
         ]
