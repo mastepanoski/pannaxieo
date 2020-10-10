@@ -34,7 +34,7 @@ module.exports = (
               { c_state: DISCARDED_PET_CONN_STATE },
               {
                 updated_at: {
-                  [Op.gte]: moment.utc().add(elapsedTimeToResuggest, 'days')
+                  [Op.gte]: moment.utc().subtract(elapsedTimeToResuggest, 'days')
                 }
               }
             ]

@@ -79,7 +79,7 @@ module.exports = ({
         offset: 0
       })
 
-      const res = await petRepository.updateState({
+      await petRepository.updateState({
         id: currentPet.id,
         pet_state: nNcp && nNcp.total ? CONNECTING_PET_STATE : CONNECTED_PET_STATE
       })
