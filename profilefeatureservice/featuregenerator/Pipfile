@@ -12,7 +12,7 @@ augmentor = "*"
 numpy = "*"
 pillow = "*"
 scipy = "*"
-tensorflow = "==1.14"
+tensorflow = "==1.5"
 wrapt = "*"
 
 [dev-packages]
