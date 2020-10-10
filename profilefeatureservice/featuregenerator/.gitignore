@@ -3,3 +3,4 @@ published_features/*
 .vscode
 .env
 .env.test
+requirements.txt
