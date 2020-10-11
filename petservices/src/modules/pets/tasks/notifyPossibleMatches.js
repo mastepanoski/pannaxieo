@@ -12,7 +12,7 @@ const notifyPossibleMatches = require('@naxieo_pet_mods/pets/services/actions/Pe
 
 module.exports = config => ({
   label: 'The task takes the connected pets and send them the best candidates to the users.',
-  cronTime: '0 */15 * * * *',
+  cronTime: '0 0 * * * *',
   execute: async function () {
     try {
       const context = {

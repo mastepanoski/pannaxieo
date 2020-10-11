@@ -12,7 +12,7 @@ const makeFeatureProfiles = require('@naxieo_pet_mods/pets/services/actions/Pet.
 
 module.exports = config => ({
   label: 'The task takes the committed profiles and send them to the task processor so it can generate the features from the images.',
-  cronTime: '0 */5 * * * *',
+  cronTime: '0 15,45 * * * *',
   execute: async function () {
     try {
       const context = {
