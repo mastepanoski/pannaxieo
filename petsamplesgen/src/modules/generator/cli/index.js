@@ -91,7 +91,7 @@ module.exports = config => {
           const savedFBUser = await userRepository.create({
             email: userData.email,
             displayName: `${userData.first_name} ${userData.last_name}`,
-            password: 'tesT_1_2_3_4_5',
+            password: process.env.SAMPLE_USER_PASSWORD || 'tesT_1_2_3_4_5', // Use env var or default for testing
             emailVerified: true
           })
 

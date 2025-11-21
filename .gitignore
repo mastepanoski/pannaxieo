@@ -1,2 +1,8 @@
 .vscode
 petservices/uploads/
+.env
+.DS_Store
+node_modules
+*.log
+*.pem
+*.key

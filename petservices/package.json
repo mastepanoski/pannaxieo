@@ -18,7 +18,7 @@
     "migration:generate": "sequelize migration:generate --name",
     "seed:generate": "sequelize seed:generate --name"
   },
-  "author": "Mauro Stepanoski <mastepanoski@gmail.com>",
+  "author": "Mauro Stepanoski & Leandro Lezcano",
   "license": "EULA",
   "dependencies": {
     "@hapi/boom": "9.1.0",
